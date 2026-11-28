@@ -10,6 +10,17 @@
   var btn = $('reg-submit'), status = $('reg-status');
   var sending = false;   // กันกดส่งซ้ำระหว่างรอ
 
+  // โหมดทดสอบ (register.html?test=1) สำหรับทีมตรวจฟอร์ม
+  // ใช้ GET ซึ่งสคริปต์ฝั่งชีตไม่เคยบันทึกข้อมูล → ไม่ว่าสคริปต์เวอร์ชันไหน ข้อมูลทดสอบไม่มีทางเข้าชีตจริง
+  var TEST = /(?:\?|&)test=1(?:&|$)/.test(location.search);
+  if (TEST) {
+    var tb = document.createElement('p');
+    tb.className = 'f-status';
+    tb.setAttribute('role', 'note');
+    tb.textContent = '🧪 โหมดทดสอบ: ตรวจว่าระบบรับข้อมูลทำงานไหม ข้อมูลจะไม่ถูกบันทึกลงชีต';
+    form.insertBefore(tb, form.firstChild);
+  }
+
   // PDPA (เบราว์เซอร์เก่าที่ไม่มี showModal → เปิด/ปิดด้วย attribute open แทน)
   var pdpa = $('pdpa');
   $('pdpa-open').addEventListener('click', function () { if (pdpa.showModal) pdpa.showModal(); else pdpa.setAttribute('open', ''); });
@@ -60,6 +71,40 @@
     box.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
   }
 
+  // ทดสอบ: ส่งแบบ GET ให้สคริปต์ตรวจข้อมูลเฉยๆ แล้วอ่านผลกลับมา (ไม่บันทึก ไม่ส่งอีเมล)
+  function runTest(phone) {
+    var q = new URLSearchParams();
+    q.append('test', '1');
+    q.append('name', $('f-name').value.trim());
+    q.append('phone', phone);
+    q.append('address', $('f-addr').value.trim());
+    q.append('referrer', digits($('f-ref').value));
+    sending = true;
+    btn.disabled = true;
+    status.className = 'f-status';
+    status.textContent = 'กำลังทดสอบการเชื่อมต่อ...';
+    function finish(cls, msg) {
+      sending = false;
+      btn.disabled = false;
+      status.className = 'f-status' + (cls ? ' ' + cls : '');
+      status.textContent = msg;
+    }
+    fetch(ENDPOINT + '?' + q.toString())
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var j = null;
+        try { j = JSON.parse(t); } catch (err) { j = null; }
+        if (!j || !j.test) {
+          finish('bad', 'สคริปต์ฝั่งชีตยังเป็นเวอร์ชันเก่า ยังไม่รองรับโหมดทดสอบ (เชื่อมต่อได้ และไม่มีข้อมูลถูกบันทึก)');
+        } else if (j.ok) {
+          finish('', '✓ ทดสอบผ่าน: ระบบรับข้อมูลทำงานปกติ (สคริปต์ v' + j.version + ') · ไม่มีข้อมูลถูกบันทึก');
+        } else {
+          finish('bad', '✗ สคริปต์ไม่รับข้อมูลชุดนี้: ' + (j.reason || 'ไม่ทราบสาเหตุ'));
+        }
+      })
+      .catch(function () { finish('bad', '✗ เชื่อมต่อสคริปต์ฝั่งชีตไม่ได้'); });
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (sending) return;
@@ -75,6 +120,8 @@
       done(phone);
       return;
     }
+
+    if (TEST) { runTest(phone); return; }
 
     var body = new URLSearchParams();
     body.append('name', $('f-name').value.trim());
