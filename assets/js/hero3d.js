@@ -42,7 +42,7 @@ async function boot() {
   hero.insertBefore(canvas, hero.firstChild);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !high, alpha: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x021a10, 0.028);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 120);
@@ -54,11 +54,11 @@ async function boot() {
   const neon = (c = LIME, k = 2.2) => new THREE.MeshBasicMaterial({ color: c.clone().multiplyScalar(k), toneMapped: false });
   const M = {
     body: new THREE.MeshStandardMaterial({ color: '#0c1a13', metalness: .75, roughness: .28, envMapIntensity: .9 }),
-    under: new THREE.MeshStandardMaterial({ color: '#dfe8df', metalness: .1, roughness: .6, emissive: '#1a2a1a', envMapIntensity: .4 }),
+    under: new THREE.MeshStandardMaterial({ color: '#8f9c92', metalness: .1, roughness: .7, emissive: '#0a140d', envMapIntensity: .25 }),
     pump: new THREE.MeshStandardMaterial({ color: '#101c16', metalness: .6, roughness: .22, envMapIntensity: 1.2 }),
     island: new THREE.MeshStandardMaterial({ color: '#1b2620', metalness: .2, roughness: .7, envMapIntensity: .3 }),
-    neon: neon(), neonSoft: neon(LIME, 1.3), white: neon(new THREE.Color('#ffffff'), 1.1),
-    screen: neon(new THREE.Color('#6bffb8'), 1.4)
+    neon: neon(), neonSoft: neon(LIME, 1.3), white: neon(new THREE.Color('#ffffff'), .95),
+    screen: neon(new THREE.Color('#6bffb8'), .75)
   };
   const box = (w, h, d, m, x = 0, y = 0, z = 0, p) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); (p || station).add(o); return o; };
 
@@ -71,12 +71,12 @@ async function boot() {
     box(.08, .08, CD, M.neon, CW / 2, CY - .22, 0), box(.08, .08, CD, M.neon, -CW / 2, CY - .22, 0),
     box(CW + .06, .05, .05, M.neonSoft, 0, CY + .24, CD / 2)];
   // ป้ายชื่อหน้าหลังคา
-  const sign = document.createElement('canvas'); sign.width = 1024; sign.height = 96;
+  const sign = document.createElement('canvas'); sign.width = 2048; sign.height = 192;
   const sg = sign.getContext('2d');
-  const drawSign = () => { sg.clearRect(0, 0, 1024, 96); sg.font = 'italic 800 64px Prompt, sans-serif'; sg.textAlign = 'right'; sg.textBaseline = 'middle';
-    sg.shadowColor = '#B7F000'; sg.shadowBlur = 18; sg.fillStyle = '#ffffff'; sg.fillText('OASIS', 760, 50); sg.fillStyle = '#C8FF1A'; sg.fillText('PARK', 990, 50); signTex.needsUpdate = true; };
-  const signTex = new THREE.CanvasTexture(sign); signTex.colorSpace = THREE.SRGBColorSpace;
-  const signMesh = new THREE.Mesh(new THREE.PlaneGeometry(CW * .62, CW * .62 * 96 / 1024), new THREE.MeshBasicMaterial({ map: signTex, transparent: true, toneMapped: false }));
+  const drawSign = () => { sg.clearRect(0, 0, 2048, 192); sg.font = 'italic 800 128px Prompt, sans-serif'; sg.textAlign = 'right'; sg.textBaseline = 'middle';
+    sg.shadowColor = '#B7F000'; sg.shadowBlur = 10; sg.fillStyle = '#ffffff'; sg.fillText('OASIS', 1520, 100); sg.fillStyle = '#C8FF1A'; sg.fillText('PARK', 1980, 100); signTex.needsUpdate = true; };
+  const signTex = new THREE.CanvasTexture(sign); signTex.colorSpace = THREE.SRGBColorSpace; signTex.anisotropy = 8;
+  const signMesh = new THREE.Mesh(new THREE.PlaneGeometry(CW * .62, CW * .62 * 96 / 1024), new THREE.MeshBasicMaterial({ map: signTex, transparent: true }));
   signMesh.position.set(CW * .05, CY + .02, CD / 2 + .03); station.add(signMesh);
   drawSign(); if (document.fonts) document.fonts.ready.then(drawSign);
   // ไฟดาวน์ไลท์ใต้หลังคา
@@ -95,20 +95,18 @@ async function boot() {
       box(.04, 1.2, .44, M.neonSoft, x + .33, .9, z);
     }
   }
-  // ป้ายเสาสูง
-  box(.9, 3.8, .3, M.body, -9.4, 1.9, 1.5); box(.94, .06, .34, M.neon, -9.4, 3.82, 1.5);
-  for (let i = 0; i < 4; i++) box(.7, .38, .02, i ? M.screen : M.neon, -9.4, 3.2 - i * .55, 1.66);
+  // (เอาป้ายเสาสูงออก 30 พ.ย.: ไปอยู่หลังหัวข้อบนจอกว้าง ดูเป็นรอยเลอะ)
 
   // เงาสะท้อนบนพื้นเปียก: สำเนากลับหัว + พื้นกึ่งโปร่ง (ถูกกว่าการสะท้อนจริง 2 เท่า)
   const mirror = station.clone(); mirror.scale.y = -1; scene.add(mirror);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), new THREE.MeshStandardMaterial({ color: '#03130b', metalness: .55, roughness: .38, transparent: true, opacity: .9, envMapIntensity: .5 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), new THREE.MeshStandardMaterial({ color: '#03130b', metalness: .55, roughness: .38, transparent: true, opacity: .94, envMapIntensity: .4 }));
   ground.rotation.x = -Math.PI / 2; scene.add(ground);
   // เส้นช่องจอด
   for (const x of [-6.75, -2.25, 2.25, 6.75]) { const l = new THREE.Mesh(new THREE.PlaneGeometry(.06, 9), M.neonSoft); l.rotation.x = -Math.PI / 2; l.position.set(x, .01, 1.2); scene.add(l); }
 
   // ---------- โชว์สินค้า 3D: หยดน้ำมันไลม์ลอยหมุน (เอาเมาส์ชี้/ลากหมุนได้) ----------
   const pts = []; for (let i = 0; i <= 40; i++) { const p = i / 40; pts.push(new THREE.Vector2(Math.pow(Math.sin(Math.PI * p), 1.05) * Math.pow(1 - p, .55) * .78, p * 1.9)); }
-  const drop = new THREE.Mesh(new THREE.LatheGeometry(pts, 64), new THREE.MeshPhysicalMaterial({ color: '#B7F000', metalness: .35, roughness: .08, clearcoat: 1, clearcoatRoughness: .05, emissive: '#3d5a00', emissiveIntensity: .6, envMapIntensity: 1.6 }));
+  const drop = new THREE.Mesh(new THREE.LatheGeometry(pts, 64), new THREE.MeshPhysicalMaterial({ color: '#B7F000', metalness: .35, roughness: .08, clearcoat: 1, clearcoatRoughness: .05, emissive: '#2c4200', emissiveIntensity: .45, envMapIntensity: 1.3 }));
   drop.geometry.translate(0, -.95, 0);
   const dropG = new THREE.Group(); dropG.add(drop); scene.add(dropG);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(1.05, .025, 8, 96), M.neon); ring.rotation.x = -Math.PI / 2; scene.add(ring);
@@ -140,9 +138,9 @@ async function boot() {
   if (high) {
     try {
       const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all(['EffectComposer', 'RenderPass', 'UnrealBloomPass', 'OutputPass'].map(n => import(base + 'three-addons/postprocessing/' + n + '.js')));
-      composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }));
+      composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));   // samples = ลบรอยหยักขอบ (ภาพคม)
       composer.addPass(new RenderPass(scene, camera));
-      bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .55, .5, .92); composer.addPass(bloom);
+      bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .3, .3, 1.05);   // แรง .3 รัศมี .3 เฉพาะแสงที่สว่างเกิน 1 (นีออน) — เดิมแรงจนฟุ้งทั้งจอ composer.addPass(bloom);
       composer.addPass(new OutputPass());
       // พื้นหลังโปร่งใส: ให้ฉากมีพื้นทึบสีเดียวกับเว็บ (bloom ไม่รองรับอัลฟา)
       scene.background = new THREE.Color('#021a10');
@@ -152,9 +150,9 @@ async function boot() {
   // ---------- จัดเฟรมกล้องตามจอ ----------
   const S = { intro: 0, scroll: 0, mx: 0, my: 0, tx: 0, ty: 0, power: 0, spin: 0, hover: 0 };
   const shots = () => {
-    const wide = innerWidth / Math.max(1, hero.clientHeight) > 1.05;
+    const asp = hero.clientWidth / Math.max(1, hero.clientHeight), wide = asp > 1.05, shift = Math.max(0, asp - 1.5) * 3;
     return wide ? {   // คอม: ปั๊มอยู่ฝั่งขวา ข้อความฝั่งซ้าย
-      from: [-26, 10, 34], a: [-13.5, 2.5, 15.5], b: [-5.5, 1.7, 8.5], la: [-5, 2.7, 0], lb: [.6, 2.4, -.5], drop: [-2.2, 1.6, 6.2], fov: 36 }
+      from: [-26, 10, 34], a: [-14.5, 2.6, 17], b: [-5.5, 1.8, 9], la: [-5 - shift, 2.7, 0], lb: [.6 - shift * .5, 2.4, -.5], drop: [-2.2, 1.6, 6.2], fov: 36 }
       : {             // มือถือ: ปั๊มอยู่ครึ่งล่างใต้ปุ่ม
       from: [0, 14, 40], a: [0, 5.2, 25], b: [1.4, 3, 13], la: [0, 6.4, 0], lb: [0, 4.2, 0], drop: [3, 1.4, 5.2], fov: 46 };
   };
@@ -179,9 +177,9 @@ async function boot() {
   tl.to(S, { intro: 1, duration: 2.8, ease: 'expo.out' }, 0)
     .to(M.neon.color, { r: LIME.r * 2.2, g: LIME.g * 2.2, b: LIME.b * 2.2, duration: .5, ease: 'steps(3)' }, .35)
     .to(M.neonSoft.color, { r: LIME.r * 1.3, g: LIME.g * 1.3, b: LIME.b * 1.3, duration: .6 }, .6)
-    .to(M.white.color, { r: 1.1, g: 1.1, b: 1.1, duration: .4, ease: 'steps(2)' }, .9)
+    .to(M.white.color, { r: .95, g: .95, b: .95, duration: .4, ease: 'steps(2)' }, .9)
     .to(S, { power: 1, duration: 1.2, ease: 'power2.out' }, .9)
-    .to(M.screen.color, { r: .42 * 1.4, g: 1.4, b: .72 * 1.4, duration: .6 }, 1.3);
+    .to(M.screen.color, { r: .42 * .75, g: .75, b: .72 * .75, duration: .6 }, 1.3);
   void edgeMats;
 
   // ---------- เลื่อนหน้า = กล้องเคลื่อน (GSAP ScrollTrigger แบบ scrub นุ่ม) ----------
@@ -211,7 +209,8 @@ async function boot() {
     if (!visible || document.hidden) { last = now; return; }
     const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
     // ความลื่น: วัดทุก 2 วิ หลังอินโทร
-    if (S.intro > .95) { acc += dt; frames++; if (acc > 2) { const fps = frames / acc; acc = 0; frames = 0; checks++;
+    // วัดหลังอินโทรจบ (ไฟติดครบแล้ว) — ถ้าต้องค้างภาพ จะค้างภาพที่สวยสมบูรณ์
+    if (tl.progress() === 1) { acc += dt; frames++; if (acc > 2) { const fps = frames / acc; acc = 0; frames = 0; checks++;
       if (fps < 40 && bloom) { composer = null; bloom = null; scene.background = null; }
       else if (fps < 34 && dprCap > 1) { dprCap = 1; resize(); }
       else if (fps < 22 && checks > 3) { alive = false; return; } } }   // เครื่องไม่ไหวจริง: หยุดวาด ค้างภาพสุดท้ายไว้ (ไม่สลับภาพกลางทาง หน้าไม่กระโดด)
@@ -225,9 +224,9 @@ async function boot() {
     drop.rotation.y = t * .6 + S.spin; drop.rotation.z = Math.sin(t * .8) * .08 + S.mx * .15;
     dropG.scale.setScalar(1 + S.hover * .14 + k * .1);
     ring.scale.setScalar(1 + Math.sin(t * 2) * .05); ring2.rotation.z = t * .4;
-    dropLight.intensity = (14 + Math.sin(t * 3) * 3 + S.hover * 10) * S.power;
-    under.forEach((l, i) => { l.intensity = (22 + Math.sin(t * 7 + i) * (S.power < 1 ? 8 : 0)) * S.power; });
-    halos[0].material.opacity = (high && composer ? .1 : .2) * S.power * (1 - k * .85); halos[1].material.opacity = .55 * (1 - k * .6);
+    dropLight.intensity = (8 + Math.sin(t * 3) * 2 + S.hover * 6) * S.power;
+    under.forEach((l, i) => { l.intensity = (18 + Math.sin(t * 7 + i) * (S.power < 1 ? 8 : 0)) * S.power; });
+    halos[0].material.opacity = (composer ? 0 : .1) * S.power * (1 - k * .85); halos[1].material.opacity = .35 * (1 - k * .6);
     // ละอองลอยขึ้นช้าๆ
     const p = dust.geometry.attributes.position.array; for (let i = 1; i < p.length; i += 3) { p[i] += dt * .25; if (p[i] > 8) p[i] = 0; } dust.geometry.attributes.position.needsUpdate = true;
     draw();
