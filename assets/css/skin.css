@@ -155,3 +155,24 @@ body.nl { background: #021a10; }
   .bg-floor { height: 42vh; background-size: 80px 80px; }
 }
 @media (prefers-reduced-motion: reduce) { .nl-bg { display: none; } }
+
+/* ================= ฉาก 3D ฮีโร่หน้าแรก (assets/js/hero3d.js) =================
+   ใส่ class h3d-on บน <html> เมื่อฉากพร้อม · ไม่พร้อม/ปิด = ภาพฮีโร่เดิมแสดงตามปกติ */
+.hero3d { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -3; display: block; opacity: 0; transition: opacity 1.2s var(--ease);
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+.h3d-on .hero3d { opacity: 1; }
+.h3d-on .hero .shot, .h3d-on .hero .hero-bg { display: none; }
+.h3d-on .hero .streaks { opacity: .45; }
+.h3d-on .hero-grid { pointer-events: none; min-height: min(78vh, 760px); }
+.h3d-on .hero-text { pointer-events: auto; }
+.h3d-on .hero-veil { background: linear-gradient(90deg, rgba(2, 26, 16, .9) 0%, rgba(2, 26, 16, .55) 38%, rgba(2, 26, 16, 0) 62%); }
+@media (max-width: 860px) {
+  .h3d-on .hero-grid { min-height: 0; padding-bottom: 46vh; }
+  .h3d-on .hero-veil { background: linear-gradient(180deg, rgba(2, 26, 16, .88) 0%, rgba(2, 26, 16, .6) 40%, rgba(2, 26, 16, 0) 62%); }
+}
+
+/* ================= บัตร VIP 3D (assets/js/vip3d.js) — ภาพเดิมเป็นสำรอง ================= */
+.vip-shot-hero { position: relative; }
+.vip3d { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; opacity: 0; transition: opacity 1s var(--ease); }
+.v3d-on .vip3d { opacity: 1; }
+.v3d-on > img { opacity: 0; transition: opacity .6s var(--ease); }
