@@ -30,7 +30,7 @@ body.nl { background: #021a10; }
 .nl .hero-veil { background: linear-gradient(90deg, rgba(2, 26, 16, .92) 0%, rgba(2, 26, 16, .55) 50%, rgba(2, 26, 16, .2) 100%), linear-gradient(180deg, rgba(2, 26, 16, 0) 60%, #021a10 100%); }
 .nl .hero .swoosh { display: none; }
 .nl .hero { overflow: hidden; padding-bottom: 28px; }   /* ห้าม visible: แสง/เส้นล้นข้างทำให้หน้าเลื่อนซ้ายขวาได้บนมือถือ (เจอตอนทดสอบเมนู) */
-.nl .hero-bg { -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 98%); mask-image: linear-gradient(180deg, #000 55%, transparent 98%); }   /* ขอบล่างฮีโร่กลืนพื้นหลัง ไม่เป็นเส้นตัด */
+.nl .hero-bg { -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 82%); mask-image: linear-gradient(180deg, #000 40%, transparent 82%); }   /* ขอบล่างฮีโร่กลืนพื้นหลัง ไม่เป็นเส้นตัด */
 .nl .hero-veil { -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
 .nl .hero-text { min-width: 0; }
 .streaks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; overflow: visible; }
@@ -119,3 +119,39 @@ body.nl { background: #021a10; }
   .rv-on .rv { opacity: 1; transform: none; transition: none; }
   .nl .ps-chip, .nl .ps-chip:hover { transition: none; transform: none; }
 }
+
+/* ================= พื้นหลังเคลื่อนไหวตามการเลื่อน "Fuel Flow" (สปูนขอ 30 พ.ย. 69) =================
+   ชั้นหลังสุดแบบ fixed สร้างโดย skin.js · ขยับด้วย transform/opacity + ตัวแปร --y (ระยะเลื่อนแบบนุ่ม) --p (สัดส่วนหน้า 0..1) --v (ความเร็วเลื่อน 0..1)
+   1) ออร่าแสงเรือง 3 ดวง เลื่อนคนละความเร็ว (พารัลแลกซ์)   2) เส้นแสงท่อน้ำมัน/ไฟท้ายรถ มีจุดแสงวิ่งไปตามเส้นเมื่อเลื่อน
+   3) พื้นตารางลานปั๊มยามค่ำ ไหลเข้าหาเราเมื่อเลื่อนลง     4) ละอองแสง ยืดเป็นเส้นเมื่อเลื่อนเร็ว
+   โหมดลดภาพเคลื่อนไหว: skin.js ไม่สร้างชั้นนี้เลย เหลือพื้นหลังนิ่ง .nl-amb */
+.nl-bg { position: fixed; inset: 0; z-index: -4; pointer-events: none; overflow: hidden; contain: strict; --y: 0; --p: 0; --v: 0; }
+.bg-live .nl-amb::before, .bg-live .nl-amb::after { display: none; }
+.nl-bg > * { position: absolute; will-change: transform; }
+
+.bg-aura { border-radius: 50%; filter: blur(60px); opacity: .55; }
+.bg-aura.a1 { width: 60vmax; height: 60vmax; left: -22vmax; top: -10vmax; background: radial-gradient(circle, rgba(183, 240, 0, .42), rgba(183, 240, 0, 0) 65%); transform: translate3d(calc(var(--p) * 18vw), calc(var(--y) * -.06px), 0); }
+.bg-aura.a2 { width: 55vmax; height: 55vmax; right: -24vmax; top: 30vh; background: radial-gradient(circle, rgba(35, 176, 58, .55), rgba(35, 176, 58, 0) 65%); transform: translate3d(calc(var(--p) * -14vw), calc(var(--y) * -.14px + 10vh), 0); }
+.bg-aura.a3 { width: 45vmax; height: 45vmax; left: 20vw; top: 85vh; background: radial-gradient(circle, rgba(0, 200, 140, .30), rgba(0, 200, 140, 0) 65%); transform: translate3d(calc(var(--p) * 10vw), calc(var(--y) * -.22px), 0) scale(calc(1 + var(--p) * .4)); }
+
+.bg-trails { left: -5vw; top: -20vh; width: 110vw; height: 140vh; transform: translate3d(0, calc(var(--y) * -.08px), 0); opacity: calc(.55 + var(--v) * .45); }
+.bg-trails path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.bg-trails .base { stroke: rgba(183, 240, 0, .14); stroke-width: 1.4; }
+.bg-trails .flow { stroke: url(#bgFlow); stroke-width: 2.6; stroke-dasharray: 160 1840; filter: drop-shadow(0 0 6px rgba(214, 255, 90, .95)); }
+.bg-trails .t1 .flow { stroke-dashoffset: calc(2000px - var(--y) * 1.1px); }
+.bg-trails .t2 .flow { stroke-dashoffset: calc(var(--y) * .9px); }
+.bg-trails .t3 .flow { stroke-dashoffset: calc(1400px - var(--y) * .7px); }
+.bg-trails .t4 .flow { stroke-dashoffset: calc(var(--y) * 1.3px + 600px); }
+
+.bg-floor { left: -50%; right: -50%; bottom: -8vh; height: 60vh; transform-origin: 50% 100%; transform: perspective(520px) rotateX(72deg);
+  background-image: linear-gradient(rgba(183, 240, 0, .22) 2px, transparent 2px), linear-gradient(90deg, rgba(183, 240, 0, .14) 2px, transparent 2px);
+  background-size: 120px 120px; background-position: 50% calc(var(--y) * .6px);
+  -webkit-mask-image: linear-gradient(0deg, #000 10%, transparent 85%); mask-image: linear-gradient(0deg, #000 10%, transparent 85%);
+  opacity: calc(.32 + var(--p) * .3); }
+.bg-dust { inset: 0; width: 100%; height: 100%; }
+
+@media (max-width: 600px) {
+  .bg-aura { filter: blur(44px); opacity: .45; }
+  .bg-floor { height: 42vh; background-size: 80px 80px; }
+}
+@media (prefers-reduced-motion: reduce) { .nl-bg { display: none; } }
