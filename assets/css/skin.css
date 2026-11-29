@@ -1,0 +1,121 @@
+/* หน้าตาใหม่ "Neon Glass" ทั้งเว็บ (สปูนอนุมัติ 30 พ.ย. 69 · Ref: mood-board/2026-11-30_new-look/ref-home_01.webp)
+   ชั้นตกแต่งทับ style.css — เปิดใช้ด้วย <body class="nl"> · ปรับเฉพาะเอฟเฟกต์ ไม่แตะข้อความ/ข้อมูล */
+:root { --ease: cubic-bezier(.22, 1, .36, 1); --panel: rgba(6, 36, 22, .62); --panel-b: rgba(183, 240, 0, .28); }
+
+/* ---------- พื้นหลังทั้งหน้า: แสงเรืองไลม์ + เส้นแสงด้านข้าง ---------- */
+body.nl { background: #021a10; }
+.nl-amb { position: fixed; inset: 0; z-index: -5; pointer-events: none;
+  background:
+    radial-gradient(60% 40% at 0% 30%, rgba(60, 190, 40, .22), transparent 70%),
+    radial-gradient(50% 40% at 100% 70%, rgba(60, 190, 40, .18), transparent 70%),
+    radial-gradient(80% 60% at 50% 0%, rgba(15, 122, 46, .35), transparent 70%),
+    linear-gradient(180deg, #03200f, #021a10 40%, #01110a); }
+.nl-amb::before, .nl-amb::after { content: ""; position: absolute; width: 70vw; height: 70vw; border-radius: 50%; border: 2px solid transparent; filter: drop-shadow(0 0 10px rgba(183, 240, 0, .8)); opacity: .55; }
+.nl-amb::before { left: -52vw; top: 18vh; border-right-color: rgba(183, 240, 0, .8); transform: rotate(-20deg); }
+.nl-amb::after { right: -55vw; top: 55vh; border-left-color: rgba(183, 240, 0, .6); transform: rotate(15deg); }
+
+/* ---------- แถบหัว: ลอยเป็นแคปซูลกระจก ---------- */
+.nl header.site { top: 12px; margin: 12px auto 0; max-width: 1200px; width: calc(100% - 32px); border: 1px solid rgba(183, 240, 0, .35); border-radius: 999px; background: rgba(3, 26, 16, .62); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 0 0 1px rgba(255, 255, 255, .04) inset, 0 12px 30px -16px rgba(0, 0, 0, .9), 0 0 24px -12px rgba(183, 240, 0, .6); transition: box-shadow .3s var(--ease), background .3s var(--ease); }
+.nl header.site.scrolled { background: rgba(3, 26, 16, .86); box-shadow: 0 0 0 1px rgba(255, 255, 255, .05) inset, 0 16px 34px -14px rgba(0, 0, 0, .95), 0 0 30px -10px rgba(183, 240, 0, .7); }
+.nl .nav-row { padding: 8px 10px 8px 12px; }
+.nl .brand img { width: 44px; height: 44px; }
+.nl nav.primary a.active { box-shadow: 0 0 18px -2px rgba(183, 240, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .5); }
+@media (max-width: 860px) {
+  .nl header.site { border-radius: 26px; }
+  .nl nav.primary { border-top-color: rgba(183, 240, 0, .25); }
+}
+
+/* ---------- ฮีโร่: เส้นแสงโค้ง + ภาพลอยกลืนพื้นหลัง + วงแหวนเรืองใต้ภาพ ---------- */
+.nl .hero { background: transparent; border-bottom: 0; margin-top: -76px; padding-top: 76px; }
+.nl .hero-veil { background: linear-gradient(90deg, rgba(2, 26, 16, .92) 0%, rgba(2, 26, 16, .55) 50%, rgba(2, 26, 16, .2) 100%), linear-gradient(180deg, rgba(2, 26, 16, 0) 60%, #021a10 100%); }
+.nl .hero .swoosh { display: none; }
+.nl .hero { overflow: hidden; padding-bottom: 28px; }   /* ห้าม visible: แสง/เส้นล้นข้างทำให้หน้าเลื่อนซ้ายขวาได้บนมือถือ (เจอตอนทดสอบเมนู) */
+.nl .hero-bg { -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 98%); mask-image: linear-gradient(180deg, #000 55%, transparent 98%); }   /* ขอบล่างฮีโร่กลืนพื้นหลัง ไม่เป็นเส้นตัด */
+.nl .hero-veil { -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
+.nl .hero-text { min-width: 0; }
+.streaks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; overflow: visible; }
+.streaks path { fill: none; stroke: url(#sk1); stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(183, 240, 0, .9)); stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.2s var(--ease) .3s forwards; }
+.streaks .s1 { stroke-width: 3; }
+.streaks .s2 { stroke-width: 1.5; opacity: .6; animation-delay: .6s; }
+.streaks .s3 { stroke-width: 1.5; opacity: .45; animation-delay: .9s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.nl .hero h1.tag { font-size: clamp(34px, 5vw, 66px); line-height: 1.08; letter-spacing: -.01em; text-shadow: 0 2px 0 rgba(0, 0, 0, .35), 0 0 40px rgba(183, 240, 0, .18); }
+.nl .hero h1.tag span:first-child { color: #fff; }
+.nl .shot .tilt::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -26px; height: 54px; border-radius: 50%; border: 2px solid rgba(223, 255, 69, .85); box-shadow: 0 0 22px rgba(183, 240, 0, .8), inset 0 0 18px rgba(183, 240, 0, .6); transform: rotateX(70deg); z-index: -1; animation: ring 4s ease-in-out infinite; }
+@keyframes ring { 50% { opacity: .55; transform: rotateX(70deg) scale(1.04); } }
+.nl .shot img { border: 1px solid rgba(223, 255, 69, .55); box-shadow: 0 0 60px -10px rgba(183, 240, 0, .65), 0 40px 80px -30px rgba(0, 0, 0, .9); }
+.nl .shot .halo { inset: -12% -8%; background: radial-gradient(circle at 50% 60%, rgba(183, 240, 0, .45), transparent 62%); }
+
+/* หน้า VIP / สมัคร: เดิมพื้นเขียวสด → โทนเข้มแสงเรืองชุดเดียวกับทั้งเว็บ */
+.nl .vip-hero, .nl .reg { background: radial-gradient(ellipse at 85% 0%, rgba(47, 184, 64, .32), transparent 60%), radial-gradient(ellipse at 0% 100%, rgba(15, 122, 46, .28), transparent 60%); }
+.nl .block.alt { background: rgba(3, 22, 13, .45); }
+
+/* ---------- ปุ่ม: ไลม์มันวาว + กระจก มีไอคอนและลูกศร ---------- */
+.nl .btn { display: inline-flex; align-items: center; gap: 10px; }
+.nl .btn .ic { width: 20px; height: 20px; flex: none; }
+.nl .btn .cv { width: 16px; height: 16px; flex: none; margin-left: -2px; transition: transform .3s var(--ease); }
+.nl .btn:hover .cv { transform: translateX(4px); }
+.nl .btn-primary { background: linear-gradient(180deg, #E9FF6A 0%, #C2F400 45%, #9EDF00 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -2px 0 rgba(0, 0, 0, .12), 0 0 0 1px rgba(223, 255, 69, .6), 0 12px 30px -8px rgba(183, 240, 0, .75); }
+.nl .btn-outline { background: rgba(8, 40, 24, .55); border: 1px solid rgba(255, 255, 255, .55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
+.nl .btn-outline .ic { color: var(--lime); }
+
+/* ---------- แผงกระจก (ราคา / เสื้อ / VIP / บริการ) ---------- */
+.nl .panel, .nl .jr-feat, .nl .vr-card { position: relative; border-radius: 24px; border: 1px solid var(--panel-b); background: linear-gradient(180deg, rgba(14, 60, 34, .55), var(--panel)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 24px 50px -28px rgba(0, 0, 0, .95); }
+.nl .panel::after, .nl .jr-feat::after, .nl .vr-card::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: -1px; height: 2px; border-radius: 2px; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(223, 255, 69, .95), transparent); box-shadow: 0 0 16px rgba(183, 240, 0, .9); }
+.nl .panel { padding: clamp(16px, 2.4vw, 24px); overflow: hidden; }
+@media (max-width: 860px) { .nl .panel .ps-row { margin: 0 calc(-1 * clamp(14px, 2.4vw, 24px)); padding: 2px clamp(14px, 2.4vw, 24px) 6px; scroll-padding-inline: clamp(14px, 2.4vw, 24px); } }
+.nl .vr-card { background: #04241a; }
+
+/* หัวข้อส่วน: ไอคอนไลม์ + ตัวเอียง + เส้นแสงยาวด้านขวา */
+.nl .sh { display: flex; align-items: center; gap: 12px; }
+.nl .sh .ic { width: 1.1em; height: 1.1em; color: var(--lime); filter: drop-shadow(0 0 8px rgba(183, 240, 0, .7)); flex: none; }
+.nl .sh span { position: relative; padding-right: 64px; }
+.nl .sh span::after { content: ""; position: absolute; right: 0; top: 55%; width: 52px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--lime), transparent); box-shadow: 0 0 10px rgba(183, 240, 0, .8); }
+.nl .ps-head { align-items: center; margin-bottom: 16px; }
+
+/* ชิปราคา: กระจก + หยดน้ำ + ราคาเรือง + หน่วย */
+.nl .ps-row { gap: 12px; }
+.nl .ps-chip { position: relative; padding: 14px 16px 12px; border-radius: 16px; background: linear-gradient(180deg, rgba(20, 70, 40, .65), rgba(4, 30, 18, .75)); border: 1px solid rgba(183, 240, 0, .35); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); transition: transform .4s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease); }
+.nl .ps-chip:hover { transform: translateY(-4px); border-color: var(--lime); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 14px 30px -14px rgba(183, 240, 0, .7); }
+.nl .ps-name { display: flex; align-items: center; gap: 6px; }
+.nl .ps-name::before { content: ""; width: 14px; height: 14px; flex: none; background: var(--lime); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2s7 7.6 7 12.5A7 7 0 0 1 5 14.5C5 9.6 12 2 12 2z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2s7 7.6 7 12.5A7 7 0 0 1 5 14.5C5 9.6 12 2 12 2z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.nl .ps-price { font-size: clamp(26px, 2.6vw, 32px); line-height: 1.15; color: #D4FF3A; text-shadow: 0 0 18px rgba(183, 240, 0, .55); font-variant-numeric: tabular-nums; }
+.nl .ps-chip::after { content: "บาท/ลิตร"; order: 5; font-size: 13px; color: rgba(255, 255, 255, .7); }
+.nl .ps-note { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+.nl .ps-note::before { content: ""; width: 14px; height: 14px; flex: none; background: rgba(255, 255, 255, .7); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* การ์ดเสื้อ */
+.nl .jr-feat { border-color: var(--panel-b); background: radial-gradient(ellipse at 22% 50%, rgba(183, 240, 0, .16), transparent 55%), linear-gradient(180deg, rgba(14, 60, 34, .6), rgba(3, 22, 13, .8)); }
+.nl .jf-eye { display: inline-flex; align-items: center; gap: 8px; }
+.nl .jf-eye .ic { width: 18px; height: 18px; }
+.nl .jr-feat .jf-art { box-shadow: 0 0 40px -12px rgba(183, 240, 0, .6); }
+.nl .tag-pill { display: inline-flex; align-items: center; gap: 6px; }
+.nl .tag-pill .ic { width: 14px; height: 14px; }
+
+/* บริการ: การ์ดกระจกโทนเดียวกัน */
+.nl #services .glass { background: linear-gradient(180deg, rgba(14, 60, 34, .6), rgba(3, 22, 13, .82)); border-color: var(--panel-b); }
+.nl #services .section-head h2.sh { font-size: clamp(28px, 4vw, 44px); }
+
+/* แถบลอยล่าง: กระจกเข้ม */
+.nl .sticky-bar { background: rgba(3, 22, 13, .78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid rgba(183, 240, 0, .3); }
+
+/* ---------- ค่อยๆ โผล่ตอนเลื่อน (เห็นปกติถ้า JS ไม่ทำงาน) ---------- */
+.rv-on .rv { opacity: 0; transform: translateY(32px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.rv-on .rv.in { opacity: 1; transform: none; }
+
+@media (max-width: 600px) {
+  .nl header.site { top: 8px; margin-top: 8px; width: calc(100% - 24px); }
+  .nl .hero h1.tag { font-size: 33px; }
+  .nl .panel { padding: 16px 14px; border-radius: 20px; }
+  .nl .sh span { padding-right: 44px; }
+  .nl .sh span::after { width: 34px; }
+  .nl .ps-chip { min-width: 132px; }
+  .nl .shot .tilt::after { bottom: -14px; height: 30px; }
+  .nl-amb::before, .nl-amb::after { opacity: .35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .streaks path { animation: none; stroke-dashoffset: 0; }
+  .nl .shot .tilt::after { animation: none; }
+  .rv-on .rv { opacity: 1; transform: none; transition: none; }
+  .nl .ps-chip, .nl .ps-chip:hover { transition: none; transform: none; }
+}
