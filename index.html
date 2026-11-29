@@ -18,6 +18,64 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Sarabun:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
+<style>
+/* การ์ดเสื้อใหญ่ (แทนแถบ .jr-promo เดิม) */
+.jr-feat-wrap { padding: 18px 0 6px; }
+.jr-feat { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(16px, 4vw, 44px); padding: clamp(18px, 3.5vw, 36px); border-radius: 28px; overflow: hidden; border: 1px solid rgba(183,240,0,.5); background: radial-gradient(ellipse at 22% 45%, rgba(183,240,0,.20), transparent 55%), radial-gradient(ellipse at 90% 100%, rgba(15,122,46,.55), transparent 60%), linear-gradient(135deg, #07190F, #010805); box-shadow: 0 30px 60px -30px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,255,255,.04); }
+.jr-feat .jf-art { position: relative; display: block; border-radius: 20px; overflow: hidden; aspect-ratio: 10 / 9; background: #000; }
+.jr-feat .jf-art img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.jr-feat:hover .jf-art img { transform: scale(1.04); }
+.jr-feat .jf-free { position: absolute; top: 12px; left: 12px; padding: 6px 14px; border-radius: 999px; background: var(--lime); color: var(--on-lime); font-family: 'Prompt', sans-serif; font-weight: 800; font-style: italic; font-size: 18px; box-shadow: 0 8px 18px -6px rgba(183,240,0,.7); }
+.jr-feat .jf-text { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.jr-feat .jf-eye { font-size: 14px; font-weight: 700; color: var(--lime); letter-spacing: .04em; }
+.jr-feat .jf-vip { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,214,0,.7); color: #FFE45C; font-size: 14px; font-weight: 700; }
+.jr-feat h2 { margin: 0; font-family: 'Prompt', sans-serif; font-style: italic; font-weight: 800; font-size: clamp(26px, 4.4vw, 44px); line-height: 1.12; }
+.jr-feat h2 span { color: var(--lime); }
+.jr-feat .jf-lead { margin: 0; font-size: 16px; line-height: 1.55; color: rgba(255,255,255,.85); }
+.jr-feat .jf-date { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.jr-feat .jf-date b { font-family: 'Prompt', sans-serif; font-weight: 800; font-size: clamp(20px, 3vw, 26px); color: #fff; }
+.jr-feat .jf-days { padding: 4px 12px; border-radius: 10px; background: rgba(183,240,0,.14); border: 1px solid rgba(183,240,0,.5); color: var(--lime); font-weight: 700; font-size: 15px; }
+.jr-feat .jf-days[hidden] { display: none; }
+.jr-feat .jf-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.jr-feat .jf-cta { animation: jfPulse 2.4s ease-in-out infinite; }
+@keyframes jfPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(183,240,0,.55); } 50% { box-shadow: 0 0 0 10px rgba(183,240,0,0); } }
+@media (max-width: 760px) {
+  .jr-feat { grid-template-columns: 1fr; }
+  .jr-feat .jf-btns .btn { flex: 1 1 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jr-feat .jf-cta { animation: none; }
+  .jr-feat .jf-art img, .jr-feat:hover .jf-art img { transition: none; transform: none; }
+}
+
+/* หน้าแรก: การ์ดเสื้อ VIP · มือถือกระชับ */
+@media (max-width: 560px) {
+  /* ฮีโร่: ปุ่ม 2 อันไม่ตัดคำ ("ราคาน้ำมันวันนี้" เคยหักบรรทัดเหลือ "นี้") */
+  .hero .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero .cta-row .btn { white-space: nowrap; justify-content: center; padding-inline: 10px; font-size: 16px; }
+  .hero .lead { font-size: 16px; }
+
+  /* การ์ดเสื้อ: รูปแนวนอน (เดิมเกือบจัตุรัส สูงเกือบจอ) + ตัดคำบรรยายผ้า (มีครบในหน้าโปร) */
+  .jr-feat { gap: 14px; padding: 14px 14px 18px; border-radius: 22px; }
+  .jr-feat .jf-art { aspect-ratio: 16 / 10; }
+  .jr-feat .jf-art img { object-position: 50% 30%; }
+  .jr-feat .jf-lead { display: none; }
+  .jr-feat .jf-text { gap: 8px; }
+
+  /* การ์ดชวนเพื่อน VIP: รูปเตี้ยลง ตัดคำอธิบายยาว (อยู่ในหน้า VIP แล้ว) ปุ่มคู่กัน */
+  .vr-art { display: block; height: 190px; overflow: hidden; }
+  .vr-art img { height: 100%; width: 100%; object-fit: cover; object-position: 50% 25%; }
+  .vr-text { padding: 16px 16px 18px; gap: 8px; }
+  .vr-desc { font-size: 14px; line-height: 1.5; }   /* คงไว้: เงื่อนไข "แจ้งเบอร์ผู้ชวน" สำคัญ (Juno ทัก) */
+  .vr-btns { flex-direction: row; }
+  .vr-btns .btn { flex: 1 1 0; white-space: nowrap; padding-inline: 10px; }
+  .vip-ref { padding-top: 14px; }
+
+  /* หัวข้อบริการ: ตัดบรรทัดอธิบายใต้หัวข้อ */
+  #services .section-head p { display: none; }
+}
+
+</style>
 </head>
 <body>
 <div class="pt" aria-hidden="true"><img src="assets/img/web/brand/logo-emblem-256.webp" alt="" width="110" height="110"></div>
@@ -44,18 +102,16 @@
   <div class="hero-grid">
     <div class="hero-text">
       <div class="logo-row fx-up">
-        <img src="assets/img/web/brand/logo-emblem-256.webp" alt="โลโก้ Oasis Park" width="84" height="84">
         <span class="pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="#052E16" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>บางจาก เขาย้อย</span>
       </div>
-      <div class="brandline fx-up fx-d1">OASIS <span>PARK</span></div>
       <h1 class="disp tag fx-up fx-d1"><span>เติมเต็มทุกการเดินทาง</span><br><span>ในจุดเดียว</span></h1>
       <p class="lead fx-up fx-d2">เปิดบริการทุกวัน ตลอด 24 ชั่วโมง ครบทั้งเติมน้ำมัน ชาร์จ EV ร้านกาแฟ และศูนย์อาหาร พร้อมของแถมทุกการเติม</p>
       <div class="cta-row fx-up fx-d3">
         <a class="btn btn-primary" href="promotions.html">ดูโปรโมชั่น</a>
-        <a class="btn btn-outline" href="prices.html">ราคาน้ำมันวันนี้</a>
+        <a class="btn btn-outline" href="vip.html">สมาชิก VIP</a>
       </div>
     </div>
-    <figure class="shot"><div class="tilt"><span class="halo" aria-hidden="true"></span><img src="assets/img/web/pages/page-home.jpg" alt="ภาพปั๊ม Oasis Park ยามเย็น พร้อมของรางวัลและบัตรสมาชิก" width="1200" height="900"><span class="rim" aria-hidden="true"></span></div><figcaption>ภาพประกอบ</figcaption></figure>
+    <figure class="shot"><div class="tilt"><span class="halo" aria-hidden="true"></span><img src="assets/img/web/pages/page-home.jpg" alt="ภาพปั๊ม Oasis Park ยามเย็น พร้อมของรางวัล" width="1200" height="900"><span class="rim" aria-hidden="true"></span></div><figcaption>ภาพประกอบ</figcaption></figure>
   </div>
 </section>
 
@@ -65,19 +121,32 @@
   <p class="ps-note" id="homePricesNote">ราคาอ้างอิงบางจาก หน่วย บาท/ลิตร</p>
 </div></section>
 
-<section class="jr-promo-wrap"><div class="wrap">
-  <a class="jr-promo" href="promotions.html#jersey">
-    <img src="assets/img/web/shirt/jersey-front-sm.webp" alt="เสื้อ OASIS PARK แขนยาว สีดำ ลายไลม์" width="240" height="264">
-    <span class="jp-text"><small>เฉพาะสมาชิก VIP</small><b>แจกเสื้อ OASIS PARK</b><span>เริ่ม 5 ธ.ค. นี้ · ดูแบบเสื้อจริง</span></span>
-    <span class="jp-go" aria-hidden="true">ดูเสื้อ ›</span>
-  </a>
+
+<section class="jr-feat-wrap" aria-labelledby="jf-h"><div class="wrap">
+  <div class="jr-feat">
+    <a class="jf-art" href="promotions.html#jersey" tabindex="-1" aria-hidden="true">
+      <img src="assets/img/web/shirt/shirt-front.jpg" alt="" width="900" height="810" loading="lazy">
+      <span class="jf-free">แจกฟรี</span>
+    </a>
+    <div class="jf-text">
+      <span class="jf-eye">เสื้อคอลเลกชันแรก OASIS PARK</span>
+      <span class="jf-vip"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>เฉพาะสมาชิก VIP เท่านั้น</span>
+      <h2 id="jf-h">เติมน้ำมันให้รถ <span>เติมความเท่ให้คุณ</span></h2>
+      <p class="jf-lead">เสื้อแขนยาวสีดำ ลายไลม์นีออน โลโก้บางจากและ OASIS PARK ผ้าเบา ระบายอากาศดี</p>
+      <div class="jf-date"><b>เริ่มแจก 5 ธันวาคม 2569</b><span class="jf-days" id="jfDays" hidden></span></div>
+      <div class="jf-btns">
+        <a class="btn btn-primary jf-cta" href="promotions.html#jersey">ดูแบบเสื้อจริง &amp; เงื่อนไขรับ ›</a>
+        <a class="btn btn-outline" href="register.html">ยังไม่เป็น VIP สมัครฟรี</a>
+      </div>
+    </div>
+  </div>
 </div></section>
 
 <section class="vip-ref" aria-labelledby="vr-h"><div class="wrap">
   <div class="vr-card">
     <picture class="vr-art">
       <source media="(max-width: 860px)" srcset="assets/img/web/vip/vip-referral-home-v1-m.webp" width="800" height="665">
-      <img src="assets/img/web/vip/vip-referral-home-v1.webp" alt="เพื่อนสองคนยิ้มดูบัตรสมาชิก VIP ด้วยกัน พร้อมเหรียญรางวัลคนละเหรียญ" width="1280" height="720">
+      <img src="assets/img/web/vip/vip-referral-home-v1.webp" alt="เพื่อนสองคนยิ้มด้วยกัน พร้อมเหรียญรางวัลคนละเหรียญ" width="1280" height="720">
     </picture>
     <div class="vr-text">
       <span class="tag-pill">สมาชิก VIP</span>
@@ -94,51 +163,7 @@
   </div>
 </div></section>
 
-<section class="block tight-top"><div class="wrap"><div class="grid quick">
-  <a class="glass quick-tile" href="prices.html"><span class="qi"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5s6.5 6.8 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 9.3 12 2.5 12 2.5z"/></svg></span><span class="ql">ราคาน้ำมัน</span><span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
-  <a class="glass quick-tile" href="promotions.html"><span class="qi"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span><span class="ql">โปรโมชั่น</span><span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
-  <a class="glass quick-tile" href="#services"><span class="qi"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></svg></span><span class="ql">บริการในปั๊ม</span><span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
-  <a class="glass quick-tile" href="contact.html"><span class="qi"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span><span class="ql">แผนที่ &amp; ติดต่อ</span><span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
-</div></div></section>
 
-<section class="block alt">
-  <div class="wrap">
-    <div class="section-head"><div class="eyebrow-label">PROMOTION</div><h2>โปรโมชั่นของแถม OASIS PARK</h2><p>แตะที่โปรที่สนใจเพื่อดูรายละเอียดและเงื่อนไข</p></div>
-    <div class="grid">
-  <button type="button" class="glass dark fb fb-sm" data-modal="p1" aria-haspopup="dialog">
-    <span class="tag-pill">ทุกยอดเติม</span>
-    <span class="bignum fb-num">1,000 <small>บาท</small></span>
-    <span class="fb-desc">เติมครบทุก 1,000 บาท รับน้ำดื่ม 1 ขวด</span>
-    <span class="more">ดูรายละเอียด <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
-    <img class="fb-img" src="assets/img/web/promo/freebie-water.webp" alt="ขวดน้ำดื่ม OASIS PARK" width="387" height="640" loading="lazy">
-  </button>
-  <button type="button" class="glass dark fb fb-md" data-modal="p2" aria-haspopup="dialog">
-    <span class="tag-pill">ดีเซล / แก๊สโซฮอล์</span>
-    <span class="bignum fb-num">1,200 <small>บาท</small></span>
-    <span class="fb-hl">รับเพิ่ม</span>
-    <span class="fb-desc">เติมครบ 1,200 บาท รับของแถมตาม<span class="nw">ชนิดน้ำมัน</span><span class="fb-sub">ดีเซล: <span class="nw">M-150</span> หรือ <span class="nw">คาราบาวแดง</span><br>แก๊สโซฮอล์: <span class="nw">น้ำผลไม้ดอยคำ</span></span></span>
-    <span class="more">ดูรายละเอียด <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
-    <img class="fb-img" src="assets/img/web/promo/freebie-drinks.webp" alt="เครื่องดื่มโปรโมชั่นดีเซลและแก๊สโซฮอล์" width="640" height="625" loading="lazy">
-  </button>
-  <button type="button" class="glass dark fb fb-lg" data-modal="p3" aria-haspopup="dialog">
-    <span class="tag-pill">โปรเฉพาะ B20 / E20</span>
-    <span class="bignum fb-num">B20 / E20<span class="fb-get">น้ำดื่ม 2 เท่า</span></span>
-    <span class="fb-desc">เติม B20 หรือ E20 รับน้ำดื่ม 2 เท่า<span class="fb-sub">โปรนี้ใช้ได้เฉพาะ B20 และ E20 เท่านั้น</span></span>
-    <span class="more">ดูรายละเอียด <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
-    <img class="fb-img" src="assets/img/web/promo/freebie-water-x2.webp" alt="น้ำดื่มสองขวดสำหรับโปรโมชั่น B20 และ E20" width="585" height="640" loading="lazy">
-  </button>
-  <button type="button" class="glass dark fb fb-md" data-modal="p4" aria-haspopup="dialog">
-    <span class="tag-pill">รถใหญ่</span>
-    <span class="bignum fb-num">100 <small>ลิตร</small></span>
-    <span class="fb-desc">เติมตั้งแต่ 100 ลิตร รับคูปองอาหารฟรี<span class="fb-sub">ร้านอาหารเปิด <span class="nw">07.00–15.00 น.</span></span></span>
-    <span class="more">ดูรายละเอียด <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
-    <img class="fb-img" src="assets/img/web/promo/freebie-rice-coupon.webp" alt="รถใหญ่พร้อมคูปองอาหาร" width="640" height="534" loading="lazy">
-  </button>
-</div>
-<p style="margin:22px 0 0;"><button type="button" class="btn btn-outline" data-modal="terms" aria-haspopup="dialog">เงื่อนไขทั้งหมดของโปรโมชั่น</button></p>
-<p class="note" style="margin-top:14px;">โปรโมชั่นอาจเปลี่ยนแปลงได้โดยไม่ต้องแจ้งล่วงหน้า ติดตามล่าสุดทาง LINE OA</p>
-  </div>
-</section>
 
 <section class="block" id="services">
   <div class="wrap">
@@ -162,19 +187,6 @@
   </div>
 </section>
 
-<!-- ซ่อนไว้ก่อน (สปูนสั่ง 26 พ.ย. 69) รอรูปปั๊มจริง · เอากลับ = ลบบรรทัดคอมเมนต์นี้กับบรรทัดปิดท้าย
-<section class="block">
-  <div class="wrap">
-    <div class="section-head"><div class="eyebrow-label">GALLERY</div><h2>บรรยากาศใน Oasis Park</h2><p>ลานเติมน้ำมัน ร้านค้า จุดพักรถ และจุดชาร์จ EV ในที่เดียว</p></div>
-    <button type="button" class="glass gallery" data-modal="gallery" aria-haspopup="dialog">
-  <img src="assets/img/web/gallery/oasis-collage.jpg" alt="ภาพรวมบรรยากาศ Oasis Park: ปั๊มน้ำมัน หัวจ่าย หัวชาร์จ EV Inthanin ศูนย์อาหาร ร้านสะดวกซื้อ ห้องน้ำ ลานจอดรถ และบัตรสมาชิก" loading="lazy" width="1400" height="788">
-  <span class="more" style="padding:12px 10px 4px;">แตะเพื่อดูภาพใหญ่ <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
-</button>
-<p class="note" style="margin-top:14px;">ภาพประกอบบรรยากาศ อาจแตกต่างจากหน้างานจริง</p>
-  </div>
-</section>
--->
-
 
 <footer class="site">
   <div class="wrap foot">
@@ -196,5 +208,14 @@
 <script src="assets/js/fuel-prices.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/home-prices.js"></script>
+<script>
+/* ตัวนับ "อีก N วัน" ถึงวันแจกเสื้อ (เวลาไทย) · ถึงวันแล้วซ่อนเอง · ถ้าย้ายเข้าเว็บจริง ย้ายไป assets/js/ */
+(function () {
+  var el = document.getElementById('jfDays'); if (!el) return;
+  var start = Date.parse('2026-12-05T00:00:00+07:00');
+  var days = Math.ceil((start - Date.now()) / 86400000);
+  if (days > 0) { el.textContent = 'อีก ' + days + ' วัน'; el.hidden = false; }
+})();
+</script>
 </body>
 </html>
