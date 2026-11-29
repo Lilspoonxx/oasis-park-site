@@ -99,9 +99,10 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
   function observeReveal(row, fromStr) {
-    if (reduce || !('IntersectionObserver' in window)) return;
+    var roll = row.querySelector('.roll');
+    if (reduce || !('IntersectionObserver' in window)) { setCols(roll, null, true); return; }   // ลดภาพเคลื่อนไหว/เบราว์เซอร์เก่า: โชว์ราคาจริงทันที (เดิม return ก่อน → ค้าง 00.00)
     var done = false;
-    setCols(row.querySelector('.roll'), fromStr === undefined ? null : fromStr, true);   // แสดงค่าจริงไว้ก่อน (กันค้างเป็นเลขอื่นถ้าไม่เลื่อนมาเจอ)
+    setCols(roll, fromStr === undefined ? null : fromStr, true);   // แสดงค่าจริงไว้ก่อน (กันค้างเป็นเลขอื่นถ้าไม่เลื่อนมาเจอ)
     new IntersectionObserver(function (es, ob) {
       if (!es[0].isIntersecting || done) return;
       done = true; ob.disconnect();
