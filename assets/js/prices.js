@@ -304,6 +304,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     renderStatus(data, effTxt, opts);
     renderSummary(data, buckets, eff);
+    // คำอธิบายป้าย ↓/↑ โชว์เฉพาะตอนมีป้ายจริง (เลย 3 วันหลังราคามีผล ป้ายหายหมด → ซ่อนคำอธิบายด้วย)
+    var legend = document.querySelector('.legend');
+    if (legend) legend.hidden = !(buckets.down.length || buckets.up.length || buckets.same.length);
   }
 
   function renderStatus(data, effTxt, opts) {

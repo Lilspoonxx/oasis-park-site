@@ -267,7 +267,7 @@ section.block.tight-top { padding-top: clamp(28px, 4vw, 48px); }
 
 /* ---------- Footer / sticky ---------- */
 footer.site { background: var(--bg-deeper); border-top: 1px solid var(--border); padding: 32px 0 calc(32px + 76px); }
-@media (min-width: 861px) { footer.site { padding-bottom: 32px; } }
+@media (min-width: 861px) { footer.site { padding-bottom: 104px; } }   /* เว้นที่ให้ปุ่มลอยมุมขวาล่าง ไม่ทับลิงก์ท้ายเว็บ */
 footer.site .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
 footer.site .fb { display: flex; align-items: center; gap: 14px; }
 footer.site .fb img { width: 52px; height: 52px; border-radius: 50%; }

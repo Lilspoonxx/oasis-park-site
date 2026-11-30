@@ -86,14 +86,21 @@
     btn.disabled = true;
     btn.textContent = 'กำลังส่ง...';
     status.textContent = 'กำลังส่งข้อมูล กรุณารอสักครู่';
-    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: body })
-      .then(function () { status.textContent = ''; done(phone); })
+    // อ่านคำตอบจากชีตจริง ({ok:true}) ก่อนขึ้นว่าสำเร็จ — ถ้าชีต/สคริปต์มีปัญหา ลูกค้าจะเห็นให้ลองใหม่แทนการขึ้นสำเร็จหลอก
+    // (ส่งซ้ำได้ปลอดภัย: ฝั่ง Apps Script กันเบอร์เดิมบันทึกซ้ำใน 10 นาที)
+    fetch(ENDPOINT, { method: 'POST', body: body })
+      .then(function (res) { return res.json(); })
+      .then(function (r) {
+        if (!r || r.ok !== true) throw new Error('not ok');
+        status.textContent = '';
+        done(phone);
+      })
       .catch(function () {
         sending = false;
         btn.disabled = false;
         btn.textContent = 'ยืนยันการสมัคร';
         status.className = 'f-status bad';
-        status.textContent = 'ส่งไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง หรือโทร 095-441-4142';
+        status.textContent = 'ส่งไม่สำเร็จ กรุณาลองอีกครั้ง หรือโทร 095-441-4142';
       });
   });
 })();
