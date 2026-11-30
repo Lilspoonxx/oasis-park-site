@@ -104,6 +104,8 @@
 .jr-pending { flex: none; padding: 2px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #1d1203; background: var(--orange); }
 .jr-cond p { margin: 0; font-size: 16px; color: var(--ink-dim); }
 .jr-cond p b { color: var(--orange); }
+.jr-cond p + p { margin-top: 8px; }
+.jr-cond p.jr-ex { padding: 8px 12px; border-radius: 12px; background: rgba(183, 240, 0, .07); font-size: 15px; }
 .jr-vip-rule { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: rgba(183,240,0,.08); border: 1px solid rgba(183,240,0,.35); color: #fff !important; }
 .jr-vip-rule svg { flex: none; color: var(--lime); }
 .jr-vip-rule strong { color: var(--lime-glow); margin: 0 4px; }
