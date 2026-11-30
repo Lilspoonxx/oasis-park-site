@@ -675,3 +675,15 @@ dialog.op-modal.closing::backdrop { animation: backdropOut .22s ease both; }
 .jp-text > span { font-size: 15px; color: rgba(255,255,255,.78); }
 .jp-go { flex: none; padding: 8px 16px; border-radius: 999px; background: var(--lime); color: var(--on-lime); font-weight: 700; font-size: 15px; }
 @media (max-width: 420px) { .jp-go { display: none; } }
+
+/* ปุ่มไปหน้าเกม FUEL QUEST (v2.2) */
+.jf-quest { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 12px 16px; border-radius: 16px; text-decoration: none; color: #F2FFE6;
+  border: 1px solid rgba(183, 240, 0, .55); background: linear-gradient(120deg, rgba(183, 240, 0, .16), rgba(3, 26, 18, .6)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), border-color .3s cubic-bezier(.22, 1, .36, 1); }
+.jf-quest svg { flex: none; width: 36px; height: 36px; padding: 9px; border-radius: 10px; background: #B7F000; color: #142400; }
+.jf-quest span { font-size: 15px; line-height: 1.4; }
+.jf-quest b { display: block; font: italic 800 17px Prompt, sans-serif; color: #D4FF3A; letter-spacing: .02em; }
+.jf-quest i { margin-left: auto; font-style: normal; font-size: 22px; color: #B7F000; }
+.jf-quest:hover { transform: translateY(-2px); border-color: #D4FF3A; }
+.jf-quest:active { transform: scale(.98); }
+.jr-cond .jf-quest + .btn { margin-top: 12px; }

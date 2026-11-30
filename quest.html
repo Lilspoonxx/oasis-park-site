@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FUEL QUEST · OASIS PARK</title>
+<meta name="description" content="เลื่อนยอดเติมน้ำมัน ดูว่าได้ของแถมอะไรบ้างที่ปั๊ม OASIS PARK บางจาก เขาย้อย และเสื้อคอลเลกชันแรกสำหรับสมาชิก VIP">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oasis Park">
+<meta property="og:title" content="FUEL QUEST · เติมเท่านี้ ได้อะไร? | Oasis Park">
+<meta property="og:description" content="กรอกยอดเติม ดูของแถมที่ได้ โปร 1–15 ธ.ค. 2569 และสิทธิ์รับเสื้อ OASIS PARK สำหรับสมาชิก VIP">
+<meta property="og:url" content="https://lilspoonxx.github.io/oasis-park-site/quest.html">
+<meta property="og:image" content="https://lilspoonxx.github.io/oasis-park-site/assets/img/web/quest/hero-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/web/brand/logo-emblem-64.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Sarabun:wght@400;500;600;700&display=swap">
+<style>
+/* ดราฟต์ลูน่า 30 พ.ย. 69 — หน้าเกม "FUEL QUEST" ดูโปรเสื้อ + เครื่องคิดของแถมตามยอดเติม
+   ข้อมูลโปรทั้งหมดคัดจากหน้า promotions.html / main.js ที่ขึ้นเว็บจริงแล้ว · เงื่อนไขเสื้อยังไม่ประกาศ → ล็อกไว้ (ดู CONFIG.shirt) */
+:root {
+  --bg: #031A12; --bg2: #04261A; --panel: rgba(6, 46, 30, .72);
+  --lime: #B7F000; --lime-glow: #D4FF3A; --ink: #F2FFE6; --dim: #A9C2B3; --mute: #5F7D6C;
+  --orange: #FF9A3C; --line: rgba(183, 240, 0, .35); --ease: cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh; color: var(--ink); font: 400 16px/1.6 Sarabun, sans-serif;
+  background: radial-gradient(120% 70% at 50% -10%, #0B4A2C 0%, var(--bg2) 45%, var(--bg) 100%) fixed, var(--bg);
+  overflow-x: hidden;
+}
+/* 30 พ.ย.: เอาเส้นสแกนจอ + กริดพื้นออก (สปูนอยากได้หน้าจอคลีนๆ) */
+h1, h2, h3, .btn, .menu button { font-family: Prompt, sans-serif; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--lime-glow); outline-offset: 3px; }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--lime); color: #052; padding: 8px 12px; border-radius: 8px; z-index: 99; }
+.skip:focus { top: 12px; }
+
+/* ---------- แถบบนแบบ HUD ---------- */
+.top { position: sticky; top: 0; z-index: 40; padding: 12px 16px 0; }
+.top-in {
+  max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 8px 12px;
+  border: 1px solid var(--line); border-radius: 16px; background: rgba(3, 26, 18, .8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.top-in img { width: 36px; height: 36px; }
+.top-in .t { font: italic 800 17px/1 Prompt, sans-serif; letter-spacing: .02em; }
+.top-in .t span { color: var(--lime); }
+.top-in .home { margin-left: auto; font-size: 14px; color: var(--dim); text-decoration: none; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .2); }
+.top-in .home:hover { color: var(--ink); border-color: var(--lime); }
+
+main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: clip; }
+
+/* ---------- จอ (screen) — ไม่มี JS = เห็นทุกจอเรียงลงมา ---------- */
+.js .screen { display: none; }
+.js .screen.on { display: block; animation: scrIn .5s var(--ease) both; }
+@keyframes scrIn { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
+.screen + .screen { margin-top: 48px; }
+.js .screen + .screen { margin-top: 0; }
+
+.back { display: inline-flex; align-items: center; gap: 8px; background: none; border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; padding: 8px 16px; cursor: pointer; color: var(--dim); font: 600 15px Prompt, sans-serif; margin-bottom: 16px; }
+.back:hover { color: var(--ink); border-color: var(--lime); }
+.no-js-hide { display: none; }
+.js .no-js-hide { display: inline-flex; }
+
+.ttl { margin: 0 0 4px; font: italic 800 clamp(28px, 7vw, 44px)/1.1 Prompt, sans-serif; }
+.ttl em { font-style: inherit; color: var(--lime); text-shadow: 0 0 18px rgba(183, 240, 0, .45); }
+.sub { margin: 0 0 24px; color: var(--dim); }
+
+/* ---------- จอเริ่มเกม ---------- */
+.title-scr { text-align: center; padding-top: 8px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--lime); font: 700 13px Prompt, sans-serif; letter-spacing: .12em; }
+.logo-q { margin: 12px auto 0; font: italic 800 clamp(44px, 13vw, 88px)/.95 Prompt, sans-serif; letter-spacing: -.01em; }
+.logo-q b { display: block; color: var(--lime); text-shadow: 0 0 24px rgba(183, 240, 0, .55), 0 4px 0 #3E5F00; }
+.title-scr .lead { max-width: 440px; margin: 16px auto 0; color: var(--dim); }
+.hero-shirt { position: relative; width: min(360px, 78vw, 40vh); margin: 24px auto 8px; }
+.hero-shirt img { width: 100%; border-radius: 24px; border: 1px solid var(--line); box-shadow: 0 0 0 6px rgba(183, 240, 0, .06), 0 24px 60px rgba(0, 0, 0, .5); animation: bob 4s var(--ease) infinite alternate; }
+.hero-shirt .rar { position: absolute; top: -10px; right: -8px; background: linear-gradient(180deg, var(--lime-glow), var(--lime)); color: #142400; font: italic 800 13px Prompt, sans-serif; padding: 4px 12px; border-radius: 8px; transform: rotate(6deg); box-shadow: 0 6px 18px rgba(183, 240, 0, .4); }
+@keyframes bob { to { transform: translateY(-8px); } }
+
+.menu { list-style: none; margin: 24px auto 0; padding: 0; max-width: 420px; display: grid; gap: 12px; }
+.menu button, .menu a {
+  width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer; text-decoration: none; color: var(--ink);
+  padding: 12px 16px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, .14); background: var(--panel);
+  font: 700 18px/1.3 Prompt, sans-serif; transition: transform .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
+}
+.menu .ic { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 12px; background: rgba(183, 240, 0, .12); color: var(--lime); }
+.menu small { display: block; font: 500 13px Sarabun, sans-serif; color: var(--dim); }
+.menu .arr { margin-left: auto; color: var(--mute); transition: transform .3s var(--ease), color .3s var(--ease); }
+.menu button:hover, .menu a:hover, .menu .sel { border-color: var(--lime); background: rgba(183, 240, 0, .1); transform: translateX(4px); }
+.menu .sel .arr, .menu button:hover .arr, .menu a:hover .arr { color: var(--lime); transform: translateX(4px); }
+.menu .primary { background: linear-gradient(180deg, var(--lime-glow), var(--lime)); color: #142400; border-color: transparent; box-shadow: 0 10px 30px rgba(183, 240, 0, .28); }
+.menu .primary .ic { background: rgba(20, 36, 0, .14); color: #142400; }
+.menu .primary small { color: #2D4A00; }
+.menu .primary .arr { color: #142400; }
+.menu .primary:hover, .menu .primary.sel { background: linear-gradient(180deg, #E6FF7A, var(--lime-glow)); }
+.menu button:active, .menu a:active { transform: scale(.98); }
+.press { margin-top: 16px; color: var(--mute); font: 600 13px Prompt, sans-serif; letter-spacing: .14em; animation: blink 1.4s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+
+/* ---------- จอภารกิจ: เครื่องคิดของแถม ---------- */
+.panel { border: 1px solid var(--line); border-radius: 24px; background: var(--panel); padding: 16px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.step-h { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font: 700 15px Prompt, sans-serif; color: var(--dim); letter-spacing: .04em; }
+.step-h b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; background: var(--lime); color: #142400; font-size: 13px; }
+
+.fuels { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.fuel {
+  position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 12px; min-height: 52px; border-radius: 12px; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .14); background: rgba(0, 0, 0, .2); text-align: left; transition: border-color .3s var(--ease), transform .3s var(--ease), background .3s var(--ease);
+}
+.fuel i { width: 12px; height: 28px; border-radius: 4px; flex: none; background: var(--c, var(--lime)); box-shadow: 0 0 12px var(--c, var(--lime)); }
+.fuel span { font: 600 14px/1.25 Prompt, sans-serif; }
+.fuel small { display: block; font: 500 12px Sarabun, sans-serif; color: var(--dim); }
+.fuel:hover { border-color: rgba(183, 240, 0, .6); }
+.fuel[aria-checked="true"] { border-color: var(--lime); background: rgba(183, 240, 0, .12); box-shadow: inset 0 0 0 1px var(--lime); }
+.fuel[aria-checked="true"]::after { content: "P1"; position: absolute; top: -8px; right: 8px; font: italic 800 11px Prompt, sans-serif; background: var(--lime); color: #142400; padding: 0 6px; border-radius: 4px; }
+.fuel:active { transform: scale(.98); }
+
+.vip-tg { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 12px; border-radius: 12px; background: rgba(0, 0, 0, .2); border: 1px solid rgba(255, 255, 255, .1); cursor: pointer; }
+.vip-tg .sw { position: relative; width: 52px; height: 30px; flex: none; border-radius: 999px; background: #22382C; border: 1px solid rgba(255, 255, 255, .2); transition: background .3s var(--ease); }
+.vip-tg .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .3s var(--ease); }
+.vip-tg input { position: absolute; opacity: 0; pointer-events: none; }
+.vip-tg input:checked + .sw { background: var(--lime); }
+.vip-tg input:checked + .sw::after { transform: translateX(22px); background: #142400; }
+.vip-tg input:focus-visible + .sw { outline: 3px solid var(--lime-glow); outline-offset: 3px; }
+.vip-tg b { font: 700 15px Prompt, sans-serif; }
+.vip-tg small { display: block; color: var(--dim); font-size: 13px; }
+
+.gauge-wrap { margin-top: 24px; }
+/* ช่องกรอกบาท / ลิตร แบบจอดิจิทัล */
+.inputs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 8px; }
+.fld { display: grid; gap: 4px; min-width: 0; }
+.fld > span:first-child { font: 600 13px Prompt, sans-serif; color: var(--dim); }
+.box { position: relative; display: flex; align-items: baseline; gap: 4px; padding: 8px 12px; border-radius: 14px; border: 1.5px solid rgba(183, 240, 0, .45); background: linear-gradient(180deg, rgba(0, 0, 0, .45), rgba(0, 0, 0, .25)); box-shadow: inset 0 0 18px rgba(183, 240, 0, .08); transition: border-color .3s var(--ease), box-shadow .3s var(--ease); }
+.box:focus-within { border-color: var(--lime-glow); box-shadow: inset 0 0 18px rgba(183, 240, 0, .16), 0 0 0 4px rgba(183, 240, 0, .18); }
+.box.bad { border-color: var(--orange); }
+.box input { min-width: 0; width: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--lime); font: italic 800 clamp(20px, 5.6vw, 32px)/1.15 Prompt, sans-serif; font-variant-numeric: tabular-nums; text-shadow: 0 0 16px rgba(183, 240, 0, .4); caret-color: var(--lime-glow); }
+.box em { font: 600 14px Prompt, sans-serif; color: var(--ink); font-style: normal; }
+.eq { padding-bottom: 14px; color: var(--lime); font-size: 20px; }
+.ppl { margin: 8px 0 0; font: 500 13px Sarabun, sans-serif; color: var(--dim); min-height: 20px; }
+.ppl .err { color: var(--orange); font-weight: 700; }
+.slider { position: relative; margin: 16px 0 8px; }
+.slider .track { height: 18px; border-radius: 999px; background: #0D2A1C; border: 1px solid rgba(255, 255, 255, .14); overflow: hidden; }
+.slider .fill { height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p, .3)); background: repeating-linear-gradient(90deg, var(--lime) 0 14px, var(--lime-glow) 14px 16px); box-shadow: 0 0 18px rgba(183, 240, 0, .6); transition: transform .25s var(--ease); }
+.slider .marks { position: absolute; inset: 0; pointer-events: none; }
+.slider .marks i { position: absolute; top: -4px; bottom: -4px; width: 2px; background: rgba(255, 255, 255, .5); border-radius: 2px; }
+.slider .marks i.hit { background: #142400; }
+.slider input[type=range] { position: absolute; inset: -12px 0; width: 100%; height: 42px; margin: 0; opacity: 0; cursor: pointer; }
+.slider input[type=range]:focus-visible ~ .knob { outline: 3px solid var(--lime-glow); outline-offset: 3px; }
+.slider .knob { position: absolute; top: 50%; left: calc(var(--p, .3) * 100%); width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 10px; background: #fff; border: 3px solid var(--lime); box-shadow: 0 4px 16px rgba(0, 0, 0, .5); pointer-events: none; transition: left .25s var(--ease); display: grid; place-items: center; }
+.slider .knob::before { content: ""; width: 12px; height: 14px; background: #142400; clip-path: polygon(50% 0, 100% 60%, 80% 100%, 20% 100%, 0 60%); }
+.scale { display: flex; justify-content: space-between; color: var(--mute); font: 600 12px Prompt, sans-serif; }
+
+.ctrl { display: grid; grid-template-columns: 36px repeat(4, minmax(0, 1fr)) 36px; gap: 6px; margin-top: 16px; }
+.ctrl button { min-height: 44px; padding: 8px 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(0, 0, 0, .25); cursor: pointer; font: 700 15px Prompt, sans-serif; transition: border-color .3s var(--ease), transform .2s var(--ease); }
+.ctrl button:hover { border-color: var(--lime); }
+.ctrl button:active { transform: scale(.96); }
+.ctrl .pm { padding: 0; font-size: 22px; color: var(--lime); }
+.ctrl .chip { padding: 8px 2px; font-size: clamp(12px, 3.5vw, 14px); white-space: nowrap; }
+.ctrl .chip[data-l] { font-size: 12px; line-height: 1.15; white-space: normal; }
+.ctrl button { min-width: 0; }
+.item.legend.on .rar { display: none; }
+.ctrl .chip.on { background: var(--lime); color: #142400; border-color: var(--lime); }
+
+.next { margin-top: 16px; padding: 12px; border-radius: 12px; border: 1px dashed rgba(183, 240, 0, .5); background: rgba(183, 240, 0, .06); font: 600 15px/1.45 Prompt, sans-serif; }
+.next b { color: var(--lime); }
+.next .bar { height: 6px; margin-top: 8px; border-radius: 999px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.next .bar i { display: block; height: 100%; background: var(--lime); transform-origin: left; transform: scaleX(var(--q, 0)); transition: transform .35s var(--ease); }
+
+.loot-h { display: flex; align-items: center; justify-content: space-between; margin: 24px 0 12px; }
+.loot-h h3 { margin: 0; font: italic 800 22px Prompt, sans-serif; }
+.loot-h .cnt { font: 700 14px Prompt, sans-serif; color: var(--lime); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); }
+.loot { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
+.item {
+  position: relative; display: flex; flex-direction: column; min-height: 196px; padding: 12px; border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .1); background: rgba(0, 0, 0, .28); transition: border-color .4s var(--ease), background .4s var(--ease);
+}
+.item .pic { height: 92px; display: grid; place-items: center; margin-bottom: 8px; }
+.item .pic img { max-height: 92px; width: auto; filter: grayscale(1) brightness(.35); transition: filter .5s var(--ease), transform .5s var(--ease); }
+.item .qty { position: absolute; top: 8px; right: 8px; min-width: 32px; padding: 0 8px; border-radius: 8px; background: var(--lime); color: #142400; font: italic 800 16px/28px Prompt, sans-serif; text-align: center; opacity: 0; transform: scale(.6); transition: opacity .3s var(--ease), transform .4s var(--ease); }
+.item h4 { margin: 0; font: 700 15px/1.3 Prompt, sans-serif; color: var(--mute); }
+.item p { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--mute); }
+.item .lock { margin-top: auto; padding-top: 8px; font: 700 12px Prompt, sans-serif; color: var(--mute); display: flex; align-items: center; gap: 4px; }
+.item.on { border-color: var(--lime); background: linear-gradient(180deg, rgba(183, 240, 0, .16), rgba(0, 0, 0, .25)); }
+.item.on .pic img { filter: none; transform: translateY(-2px); }
+.item.on h4 { color: var(--ink); }
+.item.on p { color: var(--dim); }
+.item.on .qty { opacity: 1; transform: none; }
+.item.on .lock { color: var(--lime); }
+.item.pop { animation: pop .6s var(--ease); }
+@keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(1.06); box-shadow: 0 0 0 6px rgba(183, 240, 0, .25), 0 0 40px rgba(183, 240, 0, .5); } 100% { transform: scale(1); } }
+.item .pts { font: italic 800 34px/1 Prompt, sans-serif; color: var(--mute); }
+.item.on .pts { color: var(--lime); }
+.item.legend { border-style: dashed; border-color: rgba(255, 154, 60, .55); }
+.item.legend .pic img { filter: grayscale(.4) brightness(.55); }
+.item.legend h4 { color: var(--ink); }
+.item.legend .lock { color: var(--orange); }
+.item.legend .rar { position: absolute; top: 8px; left: 8px; font: italic 800 11px Prompt, sans-serif; color: #2A1500; background: var(--orange); padding: 0 8px; border-radius: 4px; }
+
+.toast { position: fixed; left: 50%; bottom: 96px; z-index: 60; transform: translate(-50%, 24px); opacity: 0; pointer-events: none; padding: 8px 16px; border-radius: 999px; background: var(--lime); color: #142400; font: italic 800 15px Prompt, sans-serif; box-shadow: 0 10px 30px rgba(183, 240, 0, .4); transition: opacity .3s var(--ease), transform .4s var(--ease); width: max-content; max-width: calc(100% - 32px); text-align: center; line-height: 1.4; border-radius: 16px; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.fine { margin: 16px 0 0; font-size: 13px; color: var(--mute); }
+
+/* ---------- จอไอเทมเสื้อ ---------- */
+.item-scr .grid2 { display: grid; gap: 16px; }
+.gal { position: relative; }
+.gal .main { border-radius: 20px; border: 1px solid var(--line); overflow: hidden; background: #0A2016; aspect-ratio: 1; }
+.gal .main img { width: 100%; height: 100%; object-fit: cover; }
+.thumbs { display: flex; gap: 8px; margin-top: 8px; }
+.thumbs button { flex: 1; padding: 0; border-radius: 12px; overflow: hidden; border: 2px solid transparent; background: #0A2016; cursor: pointer; aspect-ratio: 1; }
+.thumbs button img { width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: opacity .3s var(--ease); }
+.thumbs button[aria-pressed="true"] { border-color: var(--lime); }
+.thumbs button[aria-pressed="true"] img, .thumbs button:hover img { opacity: 1; }
+.card-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.tagr { font: italic 800 12px Prompt, sans-serif; padding: 2px 8px; border-radius: 6px; background: var(--orange); color: #2A1500; }
+.tagv { font: 700 12px Prompt, sans-serif; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--lime); color: var(--lime); }
+.stats { margin: 16px 0 0; display: grid; gap: 8px; }
+.stats div { display: grid; grid-template-columns: 88px 1fr; gap: 12px; padding: 8px 12px; border-radius: 12px; background: rgba(0, 0, 0, .22); }
+.stats dt { font: 700 13px Prompt, sans-serif; color: var(--lime); letter-spacing: .04em; }
+.stats dd { margin: 0; font-size: 15px; }
+.date-box { margin-top: 16px; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: rgba(183, 240, 0, .08); }
+.date-box .d { font: italic 800 22px/1.1 Prompt, sans-serif; }
+.date-box .d small { display: block; font: 600 13px Sarabun, sans-serif; color: var(--dim); font-style: normal; }
+.date-box .left { margin-left: auto; text-align: center; font: italic 800 30px/1 Prompt, sans-serif; color: var(--lime); }
+.date-box .left small { display: block; font: 600 12px Prompt, sans-serif; color: var(--dim); font-style: normal; }
+
+/* ---------- จอเงื่อนไข ---------- */
+.quests { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.quests li { display: flex; gap: 12px; padding: 12px 16px; border-radius: 16px; background: var(--panel); border: 1px solid rgba(255, 255, 255, .1); }
+.quests .n { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: rgba(183, 240, 0, .14); color: var(--lime); font: italic 800 15px Prompt, sans-serif; }
+.quests b { display: block; font: 700 16px Prompt, sans-serif; }
+.quests span { color: var(--dim); font-size: 15px; }
+.quests .pend { border-style: dashed; border-color: rgba(255, 154, 60, .6); }
+.quests .pend .n { background: rgba(255, 154, 60, .16); color: var(--orange); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 24px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 16px; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.btn-p { background: linear-gradient(180deg, var(--lime-glow), var(--lime)); color: #142400; box-shadow: 0 10px 30px rgba(183, 240, 0, .28); }
+.btn-o { border: 1px solid rgba(255, 255, 255, .3); color: var(--ink); }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(.98); }
+.btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+/* แถบล่างแบบปุ่มคอนโทรลเลอร์ */
+.pad { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); background: rgba(3, 22, 13, .86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--line); }
+.pad-in { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.pad a { min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 999px; text-decoration: none; font: 700 15px Prompt, sans-serif; color: var(--ink); border: 1px solid rgba(255, 255, 255, .3); }
+.pad a.l { background: linear-gradient(180deg, var(--lime-glow), var(--lime)); color: #142400; border-color: transparent; }
+
+/* ---------- โปร ธ.ค. 69: วิธีจ่าย / 2 ทางเลือก / กติกา ---------- */
+.period { display: inline-block; margin-bottom: 8px; padding: 4px 12px; border-radius: 999px; background: rgba(183, 240, 0, .14); color: var(--lime); font: 700 13px Prompt, sans-serif; }
+.pays { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.pays button { min-height: 44px; padding: 4px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(0, 0, 0, .2); cursor: pointer; font: 600 13px/1.2 Prompt, sans-serif; transition: border-color .3s var(--ease), background .3s var(--ease); }
+.pays button:hover { border-color: rgba(183, 240, 0, .6); }
+.pays button[aria-checked="true"] { background: var(--lime); color: #142400; border-color: var(--lime); }
+.fuel .sh { position: absolute; bottom: -7px; right: 8px; font: italic 800 10px/16px Prompt, sans-serif; padding: 0 6px; border-radius: 4px; background: var(--orange); color: #2A1500; }
+.item .pic svg { width: 76px; height: 76px; }
+.pick { margin: 0 0 12px; font: italic 800 16px Prompt, sans-serif; color: var(--orange); }
+.route { padding: 12px; border-radius: 20px; border: 1px solid rgba(183, 240, 0, .35); background: rgba(0, 0, 0, .18); }
+.route.gold { border-color: rgba(255, 154, 60, .6); background: rgba(255, 154, 60, .06); }
+.rt { margin: 0 0 12px; font: 700 17px Prompt, sans-serif; display: flex; align-items: center; gap: 8px; }
+.rt span { font: italic 800 12px Prompt, sans-serif; padding: 2px 8px; border-radius: 6px; background: var(--lime); color: #142400; }
+.route.gold .rt span { background: var(--orange); color: #2A1500; }
+.or { text-align: center; margin: 8px 0; font: italic 800 15px Prompt, sans-serif; color: var(--mute); letter-spacing: .1em; }
+.pts-bar { margin-top: 16px; padding: 12px 16px; border-radius: 16px; border: 1px solid var(--line); background: rgba(183, 240, 0, .06); font: 700 15px Prompt, sans-serif; }
+.pts-bar b { font: italic 800 26px Prompt, sans-serif; color: var(--lime); margin-right: 4px; }
+.pts-bar span { color: var(--dim); font: 500 14px Sarabun, sans-serif; margin-left: 4px; }
+.pts-bar a { color: var(--lime); }
+.rule-h { margin: 24px 0 12px; font: italic 800 20px Prompt, sans-serif; color: var(--lime); }
+.quests .leg { border-color: rgba(255, 154, 60, .5); }
+.quests .leg .n { background: rgba(255, 154, 60, .16); color: var(--orange); }
+.ex { display: grid; gap: 12px; }
+.ex div { padding: 12px 16px; border-radius: 16px; background: var(--panel); border: 1px solid rgba(255, 255, 255, .1); }
+.ex b { display: block; font: 700 15px Prompt, sans-serif; margin-bottom: 4px; }
+.ex span { display: block; color: var(--dim); font-size: 15px; }
+.shirt-rule { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.shirt-rule li { padding: 8px 12px; border-radius: 12px; border: 1px dashed rgba(255, 154, 60, .5); font-size: 15px; }
+.shirt-rule b { color: var(--orange); font-family: Prompt, sans-serif; }
+
+/* ---------- ยกระดับหน้าตา (รอบ 2) ---------- */
+.hero-shirt::before {   /* แสงหมุนหลังไอเทม */
+  content: ""; position: absolute; inset: -22%; z-index: -1; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(183, 240, 0, .16) 0 8deg, transparent 8deg 22deg);
+  mask-image: radial-gradient(circle, #000 30%, transparent 68%); -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 68%);
+  animation: spin 24s linear infinite;
+}
+.hero-shirt::after {   /* แท่นวางไอเทม */
+  content: ""; position: absolute; left: 8%; right: 8%; bottom: -14px; height: 28px; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(183, 240, 0, .55), rgba(183, 240, 0, .08) 70%, transparent);
+}
+@keyframes spin { to { transform: rotate(1turn); } }
+.title-scr { position: relative; isolation: isolate; }
+.title-scr .spark { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--lime-glow); box-shadow: 0 0 10px var(--lime); opacity: 0; animation: rise 6s linear infinite; z-index: -1; }
+@keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-260px); opacity: 0; } }
+.logo-q { position: relative; }
+.logo-q::after { content: "OASIS PARK EDITION"; display: block; margin-top: 8px; font: 700 12px Prompt, sans-serif; letter-spacing: .4em; color: var(--dim); font-style: normal; text-shadow: none; }
+
+/* การ์ดไอเทม: กรอบเรืองตามระดับ + สปอตไลต์หลังรูป + แสงวิ่งตอนปลดล็อก */
+.item { isolation: isolate; }
+.item .pic { position: relative; height: 104px; }
+.item .pic::before { content: ""; position: absolute; inset: 6px 18%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .05), transparent); transition: background .5s var(--ease); }
+.item.on .pic::before { background: radial-gradient(closest-side, rgba(183, 240, 0, .45), rgba(183, 240, 0, .06) 70%, transparent); }
+.item .pic { height: 128px; }
+.item .pic img { max-height: 128px; height: 128px; width: auto; }
+.item .lock .lk { width: 18px; height: 18px; flex: none; opacity: .8; }
+.hero-shirt img { border-radius: 28px; height: auto; aspect-ratio: 1; object-fit: cover; }
+.item.on { box-shadow: 0 0 0 1px rgba(183, 240, 0, .35), 0 12px 30px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .12); }
+.item.on::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .22) 50%, transparent 65%); transform: translateX(-120%); }
+.item.pop::after { animation: shine .9s var(--ease) .1s; }
+@keyframes shine { to { transform: translateX(120%); } }
+.item.legend.on { border-color: var(--orange); background: linear-gradient(180deg, rgba(255, 154, 60, .22), rgba(0, 0, 0, .25)); box-shadow: 0 0 0 1px rgba(255, 154, 60, .5), 0 0 30px rgba(255, 154, 60, .25); }
+.item.legend.on .pic::before { background: radial-gradient(closest-side, rgba(255, 154, 60, .55), transparent); }
+.item.legend.on .qty { background: var(--orange); color: #2A1500; }
+.item.legend.on .lock { color: var(--orange); }
+.route { position: relative; }
+.route .rt { padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.or { display: flex; align-items: center; gap: 12px; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .25), transparent); }
+.panel { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 20px 50px rgba(0, 0, 0, .3); }
+
+/* ---------- ข้อเสนอเวก้า รอบ 03 ---------- */
+/* 1) จอเริ่มเกม */
+.title-scr { padding-top: 0; }
+.title-scr .badge { font-size: 12px; }
+.logo-q { margin-top: 8px; font-size: clamp(40px, 11vw, 80px); }
+.logo-q::after { margin-top: 4px; }
+.title-scr .lead { margin-top: 8px; font-size: 15px; line-height: 1.5; max-width: 340px; }
+.hero-shirt { width: min(320px, 78vw, 37vh); margin: 4px auto 0; }
+.hero-shirt::before, .hero-shirt::after { display: none; }
+.hero-shirt img { border: 0; border-radius: 0; box-shadow: none; animation: none;
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%); mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 100%); }
+.hero-shirt .rar { top: 10px; right: 6px; }
+.menu { margin-top: 0; gap: 10px; }
+.menu button, .menu a { padding: 10px 16px; }
+
+/* 2) การ์ดรางวัล: ล็อกยังเห็นทรงสินค้า + กุญแจ · ป้ายจำนวนมีแถวของตัวเอง · ปลดล็อกวง HUD สว่างครั้งเดียว */
+.item .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; margin-bottom: 4px; }
+.item .qty, .item .rar { position: static; }
+.item .rar { order: -1; }
+.item .pic img { filter: grayscale(.9) brightness(.6) contrast(.95); }
+.item.legend .pic img { filter: grayscale(.55) brightness(.68); }
+.item.on .pic img, .item.legend.on .pic img { filter: none; }
+.item .pic img.lkb { position: absolute; right: 12%; bottom: 8px; width: 34px; height: 34px; max-height: 34px; transform: none; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .6)); }
+.item .pic::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: 2px; height: 34px; border-radius: 50%; background: radial-gradient(closest-side, rgba(212, 255, 58, .95), rgba(183, 240, 0, .35) 60%, transparent); opacity: 0; pointer-events: none; }
+.item.pop .pic::after { animation: hud .9s var(--ease) 1; }
+@keyframes hud { 0% { opacity: 0; transform: scaleX(.6); } 35% { opacity: 1; transform: scaleX(1.08); } 100% { opacity: 0; transform: scaleX(1); } }
+.item.legend.on .pic::after { background: radial-gradient(closest-side, rgba(255, 196, 90, .95), rgba(255, 154, 60, .35) 60%, transparent); }
+.pick { color: var(--lime); }          /* สีทองสงวนไว้ให้เสื้อ VIP เท่านั้น */
+.ppl .err { color: #FF8A8A; }
+.box.bad { border-color: #FF8A8A; }
+
+/* 3) สรุปผลใต้ยอดเติม */
+.next .got { display: block; margin-bottom: 6px; color: var(--ink); }
+.next .got b { color: var(--lime); }
+.next .got .gold { color: var(--orange); }
+.next .need { display: block; color: var(--dim); }
+
+@media (min-width: 760px) {
+  main { padding-top: 32px; }
+  .panel { padding: 24px; }
+  .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .item-scr .grid2 { grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+  .pad-in { max-width: 420px; margin: 0 0 0 auto; }
+  .pad { left: auto; right: 16px; bottom: 16px; border-radius: 999px; border: 1px solid var(--line); }
+  .toast { bottom: 104px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#game">ข้ามไปเนื้อหา</a>
+
+<header class="top">
+  <div class="top-in">
+    <img src="assets/img/web/brand/logo-emblem-256.webp" alt="" width="36" height="36">
+    <span class="t">FUEL <span>QUEST</span></span>
+    <a class="home" href="index.html">กลับเว็บหลัก</a>
+  </div>
+</header>
+
+<main id="game">
+
+  <!-- จอ 0: หน้าเริ่มเกม -->
+  <section class="screen title-scr on" id="s-title" aria-labelledby="h-title">
+    <i class="spark" style="left:12%;bottom:30%;animation-delay:0s" aria-hidden="true"></i><i class="spark" style="left:26%;bottom:52%;animation-delay:1.4s" aria-hidden="true"></i><i class="spark" style="left:78%;bottom:40%;animation-delay:0.7s" aria-hidden="true"></i><i class="spark" style="left:88%;bottom:62%;animation-delay:2.6s" aria-hidden="true"></i><i class="spark" style="left:64%;bottom:24%;animation-delay:3.3s" aria-hidden="true"></i><i class="spark" style="left:40%;bottom:70%;animation-delay:4.1s" aria-hidden="true"></i><i class="spark" style="left:8%;bottom:66%;animation-delay:5s" aria-hidden="true"></i>
+    <span class="badge">OASIS PARK · บางจาก เขาย้อย</span>
+    <h1 class="logo-q" id="h-title">FUEL<b>QUEST</b></h1>
+    <p class="lead">โปร 1–15 ธ.ค. 2569 · กรอกยอดเติม ดูของแถมที่ได้ และเก็บไอเทมหายาก เสื้อ OASIS PARK</p>
+    <div class="hero-shirt">
+      <img src="assets/img/web/quest/hero.webp" alt="เสื้อแขนยาว OASIS PARK ลอยเหนือแท่นเรืองแสงกลางลานปั๊มยามค่ำ" width="900" height="900">
+      <span class="rar">LEGENDARY</span>
+    </div>
+    <ul class="menu" id="menu" role="menu" aria-label="เมนูเกม">
+      <li role="none"><button role="menuitem" class="primary" data-go="s-calc"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span>เริ่มภารกิจ<small>เลื่อนยอดเติม ดูของแถมที่ได้</small></span><span class="arr" aria-hidden="true">▶</span></button></li>
+      <li role="none"><button role="menuitem" data-go="s-item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3c0 2-1.8 3-4 3S8 5 8 3z"/></svg></span><span>ไอเทม: เสื้อ OASIS PARK<small>ดูแบบเสื้อ ด้านหน้า ด้านหลัง เนื้อผ้า</small></span><span class="arr" aria-hidden="true">▶</span></button></li>
+      <li role="none"><button role="menuitem" data-go="s-rule"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span>กติกา &amp; เงื่อนไข<small>เงื่อนไขและตัวอย่างการคำนวณ</small></span><span class="arr" aria-hidden="true">▶</span></button></li>
+      <li role="none"><a role="menuitem" href="register.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 7h7l-5.6 4.3L18.5 21 12 16.7 5.5 21l2.1-7.7L2 9h7z"/></svg></span><span>สมัคร VIP ฟรี<small>ปลดล็อกสิทธิ์รับเสื้อ และแต้มสะสม</small></span><span class="arr" aria-hidden="true">▶</span></a></li>
+    </ul>
+    <p class="press no-js-hide" aria-hidden="true">▲▼ เลือก · ENTER ตกลง</p>
+  </section>
+
+  <!-- จอ 1: ภารกิจ — เครื่องคิดของแถม -->
+  <section class="screen" id="s-calc" aria-labelledby="h-calc">
+    <button class="back no-js-hide" data-go="s-title">◀ เมนู</button>
+    <span class="period">โปรโมชั่น 1–15 ธ.ค. 2569</span>
+    <h2 class="ttl" id="h-calc">เติมเท่านี้ <em>ได้อะไร?</em></h2>
+    <p class="sub">เลือกน้ำมัน วิธีจ่าย แล้วเลื่อนยอดเติม ของแถมที่ปลดล็อกจะสว่างขึ้น</p>
+
+    <div class="calc">
+      <div class="panel">
+        <h3 class="step-h"><b>1</b>เลือกน้ำมัน</h3>
+        <div class="fuels" id="fuels" role="radiogroup" aria-label="ชนิดน้ำมัน"></div>
+
+        <h3 class="step-h" style="margin-top:16px"><b>2</b>จ่ายด้วย</h3>
+        <div class="pays" id="pays" role="radiogroup" aria-label="วิธีชำระเงิน">
+          <button type="button" role="radio" data-pay="cash">เงินสด</button>
+          <button type="button" role="radio" data-pay="card">บัตรเครดิต</button>
+          <button type="button" role="radio" data-pay="qr">QR Code</button>
+          <button type="button" role="radio" data-pay="fleet">Fleet Card</button>
+        </div>
+
+        <label class="vip-tg">
+          <input type="checkbox" id="vip" checked>
+          <span class="sw" aria-hidden="true"></span>
+          <span><b>ฉันเป็นสมาชิก VIP</b><small>เติม 1 ลิตร ได้ 1 แต้ม · มีสิทธิ์รับเสื้อ</small></span>
+        </label>
+
+        <div class="gauge-wrap">
+          <h3 class="step-h"><b>3</b>เลื่อนยอดเติม</h3>
+          <div class="inputs">
+            <label class="fld" for="in-baht"><span>เติมเป็นเงิน</span>
+              <span class="box"><input id="in-baht" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-describedby="ppl in-err"><em>บาท</em></span></label>
+            <span class="eq" aria-hidden="true">⇄</span>
+            <label class="fld" for="in-lit"><span>หรือเป็นลิตร</span>
+              <span class="box"><input id="in-lit" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-describedby="ppl in-err"><em>ลิตร</em></span></label>
+          </div>
+          <p class="ppl"><span id="ppl"></span> <span class="err" id="in-err" role="alert"></span></p>
+          <div class="next" id="next" aria-live="polite"></div>
+          <div class="slider" id="slider">
+            <div class="track"><div class="fill"></div></div>
+            <div class="marks" id="marks" aria-hidden="true"></div>
+            <input type="range" id="range" min="0" max="30000" step="100" value="1000" aria-label="ยอดเติม (บาท)" aria-valuetext="1,000 บาท">
+            <span class="knob" aria-hidden="true"></span>
+          </div>
+          <div class="scale" id="scale" aria-hidden="true"><span>0</span><span>250 ลิตร</span><span>500 ลิตร</span><span>750 ลิตร</span><span>1,000 ลิตร</span></div>
+          <div class="ctrl">
+            <button class="pm" data-d="-100" aria-label="ลด 100 บาท">−</button>
+            <button class="chip" data-v="1200">1,200</button>
+            <button class="chip" data-l="150">150 ลิตร</button>
+            <button class="chip" data-v="10000">10,000</button>
+            <button class="chip" data-l="1000">1,000 ลิตร</button>
+            <button class="pm" data-d="100" aria-label="เพิ่ม 100 บาท">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="loot-h"><h3 id="loot-title">ของที่ได้</h3><span class="cnt" id="cnt">0 รายการ</span></div>
+        <div id="routes"></div>
+        <div class="pts-bar" id="pts"></div>
+        <p class="fine">คำนวณคร่าวๆ จากราคาหน้าปั๊มล่าสุด (<span id="eff">—</span>) ลิตรจริงดูที่ตู้จ่าย · น้ำดื่ม 2 ขวด เปลี่ยนเป็น M-150 ได้ 1 ขวด · ของแถมยึดตามหน้าปั๊มและมีจนกว่าของจะหมด</p>
+      </div>
+    </div>
+  </section>
+  <!-- จอ 2: ไอเทมเสื้อ -->
+  <section class="screen item-scr" id="s-item" aria-labelledby="h-item">
+    <button class="back no-js-hide" data-go="s-title">◀ เมนู</button>
+    <div class="grid2">
+      <div class="gal">
+        <div class="main"><img id="gal-main" src="assets/img/web/shirt/shirt-front.jpg" alt="เสื้อ OASIS PARK ด้านหน้า" width="800" height="800"></div>
+        <div class="thumbs" role="group" aria-label="เลือกภาพเสื้อ">
+          <button aria-pressed="true" data-src="assets/img/web/shirt/shirt-front.jpg" data-alt="เสื้อ OASIS PARK ด้านหน้า"><img src="assets/img/web/shirt/shirt-front.jpg" alt="ด้านหน้า"></button>
+          <button aria-pressed="false" data-src="assets/img/web/shirt/shirt-back.jpg" data-alt="เสื้อ OASIS PARK ด้านหลัง"><img src="assets/img/web/shirt/shirt-back.jpg" alt="ด้านหลัง"></button>
+          <button aria-pressed="false" data-src="assets/img/web/shirt/shirt-fabric.jpg" data-alt="เนื้อผ้าเสื้อ OASIS PARK"><img src="assets/img/web/shirt/shirt-fabric.jpg" alt="เนื้อผ้า"></button>
+        </div>
+      </div>
+      <div>
+        <div class="card-h"><span class="tagr">LEGENDARY</span><span class="tagv">เฉพาะสมาชิก VIP</span></div>
+        <h2 class="ttl" id="h-item">เสื้อคอลเลกชันแรก <em>OASIS PARK</em></h2>
+        <p class="sub" style="margin-bottom:0">เติมน้ำมันให้รถ เติมความเท่ให้คุณ</p>
+        <dl class="stats">
+          <div><dt>ทรง</dt><dd>แขนยาว คอกลม ขอบคอและปลายแขนสีไลม์</dd></div>
+          <div><dt>สี / ลาย</dt><dd>ดำ ลายพาดไลม์นีออน ทั้งหน้าและหลัง</dd></div>
+          <div><dt>โลโก้</dt><dd>หน้าอก: บางจาก และ OASIS PARK · กลางหลัง: OASIS PARK</dd></div>
+          <div><dt>เนื้อผ้า</dt><dd>น้ำหนักเบา ระบายอากาศดี ซับเหงื่อ แห้งเร็ว</dd></div>
+        </dl>
+        <ul class="shirt-rule">
+          <li><b>เติม 150 ลิตรขึ้นไป</b> ไฮดีเซล S หรือดีเซล B20</li>
+          <li><b>สมาชิก VIP เท่านั้น</b> จ่ายได้ทั้งเงินสด บัตรเครดิต QR Code และ Fleet Card</li>
+          <li><b>เลือกรับเสื้อ 1 ตัว หรือของแถมปกติ</b> ยอดที่เหลือหลังหัก 150 ลิตร ยังได้น้ำดื่มตามยอด</li>
+        </ul>
+        <div class="date-box">
+          <div class="d">5 ธ.ค. 2569<small>เริ่มแจกเสื้อ</small></div>
+          <div class="left" id="days">—<small>วัน</small></div>
+        </div>
+        <div class="btns">
+          <button class="btn btn-p" data-go="s-calc" style="border:0;cursor:pointer">ลองคำนวณของแถม ▶</button>
+          <a class="btn btn-o" href="register.html">สมัคร VIP ฟรี</a>
+        </div>
+        <p class="fine">วันแจกอาจเลื่อนตามการจัดส่งสินค้า · สีจริงอาจต่างจากหน้าจอเล็กน้อย</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- จอ 3: กติกา -->
+  <section class="screen" id="s-rule" aria-labelledby="h-rule">
+    <button class="back no-js-hide" data-go="s-title">◀ เมนู</button>
+    <h2 class="ttl" id="h-rule">กติกา <em>&amp; เงื่อนไข</em></h2>
+    <p class="sub">ของแถมยึดตามหน้าปั๊ม โปรโมชั่นอาจเปลี่ยนแปลงได้ ติดตามล่าสุดทาง LINE OA</p>
+
+    <h3 class="rule-h">โปรของแถม 1–15 ธ.ค. 2569</h3>
+    <ol class="quests">
+      <li><span class="n">1</span><span><b>เติมน้ำมันทุกชนิด ทุก 1,000 บาท รับน้ำดื่ม 1.5 ลิตร 1 ขวด</b><span>เติม 3,000 บาท รับน้ำดื่ม 3 ขวด</span></span></li>
+      <li><span class="n">2</span><span><b>กลุ่มดีเซล เติมครบ 1,200 บาท รับ M-150 เพิ่ม 1 ขวด</b><span>ยกเว้นชำระด้วย Fleet Card</span></span></li>
+      <li><span class="n">3</span><span><b>กลุ่มแก๊สโซฮอล์ เติมครบ 1,200 บาท รับเบอร์รี่เพิ่ม 1 กล่อง</b><span>ยกเว้นชำระด้วย Fleet Card</span></span></li>
+      <li><span class="n">4</span><span><b>เติมครบ 10,000 บาท เลือกรับน้ำดื่มหรือ M-150 ได้</b><span>เช่น เติม 10,000 บาท เลือกรับได้ 10 ขวด จะเป็นน้ำดื่มหรือ M-150 ก็ได้ · ยอดต่ำกว่า 10,000 บาท รับเป็นน้ำดื่ม</span></span></li>
+      <li><span class="n">5</span><span><b>เติมตั้งแต่ 100 ลิตร รับคูปองอาหารฟรี</b><span>ใช้ที่ศูนย์อาหาร เปิด 07.00–15.00 น.</span></span></li>
+      <li><span class="n">6</span><span><b>น้ำดื่ม 2 ขวด เปลี่ยนเป็น M-150 ได้ 1 ขวด</b><span>สมาชิก VIP เติม 1 ลิตร ได้ 1 แต้ม</span></span></li>
+    </ol>
+
+    <h3 class="rule-h">โปรเสื้อ OASIS PARK เริ่ม 5 ธ.ค. 2569</h3>
+    <ol class="quests">
+      <li class="leg"><span class="n">★</span><span><b>เติมไฮดีเซล S หรือดีเซล B20 ตั้งแต่ 150 ลิตรขึ้นไป</b><span>ไม่รวมไฮพรีเมียมดีเซล · จ่ายด้วยเงินสด บัตรเครดิต QR Code หรือ Fleet Card ได้ทั้งหมด</span></span></li>
+      <li class="leg"><span class="n">★</span><span><b>ต้องเป็นสมาชิก VIP เท่านั้น</b><span>ยังไม่เป็นสมาชิก สมัครฟรีได้ที่หน้าสมัคร VIP</span></span></li>
+      <li class="leg"><span class="n">★</span><span><b>เลือกรับเสื้อ 1 ตัว หรือรับของแถมปกติ</b><span>เลือกรับเสื้อ ยอด 150 ลิตรแรกจะไม่ได้รับน้ำดื่มและ M-150 · ยอดที่เหลือหลังหัก 150 ลิตร นับทุก 1,000 บาท รับน้ำดื่มตามจำนวน</span></span></li>
+    </ol>
+
+    <h3 class="rule-h">ตัวอย่าง</h3>
+    <div class="ex">
+      <div><b>ไฮดีเซล S 150 ลิตร · 5,920.50 บาท</b><span>ทางเลือก 1: รับเสื้อ 1 ตัว</span><span>ทางเลือก 2: รับน้ำดื่ม 5 ขวด และ M-150 1 ขวด</span></div>
+      <div><b>ดีเซล B20 250 ลิตร · 8,257.50 บาท</b><span>ทางเลือก 1: รับน้ำดื่ม 8 ขวด และ M-150 1 ขวด</span><span>ทางเลือก 2: รับเสื้อ 1 ตัว (หัก 150 ลิตร 4,954.50 บาท) ยอดที่เหลือ 3,303 บาท รับน้ำดื่ม 3 ขวด</span></div>
+      <div><b>ไฮดีเซล S 450 ลิตร · 17,761.50 บาท</b><span>ทางเลือก 1: รับน้ำดื่มหรือ M-150 รวม 17 ขวด</span><span>ทางเลือก 2: รับเสื้อ 1 ตัว (หัก 150 ลิตร 5,920.50 บาท) ยอดที่เหลือ 11,841 บาท รับน้ำดื่มหรือ M-150 รวม 11 ขวด</span></div>
+      <p class="fine" style="margin:0">ตัวอย่างคิดจากราคาไฮดีเซล S 39.47 บาท และดีเซล B20 33.03 บาท ต่อลิตร จ่ายเงินสด · ทุกตัวอย่างเติมเกิน 100 ลิตร รับคูปองอาหารด้วย</p>
+    </div>
+    <div class="btns">
+      <button class="btn btn-p" data-go="s-calc" style="border:0;cursor:pointer">ลองคำนวณเอง ▶</button>
+      <a class="btn btn-o" href="https://line.me/R/ti/p/@087rhavv" target="_blank" rel="noopener">สอบถามทาง LINE OA</a>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<nav class="pad" aria-label="ติดต่อปั๊ม">
+  <div class="pad-in">
+    <a href="tel:0954414142">โทรเลย</a>
+    <a href="https://maps.app.goo.gl/FMdbPYjpVNQoEC7d7" target="_blank" rel="noopener">นำทาง</a>
+    <a class="l" href="https://line.me/R/ti/p/@087rhavv" target="_blank" rel="noopener">แอด LINE OA</a>
+  </div>
+</nav>
+
+<script src="data/prices.js"></script>
+<script src="assets/js/fuel-prices.js"></script>
+<script>
+(function () {
+  'use strict';
+  document.documentElement.classList.add('js');
+
+  /* ===== CONFIG: กติกาโปร 1–15 ธ.ค. 2569 + โปรเสื้อ (สปูนส่งมา 30 พ.ย. 69 + ตอบคำถามเพิ่ม) =====
+     - ทุก 1,000 บาท = น้ำ 1.5 ลิตร 1 ขวด (ทุกน้ำมัน)
+     - ครบ 1,200: ดีเซลได้ M-150 เพิ่ม 1 / แก๊สโซฮอล์ได้เบอร์รี่เพิ่ม 1 (ยกเว้น Fleet Card)
+       สปูนยืนยัน: 1,500 = น้ำ 1 + M-150 1 · 3,000 = น้ำ 3 + M-150 1
+     - ครบ 10,000: จำนวนขวดเลือกน้ำหรือ M-150 ได้ (ตัวอย่างที่ 3: 17,761.50 = 17 ขวด ไม่มีของ 1,200 แยก)
+     - 100 ลิตรขึ้นไป = คูปองอาหาร (สปูน: คงไว้) · B20/E20 น้ำ 2 เท่า = ยกเลิก
+     - เสื้อ: VIP + ไฮดีเซล S/ดีเซล B20 (ไม่รวมไฮพรีเมียมดีเซล) + 150 ลิตรขึ้นไป · ทุกวิธีจ่ายรวม Fleet Card
+       เลือกเสื้อ → หัก 150 ลิตร ยอดที่เหลือนับน้ำทุก 1,000 (ครบ 10,000 เลือกน้ำ/M-150 ได้) ไม่มีของ 1,200 */
+  var R = {
+    waterPer: 1000, bonusMin: 1200, choiceMin: 10000, couponLiters: 100, maxLiters: 1000,
+    shirt: { liters: 150, fuels: ['dieselS', 'b20'], date: '2026-12-05' }
+  };
+  var IMG = 'assets/img/web/';
+  var COLORS = { gasohol95: '#FF8A2A', gasohol91: '#3DBA5C', e20: '#9BD300', premium98: '#C9A24B', b20: '#2F8CFF', dieselS: '#3C5BFF', premiumDiesel: '#D8DEE0' };
+  var SHORT = { gasohol95: 'แก๊สโซฮอล์ 95', gasohol91: 'แก๊สโซฮอล์ 91', e20: 'แก๊สโซฮอล์ E20', premium98: 'ไฮพรีเมียม 98', b20: 'ดีเซล B20', dieselS: 'ไฮดีเซล S', premiumDiesel: 'ไฮพรีเมียมดีเซล' };
+  var ICON = {
+    can: '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="18" y="10" width="28" height="46" rx="6" fill="#C9A400"/><rect x="18" y="22" width="28" height="18" fill="#8B1A1A"/><text x="32" y="35" text-anchor="middle" font-family="Prompt" font-weight="800" font-size="9" fill="#FFD54A">M-150</text><rect x="22" y="6" width="20" height="6" rx="2" fill="#B9B9B9"/></svg>',
+    box: '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M16 16h32v40H16z" fill="#7B2A6E"/><path d="M16 16l6-8h20l6 8z" fill="#A23A92"/><circle cx="28" cy="36" r="5" fill="#E04A8A"/><circle cx="37" cy="40" r="5" fill="#5A2DA8"/><circle cx="32" cy="31" r="4" fill="#C2185B"/><rect x="38" y="2" width="4" height="12" fill="#ddd"/></svg>',
+    mix: '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="8" y="14" width="18" height="42" rx="7" fill="#7FD3FF" opacity=".85"/><rect x="11" y="8" width="12" height="7" rx="2" fill="#2F8CFF"/><rect x="34" y="18" width="22" height="38" rx="5" fill="#C9A400"/><rect x="34" y="28" width="22" height="14" fill="#8B1A1A"/><text x="45" y="38" text-anchor="middle" font-family="Prompt" font-weight="800" font-size="7" fill="#FFD54A">M-150</text></svg>'
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return n.toLocaleString('th-TH', { maximumFractionDigits: 2 }); };
+  var baht = function (n) { return n.toLocaleString('th-TH', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- สลับจอ + เมนูคีย์บอร์ด ---------- */
+  var screens = document.querySelectorAll('.screen');
+  function go(id, push) {
+    screens.forEach(function (s) { s.classList.toggle('on', s.id === id); });
+    window.scrollTo(0, 0);
+    if (push !== false) try { history.pushState({ s: id }, '', '#' + id.slice(2)); } catch (e) {}
+    var h = document.querySelector('#' + id + ' h1, #' + id + ' h2');
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]');
+    if (b) { e.preventDefault(); go(b.getAttribute('data-go')); }
+  });
+  window.addEventListener('popstate', function () { go(location.hash ? 's-' + location.hash.slice(1) : 's-title', false); });
+  if (/^#(calc|item|rule)$/.test(location.hash)) go('s-' + location.hash.slice(1), false);
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('#menu [role=menuitem]'));
+  var sel = 0;
+  function mark() { items.forEach(function (b, i) { b.classList.toggle('sel', i === sel); }); }
+  document.addEventListener('keydown', function (e) {
+    if (!$('s-title').classList.contains('on')) { if (e.key === 'Escape') go('s-title'); return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; mark(); items[sel].focus();
+    }
+  });
+  items.forEach(function (b, i) { b.addEventListener('focus', function () { sel = i; mark(); }); });
+
+  /* ---------- นับวันถึงวันแจกเสื้อ ---------- */
+  var left = Math.ceil((new Date(R.shirt.date + 'T00:00:00+07:00') - Date.now()) / 864e5);
+  $('days').innerHTML = left > 0 ? left + '<small>วัน</small>' : 'แจกแล้ว';
+
+  /* ---------- แกลเลอรีเสื้อ ---------- */
+  document.querySelectorAll('.thumbs button').forEach(function (b, _, all) {
+    b.addEventListener('click', function () {
+      all.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      $('gal-main').src = b.dataset.src; $('gal-main').alt = b.dataset.alt;
+    });
+  });
+
+  /* ---------- เครื่องคิดของแถม ---------- */
+  var data = window.FuelPrices ? window.FuelPrices.current() : null;
+  var fuels = (data && data.fuels || []).filter(function (f) { return typeof f.price === 'number'; });
+  var state = { fuel: 'dieselS', pay: 'cash', amt: 1000, vip: true, mode: 'baht', lit: 0 };   // mode: ลูกค้ากรอกเป็นบาทหรือลิตรล่าสุด (เปลี่ยนน้ำมันแล้วยึดค่านั้น)
+  var MAX_BAHT = 200000;
+  if (!fuels.some(function (f) { return f.id === state.fuel; }) && fuels[0]) state.fuel = fuels[0].id;
+  if (data && data.effective && data.effective.date) {
+    var d = new Date(data.effective.date + 'T00:00:00');
+    $('eff').textContent = 'มีผล ' + d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' });
+  }
+
+  var box = $('fuels');
+  fuels.forEach(function (f) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fuel'; b.setAttribute('role', 'radio'); b.dataset.id = f.id;
+    b.style.setProperty('--c', COLORS[f.id] || '#B7F000');
+    b.innerHTML = '<i></i><span>' + (SHORT[f.id] || f.name) + '<small>' + f.price.toFixed(2) + ' บาท/ลิตร</small></span>' +
+      (R.shirt.fuels.indexOf(f.id) >= 0 ? '<em class="sh" title="ร่วมโปรเสื้อ">เสื้อ</em>' : '');
+    b.addEventListener('click', function () { state.fuel = f.id; render(); });
+    box.appendChild(b);
+  });
+  function radioKeys(group, list, get, set) {
+    group.addEventListener('keydown', function (e) {
+      if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].indexOf(e.key) < 0) return;
+      e.preventDefault();
+      var i = list.indexOf(get());
+      i = (i + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length;
+      set(list[i]); render(); group.children[i].focus();
+    });
+  }
+  radioKeys(box, fuels.map(function (f) { return f.id; }), function () { return state.fuel; }, function (v) { state.fuel = v; });
+  var pays = $('pays');
+  Array.prototype.forEach.call(pays.children, function (b) { b.addEventListener('click', function () { state.pay = b.dataset.pay; render(); }); });
+  radioKeys(pays, ['cash', 'card', 'qr', 'fleet'], function () { return state.pay; }, function (v) { state.pay = v; });
+
+  var range = $('range');
+  range.addEventListener('input', function () { state.mode = 'baht'; state.amt = +range.value; render(); });
+  /* ช่องกรอกบาท/ลิตร: พิมพ์ช่องไหน อีกช่องคำนวณตาม (ไม่จัดรูปแบบช่องที่กำลังพิมพ์ จัดตอนออกจากช่อง) */
+  var inB = $('in-baht'), inL = $('in-lit');
+  function num(v) { v = String(v).replace(/[,\s]/g, ''); return v === '' ? 0 : (/^\d*\.?\d*$/.test(v) ? parseFloat(v) || 0 : NaN); }
+  function onType(el, mode) {
+    var v = num(el.value), err = $('in-err');
+    el.closest('.box').classList.toggle('bad', isNaN(v));
+    if (isNaN(v)) { err.textContent = 'ใส่เป็นตัวเลขเท่านั้น'; return; }
+    var f = curFuel(), maxL = f ? MAX_BAHT / f.price : 0;
+    if (mode === 'baht' ? v > MAX_BAHT : v > maxL) { err.textContent = 'สูงสุด ' + fmt(MAX_BAHT) + ' บาทต่อครั้ง'; v = mode === 'baht' ? MAX_BAHT : maxL; }
+    else err.textContent = '';
+    state.mode = mode;
+    if (mode === 'baht') state.amt = v; else state.lit = v;
+    render();
+  }
+  inB.addEventListener('input', function () { onType(inB, 'baht'); });
+  inL.addEventListener('input', function () { onType(inL, 'lit'); });
+  [inB, inL].forEach(function (el) {
+    el.addEventListener('focus', function () { setTimeout(function () { el.select(); }, 0); });
+    el.addEventListener('blur', function () { el.closest('.box').classList.remove('bad'); $('in-err').textContent = ''; setTimeout(render, 0); });   // รอให้ focus ออกจากช่องก่อน แล้วค่อยจัดรูปแบบตัวเลข
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
+  });
+  function curFuel() { return fuels.find(function (f) { return f.id === state.fuel; }); }
+  document.querySelectorAll('.ctrl button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = curFuel();
+      if (b.dataset.l) { state.mode = 'lit'; state.lit = +b.dataset.l; render(); return; }
+      var v = b.dataset.v ? +b.dataset.v : Math.round(state.amt / 100) * 100 + (+b.dataset.d);
+      state.mode = 'baht'; state.amt = Math.max(0, Math.min(MAX_BAHT, v)); render();
+    });
+  });
+  $('vip').addEventListener('change', function (e) { state.vip = e.target.checked; render(); });
+
+  /* ของแถมปกติจากยอดเงิน (bonus=false ใช้กับยอดที่เหลือหลังรับเสื้อ: ไม่มีของ 1,200) */
+  function freebies(fuel, amt, withBonus) {
+    var n = Math.floor(amt / R.waterPer + 1e-9);
+    var out = [];
+    var choice = amt >= R.choiceMin;
+    out.push({ key: 'water', on: n > 0, qty: n ? n + ' ขวด' : '', name: choice ? 'น้ำดื่ม หรือ M-150' : 'น้ำดื่ม 1.5 ลิตร',
+      desc: choice ? 'ครบ 10,000 บาท เลือกน้ำดื่มหรือ M-150 ได้ รวม ' + n + ' ขวด' : 'ทุก 1,000 บาท รับ 1 ขวด',
+      pic: '<img src="assets/img/web/quest/' + (choice ? 'water-or-m150' : 'water15') + '.webp" alt="" loading="lazy">', lock: 'ปลดล็อกที่ 1,000 บาท', at: 1000 });
+    if (withBonus && !choice) {
+      var diesel = fuel && fuel.category === 'diesel', fleet = state.pay === 'fleet';
+      out.push({ key: 'bonus', on: !fleet && amt >= R.bonusMin, qty: amt >= R.bonusMin && !fleet ? (diesel ? '1 ขวด' : '1 กล่อง') : '',
+        name: diesel ? 'M-150 เพิ่ม' : 'เบอร์รี่ เพิ่ม', desc: (diesel ? 'กลุ่มดีเซล' : 'กลุ่มแก๊สโซฮอล์') + ' เติมครบ 1,200 บาท',
+        pic: '<img src="assets/img/web/quest/' + (diesel ? 'm150' : 'berry') + '.webp" alt="" loading="lazy">', lock: fleet ? 'ไม่ร่วมรายการเมื่อจ่ายด้วย Fleet Card' : 'ปลดล็อกที่ 1,200 บาท', at: fleet ? null : 1200 });
+    }
+    return out;
+  }
+  function coupon(fuel, liters) {
+    return { key: 'coupon', on: liters >= R.couponLiters, qty: '', name: 'คูปองอาหารฟรี', desc: 'เติมตั้งแต่ 100 ลิตร · ศูนย์อาหาร 07.00–15.00 น.',
+      pic: '<img src="assets/img/web/quest/coupon.webp" alt="" loading="lazy">',
+      lock: 'ปลดล็อกที่ 100 ลิตร' + (fuel ? ' (ประมาณ ' + fmt(Math.ceil(R.couponLiters * fuel.price)) + ' บาท)' : ''), at: fuel ? R.couponLiters * fuel.price : null };
+  }
+  function shirtStatus(fuel, liters) {
+    var okFuel = fuel && R.shirt.fuels.indexOf(fuel.id) >= 0;
+    var need = fuel ? R.shirt.liters * fuel.price : 0;
+    if (!okFuel) return { ok: false, why: 'เฉพาะไฮดีเซล S และดีเซล B20' };
+    if (!state.vip) return { ok: false, why: 'เฉพาะสมาชิก VIP', need: need };
+    if (liters + 1e-9 < R.shirt.liters) return { ok: false, why: 'ปลดล็อกที่ 150 ลิตร (' + baht(need) + ' บาท)', need: need };
+    return { ok: true, cut: need };
+  }
+
+  var prevOn = {}, first = true, toastT;
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 1800);
+  }
+  function card(it) {
+    return '<li class="item' + (it.on ? ' on' : '') + (it.legend ? ' legend' : '') + '" data-k="' + it.key + '">' +
+      '<div class="top">' + (it.legend ? '<span class="rar">LEGENDARY</span>' : '<span></span>') +
+      (it.on ? '<span class="qty">' + (it.qty || '✓') + '</span>' : '') + '</div>' +
+      '<div class="pic">' + it.pic + (it.on ? '' : '<img class="lkb" src="assets/img/web/quest/lock.webp" alt="">') + '</div><h4>' + it.name + '</h4><p>' + it.desc + '</p>' +
+      '<span class="lock">' + (it.on ? '✓ ได้รับ' : '<img class="lk" src="assets/img/web/quest/lock.webp" alt="">' + it.lock) + '</span></li>';
+  }
+
+  function render() {
+    var fuel = curFuel();
+    Array.prototype.forEach.call(box.children, function (b) { var on = b.dataset.id === state.fuel; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+    Array.prototype.forEach.call(pays.children, function (b) { var on = b.dataset.pay === state.pay; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+    if (state.mode === 'lit' && fuel) state.amt = Math.round(state.lit * fuel.price * 100) / 100;
+    // แถบเลื่อนยาวถึง 1,000 ลิตรของน้ำมันที่เลือก (ปัดขึ้นเป็นหลักร้อยบาท)
+    range.max = fuel ? Math.ceil(R.maxLiters * fuel.price / 100) * 100 : 30000;
+    var liters = fuel ? (state.mode === 'lit' ? state.lit : state.amt / fuel.price) : 0;
+    range.value = Math.min(state.amt, +range.max);
+    range.setAttribute('aria-valuetext', baht(state.amt) + ' บาท');
+    $('slider').style.setProperty('--p', Math.min(1, state.amt / +range.max));
+    var act = document.activeElement;
+    if (act !== inB) inB.value = baht(state.amt);
+    if (act !== inL) inL.value = fuel ? fmt(Math.round(liters * 100) / 100) : '';
+    document.querySelectorAll('.chip').forEach(function (c) {
+      c.classList.toggle('on', c.dataset.v ? +c.dataset.v === state.amt : !!fuel && Math.abs(liters - +c.dataset.l) < .001);
+    });
+    $('ppl').textContent = fuel ? (SHORT[fuel.id] || fuel.name) + ' ราคา ' + fuel.price.toFixed(2) + ' บาท/ลิตร' : 'ไม่มีข้อมูลราคา';
+
+    var normal = freebies(fuel, state.amt, true).concat([coupon(fuel, liters)]);
+    var sh = shirtStatus(fuel, liters);
+    var routes = $('routes'), html = '', onList = [], withShirt = [];
+
+    if (sh.ok) {   // เลือกได้ 2 ทาง
+      var rem = Math.round((state.amt - sh.cut) * 100) / 100;
+      withShirt = [{ key: 'shirt', on: true, legend: true, qty: '1 ตัว', name: 'เสื้อ OASIS PARK', desc: 'หักยอด 150 ลิตร ' + baht(sh.cut) + ' บาท',
+        pic: '<img src="assets/img/web/quest/shirt.webp" alt="" loading="lazy">' }]
+        .concat(freebies(fuel, rem, false).map(function (x) { x.key = 'r-' + x.key; x.desc = 'ยอดที่เหลือ ' + baht(rem) + ' บาท · ' + x.desc; return x; }))
+        .concat([coupon(fuel, liters)].map(function (x) { x.key = 'r-coupon'; return x; }));
+      html = '<p class="pick">เลือกรับได้ 1 ทาง</p>' +
+        '<div class="route"><h4 class="rt"><span>ทางเลือก 1</span>รับของแถมปกติ</h4><ul class="loot">' + normal.map(card).join('') + '</ul></div>' +
+        '<div class="or">หรือ</div>' +
+        '<div class="route gold"><h4 class="rt"><span>ทางเลือก 2</span>รับเสื้อ OASIS PARK</h4><ul class="loot">' + withShirt.map(card).join('') + '</ul></div>';
+      onList = normal.concat(withShirt);
+      $('loot-title').textContent = 'เลือกของรางวัล';
+      $('cnt').textContent = '2 ทางเลือก';
+    } else {
+      var lockShirt = { key: 'shirt', on: false, legend: true, name: 'เสื้อ OASIS PARK', desc: 'โปรเสื้อเริ่ม 5 ธ.ค. 2569 · เฉพาะสมาชิก VIP',
+        pic: '<img src="assets/img/web/quest/shirt.webp" alt="" loading="lazy">', lock: sh.why };
+      html = '<ul class="loot">' + normal.map(card).join('') + card(lockShirt) + '</ul>';
+      onList = normal;
+      $('loot-title').textContent = 'ของที่ได้';
+      $('cnt').textContent = normal.filter(function (x) { return x.on; }).length + ' รายการ';
+    }
+    routes.innerHTML = html;
+
+    // แต้ม VIP
+    $('pts').innerHTML = state.vip ? '<b>' + fmt(Math.floor(liters)) + '</b> แต้ม VIP <span>เติม 1 ลิตร ได้ 1 แต้ม</span>'
+      : '<span>ยังไม่เป็น VIP? <a href="register.html">สมัครฟรี</a> รับแต้มทุกลิตร และสิทธิ์รับเสื้อ</span>';
+
+    // ขีดบอกจุดปลดล็อกบนแถบ
+    var stops = [1000, 1200, 10000];
+    if (fuel) { stops.push(R.couponLiters * fuel.price); if (R.shirt.fuels.indexOf(fuel.id) >= 0) stops.push(R.shirt.liters * fuel.price); }
+    $('marks').innerHTML = stops.filter(function (v) { return v <= +range.max; }).map(function (v) {
+      return '<i class="' + (state.amt >= v ? 'hit' : '') + '" style="left:' + (v / +range.max * 100) + '%"></i>';
+    }).join('');
+
+    // สรุปสั้นใต้ยอดเติม (ดึงจากผลคำนวณเดียวกับการ์ด)
+    function got(list) {
+      return list.filter(function (x) { return x.on; }).map(function (x) {
+        if (x.key.indexOf('shirt') >= 0) return '<span class="gold">เสื้อ 1 ตัว</span>';
+        if (x.key.indexOf('water') >= 0) return (x.name.indexOf('M-150') >= 0 ? 'น้ำดื่มหรือ M-150 ' : 'น้ำดื่ม ') + x.qty;
+        if (x.key.indexOf('bonus') >= 0) return x.name.replace(' เพิ่ม', '') + ' ' + x.qty;
+        if (x.key.indexOf('coupon') >= 0) return 'คูปองอาหาร';
+        return x.name;
+      }).join(' · ');
+    }
+    var gotHtml;
+    if (sh.ok) gotHtml = 'เลือกได้ 1 ทาง: <b>①</b> ' + (got(normal) || '—') + ' <b>หรือ ②</b> ' + got(withShirt);
+    else gotHtml = got(normal) ? 'ได้รับแล้ว: ' + got(normal) : 'ยังไม่ได้ของแถม';
+
+    // ของถัดไป
+    var cands = normal.filter(function (it) { return !it.on && it.at; }).map(function (it) { return { name: it.name, at: it.at }; });
+    if (!sh.ok && sh.need && state.vip) cands.push({ name: 'สิทธิ์รับเสื้อ', at: sh.need });
+    if (state.amt < R.choiceMin && state.amt >= 1000) cands.push({ name: 'สิทธิ์เลือกน้ำดื่มหรือ M-150', at: R.choiceMin });
+    var nx = cands.filter(function (c) { return c.at > state.amt; }).sort(function (a, b) { return a.at - b.at; })[0];
+    $('next').innerHTML = '<span class="got">' + gotHtml + '</span>' + (nx
+      ? '<span class="need">เติมเพิ่มอีก <b>' + baht(Math.ceil((nx.at - state.amt) * 100) / 100) + ' บาท</b> ได้ <b>' + nx.name + '</b></span><div class="bar" style="--q:' + Math.min(1, state.amt / nx.at) + '"><i></i></div>'
+      : '<span class="need">' + (state.amt ? 'ได้ครบทุกอย่างในยอดนี้แล้ว' : 'กรอกยอดเติมเพื่อเริ่ม') + '</span>');
+
+    // เด้งการ์ดที่เพิ่งปลดล็อก
+    var newly = onList.filter(function (it) { return it.on && !prevOn[it.key] && !first; });
+    newly.forEach(function (it) { var el = routes.querySelector('[data-k="' + it.key + '"]'); if (el && !still) el.classList.add('pop'); });
+    if (newly.length) { toast('ปลดล็อก! ' + newly.map(function (x) { return x.name; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(' · ')); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} }
+    prevOn = {}; onList.forEach(function (it) { prevOn[it.key] = it.on; });
+    first = false;
+  }
+  if (/[?&]debug=1/.test(location.search)) window.__set = function (v) { state.mode = 'baht'; state.amt = v; render(); };   // ใช้ทดสอบตัวอย่างยอดทศนิยม
+  if (fuels.length) render();
+  else $('next').textContent = 'โหลดราคาน้ำมันไม่สำเร็จ ลองเปิดหน้าใหม่อีกครั้ง';
+})();
+</script>
+</body>
+</html>

@@ -141,3 +141,4 @@
   .jr-date-main small::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: #FF4D4D; vertical-align: 1px; animation: jr-ping 1.6s ease-out infinite; }
   .jr-date-main b { font-size: clamp(22px, 7vw, 30px); }
 }
+
