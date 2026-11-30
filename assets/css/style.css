@@ -460,7 +460,7 @@ dialog.op-modal::backdrop { animation: backdropIn .4s ease both; }
 /* =====================================================
    แก้ไข: ล้นจอมือถือ / ช่องว่างใหญ่เกิน / การ์ดบริการ 4 ใบเรียงสวย
    ===================================================== */
-html, body { overflow-x: hidden; max-width: 100%; }
+html, body { max-width: 100%; }   /* overflow-x ย้ายไป skin.css (v2.2.1): html hidden / body clip */
 .grid, .grid.wide, .grid.quick { min-width: 0; }
 .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
 .grid.wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }

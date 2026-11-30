@@ -117,3 +117,18 @@ body.nl { background: #021a10; }
 .vip3d { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; opacity: 0; transition: opacity 1s var(--ease); }
 .v3d-on .vip3d { opacity: 1; }
 .v3d-on > img { opacity: 0; transition: opacity .6s var(--ease); }
+
+/* ================= v2.2.1 แก้จอดำแทรกตอนเลื่อนขึ้นบนมือถือ (สปูนแจ้ง 30 พ.ย.) =================
+   ต้นเหตุ: กระจกเบลอ (backdrop-filter) หลายแผงเลื่อนทับพื้นหลังตรึง + ภาพเบลอขยับตามการเลื่อน
+   → มือถือ/LINE วาดไม่ทัน โชว์ช่องดำ · และ overflow-x: hidden ทั้ง html+body ทำให้ body กลายเป็นตัวเลื่อนเอง */
+html { background: #021a10; overflow-x: hidden; }
+body { overflow-x: clip; }
+.nl-amb { inset: auto; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; transform: translateZ(0); }
+@media (hover: none), (max-width: 860px) {
+  .nl .panel, .nl .jr-feat, .nl .vr-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(180deg, rgba(12, 52, 30, .95), rgba(5, 32, 19, .97)); }
+  .nl .btn-outline { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(8, 40, 24, .92); }
+  header.site, .nl header.site, .nl header.site.scrolled { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(3, 26, 16, .97); }
+  .sticky-bar, .nl .sticky-bar { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(3, 22, 13, .97); }
+  .nl-amb::before, .nl-amb::after { filter: none; }
+  .hero-bg { transform: scale(1.08); will-change: auto; }
+}

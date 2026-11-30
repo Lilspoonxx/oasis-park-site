@@ -28,9 +28,10 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; min-height: 100vh; min-height: 100dvh; color: var(--ink); font: 400 16px/1.6 Sarabun, sans-serif;
-  background: radial-gradient(120% 70% at 50% -10%, #0B4A2C 0%, var(--bg2) 45%, var(--bg) 100%) fixed, var(--bg);
-  overflow-x: hidden;
+  background: radial-gradient(120% 70% at 50% 0, #0B4A2C 0%, var(--bg2) 900px, var(--bg) 1600px), var(--bg);
+  overflow-x: clip;
 }
+html { background: var(--bg); overflow-x: hidden; }
 /* 30 พ.ย.: เอาเส้นสแกนจอ + กริดพื้นออก (สปูนอยากได้หน้าจอคลีนๆ) */
 h1, h2, h3, .btn, .menu button { font-family: Prompt, sans-serif; }
 img { max-width: 100%; display: block; }
@@ -364,6 +365,14 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
   .pad-in { max-width: 420px; margin: 0 0 0 auto; }
   .pad { left: auto; right: 16px; bottom: 16px; border-radius: 999px; border: 1px solid var(--line); }
   .toast { bottom: 104px; }
+}
+
+/* v2.2.1 แก้จอดำแทรกตอนเลื่อนบนมือถือ: ปิดกระจกเบลอบนจอสัมผัส ใช้พื้นทึบแทน */
+@media (hover: none), (max-width: 860px) {
+  .top-in, .panel, .pad { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .top-in { background: rgba(3, 26, 18, .97); }
+  .panel { background: rgba(6, 40, 26, .96); }
+  .pad { background: rgba(3, 22, 13, .97); }
 }
 
 @media (prefers-reduced-motion: reduce) {

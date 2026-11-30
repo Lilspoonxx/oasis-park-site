@@ -136,7 +136,8 @@
 
     // พารัลแลกซ์ของภาพเบลอด้านหลัง
     var bgs = document.querySelectorAll('.hero-bg');
-    if (bgs.length && !reduce) {
+    var touch = window.matchMedia && matchMedia('(hover: none)').matches;   // มือถือ: ไม่ขยับภาพเบลอตามการเลื่อน (ทำให้จอดำแทรก v2.2.1)
+    if (bgs.length && !reduce && !touch) {
       var tick = false;
       window.addEventListener('scroll', function () {
         if (tick) return; tick = true;
