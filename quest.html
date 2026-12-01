@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Sarabun:wght@400;500;600;700&display=swap">
+<script>document.documentElement.classList.add('js');</script><!-- v2.2.2: ใส่ใน head กันจอทุกจอโผล่ซ้อนแวบหนึ่งตอนเน็ตช้า -->
 <style>
 /* ดราฟต์ลูน่า 30 พ.ย. 69 — หน้าเกม "FUEL QUEST" ดูโปรเสื้อ + เครื่องคิดของแถมตามยอดเติม
    ข้อมูลโปรทั้งหมดคัดจากหน้า promotions.html / main.js ที่ขึ้นเว็บจริงแล้ว · เงื่อนไขเสื้อยังไม่ประกาศ → ล็อกไว้ (ดู CONFIG.shirt) */
@@ -225,6 +226,7 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 .date-box .d { font: italic 800 22px/1.1 Prompt, sans-serif; }
 .date-box .d small { display: block; font: 600 13px Sarabun, sans-serif; color: var(--dim); font-style: normal; }
 .date-box .left { margin-left: auto; text-align: center; font: italic 800 30px/1 Prompt, sans-serif; color: var(--lime); }
+.date-box .left.done { font-size: 20px; }
 .date-box .left small { display: block; font: 600 12px Prompt, sans-serif; color: var(--dim); font-style: normal; }
 
 /* ---------- จอเงื่อนไข ---------- */
@@ -336,7 +338,7 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 .menu button, .menu a { padding: 10px 16px; }
 
 /* 2) การ์ดรางวัล: ล็อกยังเห็นทรงสินค้า + กุญแจ · ป้ายจำนวนมีแถวของตัวเอง · ปลดล็อกวง HUD สว่างครั้งเดียว */
-.item .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; margin-bottom: 4px; }
+.item .item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; margin-bottom: 4px; }
 .item .qty, .item .rar { position: static; }
 .item .rar { order: -1; }
 .item .pic img { filter: grayscale(.9) brightness(.6) contrast(.95); }
@@ -539,11 +541,12 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
     </ol>
 
     <h3 class="rule-h">ตัวอย่าง</h3>
-    <div class="ex">
-      <div><b>ไฮดีเซล S 150 ลิตร · 5,920.50 บาท</b><span>ทางเลือก 1: รับเสื้อ 1 ตัว</span><span>ทางเลือก 2: รับน้ำดื่ม 5 ขวด และ M-150 1 ขวด</span></div>
-      <div><b>ดีเซล B20 250 ลิตร · 8,257.50 บาท</b><span>ทางเลือก 1: รับน้ำดื่ม 8 ขวด และ M-150 1 ขวด</span><span>ทางเลือก 2: รับเสื้อ 1 ตัว (หัก 150 ลิตร 4,954.50 บาท) ยอดที่เหลือ 3,303 บาท รับน้ำดื่ม 3 ขวด</span></div>
-      <div><b>ไฮดีเซล S 450 ลิตร · 17,761.50 บาท</b><span>ทางเลือก 1: รับน้ำดื่มหรือ M-150 รวม 17 ขวด</span><span>ทางเลือก 2: รับเสื้อ 1 ตัว (หัก 150 ลิตร 5,920.50 บาท) ยอดที่เหลือ 11,841 บาท รับน้ำดื่มหรือ M-150 รวม 11 ขวด</span></div>
-      <p class="fine" style="margin:0">ตัวอย่างคิดจากราคาไฮดีเซล S 39.47 บาท และดีเซล B20 33.03 บาท ต่อลิตร จ่ายเงินสด · ทุกตัวอย่างเติมเกิน 100 ลิตร รับคูปองอาหารด้วย</p>
+    <!-- v2.2.2: ตัวอย่างคำนวณจากราคาล่าสุดใน data/prices.js อัตโนมัติ (ข้อความด้านล่างเป็นค่าสำรองตอนไม่มี JS) -->
+    <div class="ex" id="ex">
+      <div data-ex="dieselS:150"><b>ไฮดีเซล S 150 ลิตร</b><span>ทางเลือก 1: รับน้ำดื่ม 5 ขวด และ M-150 1 ขวด</span><span>ทางเลือก 2: รับเสื้อ 1 ตัว</span></div>
+      <div data-ex="b20:250"><b>ดีเซล B20 250 ลิตร</b><span>ทางเลือก 1: รับน้ำดื่ม 8 ขวด และ M-150 1 ขวด</span><span>ทางเลือก 2: รับเสื้อ 1 ตัว ยอดที่เหลือหลังหัก 150 ลิตร รับน้ำดื่มตามยอด</span></div>
+      <div data-ex="dieselS:450"><b>ไฮดีเซล S 450 ลิตร</b><span>ทางเลือก 1: รับน้ำดื่มหรือ M-150 รวม 17 ขวด</span><span>ทางเลือก 2: รับเสื้อ 1 ตัว ยอดที่เหลือหลังหัก 150 ลิตร รับน้ำดื่มหรือ M-150 ตามยอด</span></div>
+      <p class="fine" style="margin:0" id="ex-note">ตัวอย่างคิดจากราคาหน้าปั๊มล่าสุด จ่ายเงินสด · ทุกตัวอย่างเติมเกิน 100 ลิตร รับคูปองอาหารด้วย</p>
     </div>
     <div class="btns">
       <button class="btn btn-p" data-go="s-calc" style="border:0;cursor:pointer">ลองคำนวณเอง ▶</button>
@@ -567,7 +570,6 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 <script>
 (function () {
   'use strict';
-  document.documentElement.classList.add('js');
 
   /* ===== CONFIG: กติกาโปร 1–15 ธ.ค. 2569 + โปรเสื้อ (สปูนส่งมา 30 พ.ย. 69 + ตอบคำถามเพิ่ม) =====
      - ทุก 1,000 บาท = น้ำ 1.5 ลิตร 1 ขวด (ทุกน้ำมัน)
@@ -597,25 +599,37 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 
   /* ---------- สลับจอ + เมนูคีย์บอร์ด ---------- */
   var screens = document.querySelectorAll('.screen');
-  function go(id, push) {
-    screens.forEach(function (s) { s.classList.toggle('on', s.id === id); });
-    window.scrollTo(0, 0);
-    if (push !== false) try { history.pushState({ s: id }, '', '#' + id.slice(2)); } catch (e) {}
+  var SCR = /^#(calc|item|rule)$/;
+  function cur() { var s = document.querySelector('.screen.on'); return s ? s.id : 's-title'; }
+  function focusHead(id) {
     var h = document.querySelector('#' + id + ' h1, #' + id + ' h2');
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
   }
+  function go(id, push) {
+    if (!document.getElementById(id)) id = 's-title';   // v2.2.2: ชื่อหลัง # ที่ไม่รู้จัก → กลับเมนู (เดิมซ่อนทุกจอ หน้าว่าง)
+    var same = id === cur();
+    screens.forEach(function (s) { s.classList.toggle('on', s.id === id); });
+    window.scrollTo(0, 0);
+    if (push !== false && !same) try { history.pushState({ s: id }, '', id === 's-title' ? location.pathname + location.search : '#' + id.slice(2)); } catch (e) {}
+    focusHead(id);
+  }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-go]');
-    if (b) { e.preventDefault(); go(b.getAttribute('data-go')); }
+    if (b) { e.preventDefault(); go(b.getAttribute('data-go')); return; }
+    if (e.target.closest('.skip')) { e.preventDefault(); focusHead(cur()); }   // ลิงก์ข้ามไปเนื้อหา: โฟกัสหัวข้อจอที่เปิดอยู่ ไม่เปลี่ยน #
   });
-  window.addEventListener('popstate', function () { go(location.hash ? 's-' + location.hash.slice(1) : 's-title', false); });
-  if (/^#(calc|item|rule)$/.test(location.hash)) go('s-' + location.hash.slice(1), false);
+  window.addEventListener('popstate', function () { go(SCR.test(location.hash) ? 's-' + location.hash.slice(1) : 's-title', false); });
+  if (SCR.test(location.hash)) go('s-' + location.hash.slice(1), false);
 
   var items = Array.prototype.slice.call(document.querySelectorAll('#menu [role=menuitem]'));
   var sel = 0;
   function mark() { items.forEach(function (b, i) { b.classList.toggle('sel', i === sel); }); }
   document.addEventListener('keydown', function (e) {
-    if (!$('s-title').classList.contains('on')) { if (e.key === 'Escape') go('s-title'); return; }
+    if (!$('s-title').classList.contains('on')) {
+      if (e.key !== 'Escape') return;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'checkbox' && e.target.type !== 'range') { e.target.blur(); return; }   // Esc ในช่องกรอก = แค่ออกจากช่อง ไม่เด้งกลับเมนู
+      go('s-title'); return;
+    }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; mark(); items[sel].focus();
     }
@@ -623,8 +637,11 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
   items.forEach(function (b, i) { b.addEventListener('focus', function () { sel = i; mark(); }); });
 
   /* ---------- นับวันถึงวันแจกเสื้อ ---------- */
-  var left = Math.ceil((new Date(R.shirt.date + 'T00:00:00+07:00') - Date.now()) / 864e5);
-  $('days').innerHTML = left > 0 ? left + '<small>วัน</small>' : 'แจกแล้ว';
+  var shirtStart = new Date(R.shirt.date + 'T00:00:00+07:00').getTime();
+  var left = Math.ceil((shirtStart - Date.now()) / 864e5);
+  if (left > 0) $('days').innerHTML = left + '<small>วัน</small>';
+  else { $('days').classList.add('done'); $('days').innerHTML = '✓<small>เริ่มแจกแล้ว</small>'; }
+  var shirtSoon = function () { return Date.now() < shirtStart; };   // ก่อน 5 ธ.ค. ยังรับเสื้อไม่ได้
 
   /* ---------- แกลเลอรีเสื้อ ---------- */
   document.querySelectorAll('.thumbs button').forEach(function (b, _, all) {
@@ -679,7 +696,10 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
     el.closest('.box').classList.toggle('bad', isNaN(v));
     if (isNaN(v)) { err.textContent = 'ใส่เป็นตัวเลขเท่านั้น'; return; }
     var f = curFuel(), maxL = f ? MAX_BAHT / f.price : 0;
-    if (mode === 'baht' ? v > MAX_BAHT : v > maxL) { err.textContent = 'สูงสุด ' + fmt(MAX_BAHT) + ' บาทต่อครั้ง'; v = mode === 'baht' ? MAX_BAHT : maxL; }
+    if (mode === 'baht' ? v > MAX_BAHT : v > maxL) {
+      err.textContent = mode === 'baht' ? 'สูงสุด ' + fmt(MAX_BAHT) + ' บาทต่อครั้ง' : 'สูงสุดประมาณ ' + fmt(Math.floor(maxL)) + ' ลิตรต่อครั้ง (' + fmt(MAX_BAHT) + ' บาท)';
+      v = mode === 'baht' ? MAX_BAHT : maxL;
+    }
     else err.textContent = '';
     state.mode = mode;
     if (mode === 'baht') state.amt = v; else state.lit = v;
@@ -704,7 +724,8 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
   $('vip').addEventListener('change', function (e) { state.vip = e.target.checked; render(); });
 
   /* ของแถมปกติจากยอดเงิน (bonus=false ใช้กับยอดที่เหลือหลังรับเสื้อ: ไม่มีของ 1,200) */
-  function freebies(fuel, amt, withBonus) {
+  function freebies(fuel, amt, withBonus, pay) {
+    pay = pay || state.pay;
     var n = Math.floor(amt / R.waterPer + 1e-9);
     var out = [];
     var choice = amt >= R.choiceMin;
@@ -712,7 +733,7 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
       desc: choice ? 'ครบ 10,000 บาท เลือกน้ำดื่มหรือ M-150 ได้ รวม ' + n + ' ขวด' : 'ทุก 1,000 บาท รับ 1 ขวด',
       pic: '<img src="assets/img/web/quest/' + (choice ? 'water-or-m150' : 'water15') + '.webp" alt="" loading="lazy">', lock: 'ปลดล็อกที่ 1,000 บาท', at: 1000 });
     if (withBonus && !choice) {
-      var diesel = fuel && fuel.category === 'diesel', fleet = state.pay === 'fleet';
+      var diesel = fuel && fuel.category === 'diesel', fleet = pay === 'fleet';
       out.push({ key: 'bonus', on: !fleet && amt >= R.bonusMin, qty: amt >= R.bonusMin && !fleet ? (diesel ? '1 ขวด' : '1 กล่อง') : '',
         name: diesel ? 'M-150 เพิ่ม' : 'เบอร์รี่ เพิ่ม', desc: (diesel ? 'กลุ่มดีเซล' : 'กลุ่มแก๊สโซฮอล์') + ' เติมครบ 1,200 บาท',
         pic: '<img src="assets/img/web/quest/' + (diesel ? 'm150' : 'berry') + '.webp" alt="" loading="lazy">', lock: fleet ? 'ไม่ร่วมรายการเมื่อจ่ายด้วย Fleet Card' : 'ปลดล็อกที่ 1,200 บาท', at: fleet ? null : 1200 });
@@ -740,7 +761,7 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
   }
   function card(it) {
     return '<li class="item' + (it.on ? ' on' : '') + (it.legend ? ' legend' : '') + '" data-k="' + it.key + '">' +
-      '<div class="top">' + (it.legend ? '<span class="rar">LEGENDARY</span>' : '<span></span>') +
+      '<div class="item-top">' + (it.legend ? '<span class="rar">LEGENDARY</span>' : '<span></span>') +
       (it.on ? '<span class="qty">' + (it.qty || '✓') + '</span>' : '') + '</div>' +
       '<div class="pic">' + it.pic + (it.on ? '' : '<img class="lkb" src="assets/img/web/quest/lock.webp" alt="">') + '</div><h4>' + it.name + '</h4><p>' + it.desc + '</p>' +
       '<span class="lock">' + (it.on ? '✓ ได้รับ' : '<img class="lk" src="assets/img/web/quest/lock.webp" alt="">' + it.lock) + '</span></li>';
@@ -771,14 +792,14 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 
     if (sh.ok) {   // เลือกได้ 2 ทาง
       var rem = Math.round((state.amt - sh.cut) * 100) / 100;
-      withShirt = [{ key: 'shirt', on: true, legend: true, qty: '1 ตัว', name: 'เสื้อ OASIS PARK', desc: 'หักยอด 150 ลิตร ' + baht(sh.cut) + ' บาท',
+      withShirt = [{ key: 'shirt', on: true, legend: true, qty: '1 ตัว', name: 'เสื้อ OASIS PARK', desc: (shirtSoon() ? 'รับได้ตั้งแต่ 5 ธ.ค. 2569 · ' : '') + 'หักยอด 150 ลิตร ' + baht(sh.cut) + ' บาท',
         pic: '<img src="assets/img/web/quest/shirt.webp" alt="" loading="lazy">' }]
         .concat(freebies(fuel, rem, false).map(function (x) { x.key = 'r-' + x.key; x.desc = 'ยอดที่เหลือ ' + baht(rem) + ' บาท · ' + x.desc; return x; }))
         .concat([coupon(fuel, liters)].map(function (x) { x.key = 'r-coupon'; return x; }));
       html = '<p class="pick">เลือกรับได้ 1 ทาง</p>' +
         '<div class="route"><h4 class="rt"><span>ทางเลือก 1</span>รับของแถมปกติ</h4><ul class="loot">' + normal.map(card).join('') + '</ul></div>' +
         '<div class="or">หรือ</div>' +
-        '<div class="route gold"><h4 class="rt"><span>ทางเลือก 2</span>รับเสื้อ OASIS PARK</h4><ul class="loot">' + withShirt.map(card).join('') + '</ul></div>';
+        '<div class="route gold"><h4 class="rt"><span>ทางเลือก 2</span>รับเสื้อ OASIS PARK' + (shirtSoon() ? ' (เริ่ม 5 ธ.ค.)' : '') + '</h4><ul class="loot">' + withShirt.map(card).join('') + '</ul></div>';
       onList = normal.concat(withShirt);
       $('loot-title').textContent = 'เลือกของรางวัล';
       $('cnt').textContent = '2 ทางเลือก';
@@ -834,7 +855,33 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
     first = false;
   }
   if (/[?&]debug=1/.test(location.search)) window.__set = function (v) { state.mode = 'baht'; state.amt = v; render(); };   // ใช้ทดสอบตัวอย่างยอดทศนิยม
-  if (fuels.length) render();
+  /* ---------- ตัวอย่างในหน้ากติกา: คำนวณจากราคาล่าสุด (v2.2.2 เดิมพิมพ์ราคาตายตัว ราคาเปลี่ยนแล้วไม่ตรง) ---------- */
+  function exLoot(fuel, amt, withBonus) {
+    var w = freebies(fuel, amt, withBonus, 'cash'), parts = [];
+    w.forEach(function (x) {
+      if (!x.on) return;
+      if (x.key === 'water') parts.push(amt >= R.choiceMin ? 'น้ำดื่มหรือ M-150 รวม ' + x.qty : 'น้ำดื่ม ' + x.qty);
+      else parts.push(x.name.replace(' เพิ่ม', '') + ' ' + x.qty);
+    });
+    return parts.join(' และ ');
+  }
+  function examples() {
+    var used = [];
+    document.querySelectorAll('[data-ex]').forEach(function (el) {
+      var p = el.dataset.ex.split(':'), fuel = fuels.find(function (f) { return f.id === p[0]; }), L = +p[1];
+      if (!fuel) return;
+      if (used.indexOf(fuel) < 0) used.push(fuel);
+      var amt = Math.round(L * fuel.price * 100) / 100, cut = Math.round(R.shirt.liters * fuel.price * 100) / 100,
+          rem = Math.round((amt - cut) * 100) / 100, n = exLoot(fuel, amt, true), r = exLoot(fuel, rem, false);
+      el.innerHTML = '<b>' + (SHORT[fuel.id] || fuel.name) + ' ' + fmt(L) + ' ลิตร · ' + baht(amt) + ' บาท</b>' +
+        '<span>ทางเลือก 1: ' + (n ? 'รับ' + n : 'ไม่มีของแถม') + '</span>' +
+        '<span>ทางเลือก 2: รับเสื้อ 1 ตัว' + (rem > 0 ? ' (หัก 150 ลิตร ' + baht(cut) + ' บาท) ยอดที่เหลือ ' + baht(rem) + ' บาท' + (r ? ' รับ' + r : ' ยังไม่ครบ 1,000 บาท') : '') + '</span>';
+    });
+    if (used.length) $('ex-note').textContent = 'ตัวอย่างคิดจากราคา' + used.map(function (f) { return (SHORT[f.id] || f.name) + ' ' + f.price.toFixed(2) + ' บาท'; }).join(' และ ') +
+      ' ต่อลิตร จ่ายเงินสด · ทุกตัวอย่างเติมเกิน 100 ลิตร รับคูปองอาหารด้วย';
+  }
+
+  if (fuels.length) { render(); examples(); }
   else $('next').textContent = 'โหลดราคาน้ำมันไม่สำเร็จ ลองเปิดหน้าใหม่อีกครั้ง';
 })();
 </script>
