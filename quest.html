@@ -372,6 +372,74 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 .next .got .gold { color: var(--orange); }
 .next .need { display: block; color: var(--dim); }
 
+/* ---------- หน้าตาตาม ref สปูน 1 ธ.ค. 69 (mood-board/2026-12-01_quest-app/) ----------
+   กรอบตัดมุมเรืองแสง · ไอคอนวิธีจ่าย · ช่องตัวเลขใหญ่ · แถบเลื่อนเรือง · กล่องของรางวัลมีกรอบ */
+.top-in .wm { font: 800 12px/1.05 Prompt, sans-serif; letter-spacing: .06em; color: var(--ink); padding-right: 12px; border-right: 1px solid rgba(255, 255, 255, .22); }
+.top-in .t { font-size: 19px; }
+.top-in .home { display: inline-flex; align-items: center; gap: 6px; }
+.top-in .t, .top-in .home { white-space: nowrap; }
+@media (max-width: 480px) { .top-in .wm { display: none; } .top-in .home { font-size: 13px; padding: 8px 10px; } }
+
+.panel { --cut: 22px; position: relative; isolation: isolate; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.panel::before, .panel::after { content: ""; position: absolute; z-index: -1; pointer-events: none;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
+.panel::before { inset: 0; background: linear-gradient(160deg, rgba(212, 255, 58, .85), rgba(183, 240, 0, .25) 30%, rgba(183, 240, 0, .18) 70%, rgba(212, 255, 58, .7)); }
+.panel::after { inset: 1.5px; background: linear-gradient(180deg, #08331F, #052417 60%, #041D12); box-shadow: inset 0 0 40px rgba(183, 240, 0, .06); }
+.step-h { font-size: 17px; color: var(--ink); font-style: italic; font-weight: 800; }
+.step-h b { width: 28px; height: 28px; border-radius: 50%; font-size: 15px; font-style: normal; box-shadow: 0 0 12px rgba(183, 240, 0, .55); }
+
+.fuel { border-radius: 10px; background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(0, 0, 0, .25)); }
+.fuel[aria-checked="true"] { box-shadow: inset 0 0 0 1px var(--lime), 0 0 16px rgba(183, 240, 0, .3); }
+
+.pays button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 60px; font-size: 13px; }
+.pays svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pays button[aria-checked="true"] { background: linear-gradient(180deg, var(--lime-glow), var(--lime)); box-shadow: 0 0 18px rgba(183, 240, 0, .45); }
+
+.vip-tg { position: relative; overflow: hidden; border-color: rgba(183, 240, 0, .3); background: linear-gradient(90deg, rgba(183, 240, 0, .08), rgba(0, 0, 0, .2)); }
+.vip-tg .crown { width: 20px; height: 20px; flex: none; fill: var(--lime); margin-right: -6px; filter: drop-shadow(0 0 6px rgba(183, 240, 0, .6)); }
+.vip-tg::after { content: ""; position: absolute; right: 10px; top: 50%; width: 52px; height: 52px; transform: translateY(-50%); opacity: .12; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z' fill='none' stroke='%23D4FF3A' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; }
+
+.box { border-radius: 10px; border-width: 1.5px; padding: 10px 14px; }
+.box input { font-size: clamp(24px, 6.6vw, 34px); }
+.box em { font-size: 15px; }
+
+.next { position: relative; padding: 14px 14px 14px 56px; border-style: solid; border-color: rgba(183, 240, 0, .45); background: linear-gradient(90deg, rgba(183, 240, 0, .14), rgba(183, 240, 0, .04)); }
+.next::before { content: ""; position: absolute; left: 14px; top: 16px; width: 28px; height: 28px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4FF3A' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='4' rx='1'/%3E%3Cpath d='M5 12v9h14v-9M12 8v13M12 8c-1.5-4-6-4-5-1.5S12 8 12 8zM12 8c1.5-4 6-4 5-1.5S12 8 12 8z'/%3E%3C/svg%3E") center/contain no-repeat;
+  filter: drop-shadow(0 0 6px rgba(183, 240, 0, .5)); }
+
+.slider { margin: 22px 0 10px; }
+.slider .track { height: 14px; background: #0A2418; border-color: rgba(183, 240, 0, .25); }
+.slider .fill { background: linear-gradient(90deg, #8DC000, var(--lime) 60%, var(--lime-glow)); }
+.slider .marks i { top: 50%; bottom: auto; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #0A2418; border: 2px solid rgba(255, 255, 255, .55); }
+.slider .marks i.hit { background: #142400; border-color: #142400; }
+.slider .knob { width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #fff, #EAFFB0); border: 3px solid var(--lime-glow); box-shadow: 0 0 0 5px rgba(183, 240, 0, .22), 0 0 22px rgba(183, 240, 0, .8); }
+.slider .knob::before { width: 12px; height: 16px; clip-path: none; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: #2D4A00; -webkit-mask: none; transform: none; }
+
+.ctrl .chip, .ctrl .pm { border-radius: 10px; }
+.ctrl .chip.on { background: linear-gradient(180deg, var(--lime-glow), var(--lime)); box-shadow: 0 0 14px rgba(183, 240, 0, .45); }
+
+.loot-panel .loot-h { margin-top: 0; }
+.loot-h h3 { display: flex; align-items: center; gap: 10px; }
+.loot-h h3::before { content: ""; width: 28px; height: 28px; flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23B7F000'%3E%3Cpath d='M3 8h18v4H3zM5 13h6v8H5zM13 13h6v8h-6zM11 8h2v13h-2zM12 8c-1.5-4-6-4-5-1.5S12 8 12 8zM12 8c1.5-4 6-4 5-1.5S12 8 12 8z'/%3E%3C/svg%3E") center/contain no-repeat;
+  filter: drop-shadow(0 0 8px rgba(183, 240, 0, .55)); }
+.loot-panel .loot { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pick { font-style: italic; }
+.route { border-radius: 14px; background: linear-gradient(180deg, rgba(183, 240, 0, .07), rgba(0, 0, 0, .2)); }
+.rt span { white-space: nowrap; flex: none; }
+@media (max-width: 480px) { .rt { font-size: 15px; } }
+.route.gold { background: linear-gradient(180deg, rgba(255, 154, 60, .08), rgba(0, 0, 0, .2)); }
+.rt span { padding: 3px 12px; transform: skewX(-12deg); border-radius: 4px; }
+.or { color: var(--ink); }
+.item.on { background: radial-gradient(120% 70% at 50% 30%, rgba(183, 240, 0, .2), rgba(0, 0, 0, .25) 70%); }
+
+/* จอคอม: แสงเรืองรอบกรอบ (ไม่ใช้บนมือถือ กันกระตุก/จอดำตอนเลื่อน) */
+@media (hover: hover) and (min-width: 861px) {
+  .panel { filter: drop-shadow(0 0 14px rgba(183, 240, 0, .18)); }
+}
+
 @media (min-width: 760px) {
   main { padding-top: 32px; }
   .panel { padding: 24px; }
@@ -401,8 +469,9 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 <header class="top">
   <div class="top-in">
     <img src="assets/img/web/brand/logo-emblem-256.webp" alt="" width="36" height="36">
+    <span class="wm" aria-hidden="true">OASIS<br>PARK</span>
     <span class="t">FUEL <span>QUEST</span></span>
-    <a class="home" href="index.html">กลับเว็บหลัก</a>
+    <a class="home" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>กลับเว็บหลัก</a>
   </div>
 </header>
 
@@ -441,20 +510,21 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 
         <h3 class="step-h" style="margin-top:16px"><b>2</b>จ่ายด้วย</h3>
         <div class="pays" id="pays" role="radiogroup" aria-label="วิธีชำระเงิน">
-          <button type="button" role="radio" data-pay="cash">เงินสด</button>
-          <button type="button" role="radio" data-pay="card">บัตรเครดิต</button>
-          <button type="button" role="radio" data-pay="qr">QR Code</button>
-          <button type="button" role="radio" data-pay="fleet">Fleet Card</button>
+          <button type="button" role="radio" data-pay="cash"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/></svg>เงินสด</button>
+          <button type="button" role="radio" data-pay="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg>บัตรเครดิต</button>
+          <button type="button" role="radio" data-pay="qr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>QR Code</button>
+          <button type="button" role="radio" data-pay="fleet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><rect x="5.5" y="9" width="4" height="3.5" rx=".6"/><path d="M13 10h5M13 14h5"/></svg>Fleet Card</button>
         </div>
 
         <label class="vip-tg">
           <input type="checkbox" id="vip" checked>
           <span class="sw" aria-hidden="true"></span>
+          <svg class="crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>
           <span><b>ฉันเป็นสมาชิก VIP</b><small>เติม 1 ลิตร ได้ 1 แต้ม · มีสิทธิ์รับเสื้อ</small></span>
         </label>
 
         <div class="gauge-wrap">
-          <h3 class="step-h"><b>3</b>เลื่อนยอดเติม</h3>
+          <h3 class="step-h"><b>3</b>เลือกยอดเติม</h3>
           <div class="inputs">
             <label class="fld" for="in-baht"><span>เติมเป็นเงิน</span>
               <span class="box"><input id="in-baht" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-describedby="ppl in-err"><em>บาท</em></span></label>
@@ -482,7 +552,7 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
         </div>
       </div>
 
-      <div>
+      <div class="panel loot-panel">
         <div class="loot-h"><h3 id="loot-title">ของที่ได้</h3><span class="cnt" id="cnt">0 รายการ</span></div>
         <div id="routes"></div>
         <div class="pts-bar" id="pts"></div>
