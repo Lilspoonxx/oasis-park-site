@@ -500,6 +500,59 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
   .toast { bottom: 104px; }
 }
 
+/* ---------- รอบ 2 ตาม ref สปูน 1 ธ.ค. (ref_dashboard.webp): หัวจอมีป้าย FUEL QUEST · การ์ดรูปใหญ่ · ปุ่มลัดแถวเดียวบนจอคอม ---------- */
+.calc-hero { position: relative; }
+.q-art { display: none; }
+.or { margin: 12px 0; }
+.or { font-size: 14px; }
+.loot-panel .or { color: var(--ink); }
+.loot-panel .or::before, .loot-panel .or::after { max-width: 160px; }
+.loot-panel .or { width: max-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+.or-p { padding: 2px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35); background: rgba(0, 0, 0, .3); font: 700 14px Prompt, sans-serif; letter-spacing: .04em; }
+.ctrl .pm .tx { white-space: nowrap; }
+@media (min-width: 760px) {
+  main, .top-in { max-width: 1100px; }
+  .calc-hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; margin-bottom: 8px; }
+  .calc-hero .ttl { font-size: clamp(44px, 5.4vw, 64px); text-shadow: 0 6px 0 rgba(0, 0, 0, .35); }
+  .calc-hero .ttl em { text-shadow: 0 0 26px rgba(183, 240, 0, .6), 0 6px 0 rgba(0, 0, 0, .35); }
+  .calc-hero .sub { font-size: 17px; color: var(--ink); opacity: .85; }
+  /* ภาพปั๊มของเวก้า (2026-12-01_quest-hero-station) · ใส่เป็นพื้นหลังในเงื่อนไขจอคอม → มือถือไม่โหลดไฟล์นี้ */
+  .calc-hero { display: block; isolation: isolate; min-height: clamp(240px, 26vw, 300px); }
+  .calc-hero > div:first-child { position: relative; z-index: 1; max-width: 58%; }
+  .q-art { position: absolute; z-index: 0; right: -16px; top: -32px; width: min(58%, 600px); aspect-ratio: 1200 / 640; pointer-events: none;
+    background: url("assets/img/web/quest/station.webp") right top / contain no-repeat;
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 7%); mask-image: linear-gradient(to left, transparent, #000 7%); }
+  .calc { gap: 28px; }
+  .fuels { grid-template-columns: 1fr 1fr; }
+  .step-h { font-size: 20px; }
+  .fuel { min-height: 60px; }
+  .fuel span { font-size: 16px; }
+  .fuel small { font-size: 13px; }
+  /* การ์ดรางวัลรูปใหญ่ */
+  .loot-panel .loot { gap: 14px; }
+  .loot-panel .item { padding: 14px; min-height: 0; }
+  .item .pic, .item .pic img { height: 150px; max-height: 150px; }
+  .item h4 { font-size: 18px; }
+  .item p { font-size: 14px; }
+  .item .lock { font-size: 15px; }
+  .loot-h h3 { font-size: 26px; }
+  .route { padding: 14px; }
+  .rt { font-size: 18px; }
+  .or { margin: 14px 0; }
+  .or span, .loot-panel .or { letter-spacing: .06em; }
+  /* ปุ่มลัดแถวเดียว: −  1,000  1,200  100 ลิตร  150 ลิตร  ＋ */
+  .ctrl { grid-template-columns: 48px repeat(4, minmax(0, 1fr)) 48px; }
+  .ctrl .pm { grid-row: auto; grid-column: auto; padding: 0; font-size: 22px; min-height: 54px; }
+  .ctrl .pm:first-child { order: -1; }
+  .ctrl .pm .tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+@media (min-width: 760px) { .q-art { display: block; } }
+/* แท็บเล็ต 760–919px: 2 คอลัมน์แคบไป ชื่อน้ำมัน/หัวข้อตกบรรทัด → เรียงแผงซ้อนกัน */
+@media (min-width: 760px) and (max-width: 919px) {
+  .calc { grid-template-columns: 1fr; }
+  .fuels { grid-template-columns: repeat(3, 1fr); }
+}
+
 /* v2.2.1 แก้จอดำแทรกตอนเลื่อนบนมือถือ: ปิดกระจกเบลอบนจอสัมผัส ใช้พื้นทึบแทน */
 @media (hover: none), (max-width: 860px) {
   .top-in, .panel, .pad { -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -548,10 +601,15 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 
   <!-- จอ 1: ภารกิจ — เครื่องคิดของแถม -->
   <section class="screen" id="s-calc" aria-labelledby="h-calc">
-    <button class="back no-js-hide" data-go="s-title">◀ เมนู</button>
-    <span class="period">โปรโมชั่น 1–15 ธ.ค. 2569</span>
-    <h2 class="ttl" id="h-calc">เติมเท่านี้ <em>ได้อะไร?</em></h2>
-    <p class="sub">เลือกน้ำมัน วิธีจ่าย แล้วเลื่อนยอดเติม ของแถมที่ปลดล็อกจะสว่างขึ้น</p>
+    <div class="calc-hero">
+      <div>
+        <button class="back no-js-hide" data-go="s-title">◀ เมนู</button>
+        <span class="period">โปรโมชั่น 1–15 ธ.ค. 2569</span>
+        <h2 class="ttl" id="h-calc">เติมเท่านี้ <em>ได้อะไร?</em></h2>
+        <p class="sub">เลือกน้ำมัน วิธีจ่าย แล้วเลื่อนยอดเติม ของแถมที่ปลดล็อกจะสว่างขึ้น</p>
+      </div>
+      <div class="q-art" aria-hidden="true"></div>
+    </div>
 
     <div class="calc">
       <div class="panel">
@@ -592,12 +650,12 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
           </div>
           <div class="scale" id="scale" aria-hidden="true"><span>0</span><span>250 ลิตร</span><span>500 ลิตร</span><span>750 ลิตร</span><span>1,000 ลิตร</span></div>
           <div class="ctrl">
-            <button class="pm" data-d="-100" aria-label="ลด 100 บาท">− ลด 100 บาท</button>
+            <button class="pm" data-d="-100" aria-label="ลด 100 บาท">−<span class="tx"> ลด 100 บาท</span></button>
             <button class="chip" data-v="1000">1,000<small>น้ำ 1 ขวด</small></button>
             <button class="chip" data-v="1200">1,200<small>แถมเพิ่ม</small></button>
             <button class="chip" data-l="100">100 ลิตร<small>คูปองอาหาร</small></button>
             <button class="chip" data-l="150">150 ลิตร<small>เสื้อ VIP</small></button>
-            <button class="pm" data-d="100" aria-label="เพิ่ม 100 บาท">เพิ่ม 100 บาท ＋</button>
+            <button class="pm" data-d="100" aria-label="เพิ่ม 100 บาท"><span class="tx">เพิ่ม 100 บาท </span>＋</button>
           </div>
         </div>
       </div>
@@ -931,7 +989,7 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
         .concat([coupon(fuel, liters)].map(function (x) { x.key = 'r-coupon'; return x; }));
       html = '<p class="pick">เลือกรับได้ 1 ทาง</p>' +
         '<div class="route"><h4 class="rt"><span>ทางเลือก 1</span>รับของแถมปกติ</h4><ul class="loot">' + normal.map(card).join('') + '</ul></div>' +
-        '<div class="or">หรือ</div>' +
+        '<div class="or"><span class="or-p">หรือ</span></div>' +
         '<div class="route gold"><h4 class="rt"><span>ทางเลือก 2</span>รับเสื้อ OASIS PARK' + (shirtSoon() ? ' (เริ่ม 5 ธ.ค.)' : '') + '</h4><ul class="loot">' + withShirt.map(card).join('') + '</ul></div>';
       onList = normal.concat(withShirt);
       $('loot-title').textContent = 'เลือกของรางวัล';
