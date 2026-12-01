@@ -1113,7 +1113,12 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
       var sum = per.reduce(function (a, x) { return a + x.r[it.k]; }, 0);
       if (!sum) return null;
       var parts = per.filter(function (x) { return x.r[it.k]; }).map(function (x) { return (SHORT[x.l.f.id] || x.l.f.name) + ' ' + x.r[it.k]; });
-      return { key: pre + it.k, on: true, legend: it.legend, qty: sum + ' ' + it.unit, name: it.name, desc: 'จาก ' + parts.join(' · '),
+      var desc = 'จาก ' + parts.join(' · ');
+      if (it.k === 'coupon') {   // สปูน 2 ธ.ค.: คูปองอาหารได้ 1 ใบต่อบิลเท่านั้น ไม่ว่าเติมกี่ชนิด/กี่ลิตร
+        sum = 1;
+        desc = 'ได้ 1 ใบต่อบิล · ครบ 100 ลิตร: ' + per.filter(function (x) { return x.r.coupon; }).map(function (x) { return SHORT[x.l.f.id] || x.l.f.name; }).join(' · ');
+      }
+      return { key: pre + it.k, on: true, legend: it.legend, qty: sum + ' ' + it.unit, name: it.name, desc: desc,
         pic: '<img src="assets/img/web/quest/' + it.img + '.webp" alt="" loading="lazy">' };
     }).filter(Boolean);
   }
