@@ -1057,7 +1057,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     return out;
   }
   function coupon(fuel, liters) {
-    return { key: 'coupon', on: liters >= R.couponLiters, qty: '', name: 'คูปองอาหารฟรี', desc: 'เติมตั้งแต่ 100 ลิตร · ศูนย์อาหาร 07.00–15.00 น.',
+    return { key: 'coupon', on: liters + 1e-9 >= R.couponLiters,   /* +1e-9 กันเศษทศนิยม: 91 เติม 3,720 = 100 ลิตรพอดี เดิมคิดได้ 99.999… ไม่ให้คูปอง */ qty: '', name: 'คูปองอาหารฟรี', desc: 'เติมตั้งแต่ 100 ลิตร · ศูนย์อาหาร 07.00–15.00 น.',
       pic: '<img src="assets/img/web/quest/coupon.webp" alt="" loading="lazy">',
       lock: 'ปลดล็อกที่ 100 ลิตร' + (fuel ? ' (ประมาณ ' + fmt(Math.ceil(R.couponLiters * fuel.price)) + ' บาท)' : ''), at: fuel ? R.couponLiters * fuel.price : null };
   }
