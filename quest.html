@@ -608,6 +608,30 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
 .to-loot:active { transform: scale(.98); }
 .loot-panel { scroll-margin-top: 84px; }
 @media (min-width: 760px) { .to-loot { display: none; } .opt:has(.to-loot) { display: none; } }
+/* ---------- ส่วนที่ 3 แบบใช้ง่าย-แม่นยำ (สปูน 1 ธ.ค.) ----------
+   ช่องบาท/ลิตรเด่นสุด · ตัดรายการ "ได้รับแล้ว" (ซ้ำกับภาพของรางวัล) · ตัดบรรทัดราคาต่อลิตร (ซ้ำปุ่มน้ำมัน)
+   เหลือคำชวนเติมเพิ่มบรรทัดเดียว · มือถือซ่อนแถบเลื่อน (ลากด้วยนิ้วไม่แม่น ใช้ช่องพิมพ์/ปุ่มลัดแทน) */
+.fld > span:first-child { font: 700 15px Prompt, sans-serif; color: var(--ink); }
+.box { min-height: 68px; align-items: center; border: 2px solid var(--lime); border-radius: 14px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .35)); box-shadow: inset 0 0 22px rgba(183, 240, 0, .12), 0 0 16px rgba(183, 240, 0, .18); }
+.box:focus-within { border-color: var(--lime-glow); background: rgba(183, 240, 0, .1); box-shadow: 0 0 0 4px rgba(183, 240, 0, .25), 0 0 22px rgba(183, 240, 0, .35); }
+.box input { font-size: clamp(30px, 8.8vw, 40px); }
+#ppl { display: none; }
+.ppl { min-height: 0; margin: 6px 0 0; }
+.next { margin-top: 12px; padding: 10px 12px 10px 44px; border-radius: 12px; font-size: 15px; }
+.next::before { left: 12px; top: 50%; width: 22px; height: 22px; margin-top: -11px; }
+.next .got, .next .bar { display: none; }
+.next .need { margin: 0; color: var(--ink); }
+@media (max-width: 759px) {
+  .slider, .scale { display: none; }
+  .ctrl { margin-top: 12px; }
+  .box em { display: none; }   /* หน่วยอยู่ในหัวช่องแล้ว ให้ตัวเลขได้ที่เต็มช่อง */
+  .box { padding: 8px 12px; }
+  .inputs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .eq { display: none; }
+  .box input { font-size: clamp(28px, 8.6vw, 38px); }
+}
+@media (max-width: 380px) { .box input { font-size: 27px; } }
 </style>
 </head>
 <body>
@@ -650,7 +674,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
         <button class="back no-js-hide" data-go="s-title">◀ เมนู</button>
         <span class="period">โปรโมชั่น 1–15 ธ.ค. 2569</span>
         <h2 class="ttl" id="h-calc">เติมเท่านี้ <em>ได้อะไร?</em></h2>
-        <p class="sub">เลือกน้ำมัน วิธีจ่าย แล้วเลื่อนยอดเติม ของแถมที่ปลดล็อกจะสว่างขึ้น</p>
+        <p class="sub">เลือกน้ำมัน วิธีจ่าย แล้วใส่ยอดเติม ของแถมที่ได้จะสว่างขึ้น</p>
       </div>
       <div class="q-art" aria-hidden="true"></div>
     </div>
@@ -678,7 +702,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
         <div class="gauge-wrap">
           <h3 class="step-h"><b>3</b>เลือกยอดเติม</h3>
           <div class="inputs">
-            <label class="fld" for="in-baht"><span>เติมเป็นเงิน</span>
+            <label class="fld" for="in-baht"><span>เติมเป็นเงิน (บาท)</span>
               <span class="box"><input id="in-baht" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-describedby="ppl in-err"><em>บาท</em></span></label>
             <span class="eq" aria-hidden="true">⇄</span>
             <label class="fld" for="in-lit"><span>หรือเป็นลิตร</span>
