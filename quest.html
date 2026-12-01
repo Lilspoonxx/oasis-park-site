@@ -788,6 +788,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
         <ul class="shirt-rule">
           <li><b>เติม 150 ลิตรขึ้นไป</b> ไฮดีเซล S หรือดีเซล B20</li>
           <li><b>สมาชิก VIP เท่านั้น</b> จ่ายได้ทั้งเงินสด บัตรเครดิต QR Code และ Fleet Card</li>
+          <li><b>1 ตัวต่อคนต่อวัน</b> แยกเติมหลายบิลในวันเดียวกัน ก็รับได้ตัวเดียว</li>
           <li><b>เลือกรับเสื้อ 1 ตัว หรือของแถมปกติ</b> ยอดที่เหลือหลังหัก 150 ลิตร ยังได้น้ำดื่มตามยอด</li>
         </ul>
         <div class="date-box">
@@ -1107,13 +1108,26 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     { k: 'coupon', name: 'คูปองอาหารฟรี', unit: 'ใบ', img: 'coupon' },
     { k: 'shirt', name: 'เสื้อ OASIS PARK', unit: 'ตัว', img: 'shirt', legend: true }
   ];
+  /* เสื้อ 1 ตัวต่อบิล (สปูน 2 ธ.ค.: 1 ตัวต่อคนต่อวัน): ถ้าหลายชนิดได้สิทธิ์ ให้รับเสื้อจากชนิดเดียว
+     เลือกชนิดที่หักแล้วเหลือของแถมอื่นรวมมากสุด (เท่ากัน = ชนิดที่กรอกก่อน) ชนิดอื่นคิดของแถมปกติ */
+  function shirtPick(all) {
+    var best = -1, bestN = -1;
+    all.forEach(function (l, i) {
+      if (!lineLoot(l, false).shirtOk) return;
+      var n = all.reduce(function (a, x, j) { var r = lineLoot(x, j === i); return a + r.water + r.choice + r.m150 + r.berry + r.coupon; }, 0);
+      if (n > bestN) { bestN = n; best = i; }
+    });
+    return best;
+  }
   function multiCards(all, takeShirt, pre) {
-    var per = all.map(function (l) { return { l: l, r: lineLoot(l, takeShirt) }; });
+    var si = takeShirt ? shirtPick(all) : -1;
+    var per = all.map(function (l, i) { return { l: l, r: lineLoot(l, i === si) }; });
     return MITEM.map(function (it) {
       var sum = per.reduce(function (a, x) { return a + x.r[it.k]; }, 0);
       if (!sum) return null;
       var parts = per.filter(function (x) { return x.r[it.k]; }).map(function (x) { return (SHORT[x.l.f.id] || x.l.f.name) + ' ' + x.r[it.k]; });
       var desc = 'จาก ' + parts.join(' · ');
+      if (it.k === 'shirt') desc = 'รับจาก ' + parts[0].replace(/ 1$/, '') + ' (หักยอด 150 ลิตร) · 1 ตัวต่อคนต่อวัน';
       if (it.k === 'coupon') {   // สปูน 2 ธ.ค.: คูปองอาหารได้ 1 ใบต่อบิลเท่านั้น ไม่ว่าเติมกี่ชนิด/กี่ลิตร
         sum = 1;
         desc = 'ได้ 1 ใบต่อบิล · ครบ 100 ลิตร: ' + per.filter(function (x) { return x.r.coupon; }).map(function (x) { return SHORT[x.l.f.id] || x.l.f.name; }).join(' · ');
@@ -1180,7 +1194,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
 
     if (sh.ok) {   // เลือกได้ 2 ทาง
       var rem = Math.round((amt - sh.cut) * 100) / 100;
-      withShirt = [{ key: 'shirt', on: true, legend: true, qty: '1 ตัว', name: 'เสื้อ OASIS PARK', desc: (shirtSoon() ? 'รับได้ตั้งแต่ 5 ธ.ค. 2569 · ' : '') + 'หักยอด 150 ลิตร ' + baht(sh.cut) + ' บาท',
+      withShirt = [{ key: 'shirt', on: true, legend: true, qty: '1 ตัว', name: 'เสื้อ OASIS PARK', desc: (shirtSoon() ? 'รับได้ตั้งแต่ 5 ธ.ค. 2569 · ' : '') + 'หักยอด 150 ลิตร ' + baht(sh.cut) + ' บาท · 1 ตัวต่อคนต่อวัน',
         pic: '<img src="assets/img/web/quest/shirt.webp" alt="" loading="lazy">' }]
         .concat(freebies(bonusFuel, rem, false).map(function (x) { x.key = 'r-' + x.key; x.desc = 'ยอดที่เหลือ ' + baht(rem) + ' บาท · ' + x.desc; return x; }))
         .concat([coupon(fuel, liters)].map(function (x) { x.key = 'r-coupon'; return x; }));
@@ -1192,7 +1206,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
       $('loot-title').textContent = 'เลือกของรางวัล';
       $('cnt').textContent = '2 ทางเลือก';
     } else {
-      var lockShirt = { key: 'shirt', on: false, legend: true, name: 'เสื้อ OASIS PARK', desc: 'โปรเสื้อเริ่ม 5 ธ.ค. 2569 · เฉพาะสมาชิก VIP',
+      var lockShirt = { key: 'shirt', on: false, legend: true, name: 'เสื้อ OASIS PARK', desc: 'โปรเสื้อเริ่ม 5 ธ.ค. 2569 · เฉพาะสมาชิก VIP · 1 ตัวต่อคนต่อวัน',
         pic: '<img src="assets/img/web/quest/shirt.webp" alt="" loading="lazy">', lock: sh.why };
       html = '<ul class="loot">' + normal.map(card).join('') + card(lockShirt) + '</ul>';
       onList = normal;
