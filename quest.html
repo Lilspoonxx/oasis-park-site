@@ -18,6 +18,7 @@
 <meta name="apple-mobile-web-app-title" content="OASIS PARK">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<script>if (navigator.standalone) document.documentElement.classList.add('is-app');</script>
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#04261A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -168,7 +169,12 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 .ctrl button:active { transform: scale(.96); }
 .ctrl .pm { padding: 0; font-size: 22px; color: var(--lime); }
 .ctrl .chip { padding: 8px 2px; font-size: clamp(12px, 3.5vw, 14px); white-space: nowrap; }
-.ctrl .chip[data-l] { font-size: 12px; line-height: 1.15; white-space: normal; }
+.ctrl .chip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.15; }
+.ctrl .chip small { font-size: 10.5px; font-weight: 500; opacity: .75; white-space: nowrap; }
+.ctrl .chip.on small { opacity: .9; }
+/* เปิดจากไอคอนแอป (มือถือพนักงานหน้าลาน): ซ่อนแถบติดต่อของลูกค้า */
+@media (display-mode: standalone) { .pad { display: none; } }
+.is-app .pad { display: none; }
 .ctrl button { min-width: 0; }
 .item.legend.on .rar { display: none; }
 .ctrl .chip.on { background: var(--lime); color: #142400; border-color: var(--lime); }
@@ -467,10 +473,10 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
           <div class="scale" id="scale" aria-hidden="true"><span>0</span><span>250 ลิตร</span><span>500 ลิตร</span><span>750 ลิตร</span><span>1,000 ลิตร</span></div>
           <div class="ctrl">
             <button class="pm" data-d="-100" aria-label="ลด 100 บาท">−</button>
-            <button class="chip" data-v="1200">1,200</button>
-            <button class="chip" data-l="150">150 ลิตร</button>
-            <button class="chip" data-v="10000">10,000</button>
-            <button class="chip" data-l="1000">1,000 ลิตร</button>
+            <button class="chip" data-v="1000">1,000<small>น้ำ 1 ขวด</small></button>
+            <button class="chip" data-v="1200">1,200<small>แถมเพิ่ม</small></button>
+            <button class="chip" data-l="100">100 ลิตร<small>คูปองอาหาร</small></button>
+            <button class="chip" data-l="150">150 ลิตร<small>เสื้อ VIP</small></button>
             <button class="pm" data-d="100" aria-label="เพิ่ม 100 บาท">+</button>
           </div>
         </div>

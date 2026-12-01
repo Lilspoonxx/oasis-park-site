@@ -4,7 +4,7 @@
   "short_name": "OASIS PARK",
   "description": "ราคาน้ำมันวันนี้ โปรโมชั่น และสมาชิก VIP ปั๊ม OASIS PARK บางจาก เขาย้อย",
   "lang": "th",
-  "start_url": "./quest.html",
+  "start_url": "./quest.html#calc",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
