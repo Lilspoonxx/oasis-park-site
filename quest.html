@@ -509,7 +509,26 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
   .q-art { order: -1; margin: -8px -12px -36px; aspect-ratio: 1200 / 640; max-height: 300px; pointer-events: none;
     background: url("assets/img/web/quest/station.webp") center top / cover no-repeat; }
   .item .pic, .item .pic img { height: 116px; max-height: 116px; }
+  /* ปุ่มเล็กกว่า 44px → กดง่ายขึ้น */
+  .back { min-height: 46px; }
+  .ctrl .pm { min-height: 48px; }
+  /* ช่องบาท/ลิตร: ตัด ⇄ ออก ให้ตัวเลขมีที่ (เดิม 360px ตัวเลขโดนตัด) */
+  .inputs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .eq { display: none; }
+  .box { padding: 8px 10px; }
+  .box input { font-size: clamp(21px, 6.1vw, 30px); }
+  .box em { font-size: 13px; flex: none; }
+  /* หัวข้อทางเลือก 2: วันที่เริ่มขึ้นบรรทัดใหม่ทั้งก้อน ไม่ตัดกลาง "5 ธ.ค." */
+  .rt { flex-wrap: wrap; row-gap: 4px; }
+  .rt small { flex-basis: 100%; font: 600 13px Sarabun, sans-serif; color: var(--dim); white-space: nowrap; }
+  /* ปุ่มลัดไปดูของรางวัล (ผลอยู่ใต้แผงควบคุม ลงไปอีกหนึ่งจอ) */
+  .to-loot { display: flex; width: 100%; align-items: center; justify-content: center; gap: 6px; min-height: 48px; margin-top: 12px; border-radius: 12px; cursor: pointer;
+    border: 1px solid var(--lime); background: rgba(183, 240, 0, .1); color: var(--lime); font: 700 16px Prompt, sans-serif; }
+  .to-loot:active { transform: scale(.98); }
+  .loot-panel { scroll-margin-top: 76px; }
 }
+.to-loot { display: none; }
+@media (max-width: 759px) { .to-loot { display: flex; } }
 .or { margin: 12px 0; }
 .or { font-size: 14px; }
 .loot-panel .or { color: var(--ink); }
@@ -668,6 +687,7 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
             <button class="chip" data-l="150">150 ลิตร<small>เสื้อ VIP</small></button>
             <button class="pm" data-d="100" aria-label="เพิ่ม 100 บาท"><span class="tx">เพิ่ม 100 บาท </span>＋</button>
           </div>
+          <button type="button" class="to-loot" id="to-loot">ดูของรางวัลที่ได้ <span id="to-loot-n"></span> ▼</button>
         </div>
       </div>
 
@@ -924,6 +944,10 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
     });
   });
   $('vip').addEventListener('change', function (e) { state.vip = e.target.checked; render(); });
+  $('to-loot').addEventListener('click', function () {   // ไม่ใช้ลิงก์ # เพราะจะไปชนระบบสลับจอ
+    document.querySelector('.loot-panel').scrollIntoView({ block: 'start' });   // กระโดดทันที (smooth หยุดกลางทางตอนทดสอบ)
+    $('loot-title').setAttribute('tabindex', '-1'); $('loot-title').focus({ preventScroll: true });
+  });
 
   /* ของแถมปกติจากยอดเงิน (bonus=false ใช้กับยอดที่เหลือหลังรับเสื้อ: ไม่มีของ 1,200) */
   function freebies(fuel, amt, withBonus, pay) {
@@ -1001,7 +1025,7 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
       html = '<p class="pick">เลือกรับได้ 1 ทาง</p>' +
         '<div class="route"><h4 class="rt"><span>ทางเลือก 1</span>รับของแถมปกติ</h4><ul class="loot">' + normal.map(card).join('') + '</ul></div>' +
         '<div class="or"><span class="or-p">หรือ</span></div>' +
-        '<div class="route gold"><h4 class="rt"><span>ทางเลือก 2</span>รับเสื้อ OASIS PARK' + (shirtSoon() ? ' (เริ่ม 5 ธ.ค.)' : '') + '</h4><ul class="loot">' + withShirt.map(card).join('') + '</ul></div>';
+        '<div class="route gold"><h4 class="rt"><span>ทางเลือก 2</span>รับเสื้อ OASIS PARK' + (shirtSoon() ? ' <small>(เริ่ม 5 ธ.ค.)</small>' : '') + '</h4><ul class="loot">' + withShirt.map(card).join('') + '</ul></div>';
       onList = normal.concat(withShirt);
       $('loot-title').textContent = 'เลือกของรางวัล';
       $('cnt').textContent = '2 ทางเลือก';
@@ -1014,6 +1038,7 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
       $('cnt').textContent = normal.filter(function (x) { return x.on; }).length + ' รายการ';
     }
     routes.innerHTML = html;
+    $('to-loot-n').textContent = '(' + $('cnt').textContent + ')';
 
     // แต้ม VIP
     $('pts').innerHTML = state.vip ? '<b>' + fmt(Math.floor(liters)) + '</b> แต้ม VIP <span>เติม 1 ลิตร ได้ 1 แต้ม</span>'
