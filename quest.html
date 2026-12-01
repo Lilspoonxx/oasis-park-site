@@ -971,6 +971,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     }
   }
   $('opt').addEventListener('click', pickRoute);
+  $('routes').addEventListener('click', pickRoute);
 
   /* ของแถมปกติจากยอดเงิน (bonus=false ใช้กับยอดที่เหลือหลังรับเสื้อ: ไม่มีของ 1,200) */
   function freebies(fuel, amt, withBonus, pay) {
@@ -1053,7 +1054,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
         .concat(freebies(fuel, rem, false).map(function (x) { x.key = 'r-' + x.key; x.desc = 'ยอดที่เหลือ ' + baht(rem) + ' บาท · ' + x.desc; return x; }))
         .concat([coupon(fuel, liters)].map(function (x) { x.key = 'r-coupon'; return x; }));
       var r2 = state.route === 2, soon = shirtSoon() ? ' <small>(เริ่ม 5 ธ.ค.)</small>' : '';
-      html = '<p class="pick">เลือกรับได้ 1 ทาง</p>' +
+      html = '<p class="pick">เลือกรับได้ 1 ทาง</p>' + segHtml(r2) +
         '<div class="route"' + (r2 ? ' hidden' : '') + '><h4 class="rt"><span>ทางเลือก 1</span>รับของแถมปกติ</h4><ul class="loot">' + normal.map(card).join('') + '</ul></div>' +
         '<div class="route gold"' + (r2 ? '' : ' hidden') + '><h4 class="rt"><span>ทางเลือก 2</span>รับเสื้อ OASIS PARK' + soon + '</h4><ul class="loot">' + withShirt.map(card).join('') + '</ul></div>';
       onList = normal.concat(withShirt);
@@ -1068,8 +1069,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
       $('cnt').textContent = normal.filter(function (x) { return x.on; }).length + ' รายการ';
     }
     routes.innerHTML = html;
-    $('opt').innerHTML = sh.ok ? segHtml(state.route === 2)
-      : '<button type="button" class="to-loot" data-route="0">ดูของรางวัลที่ได้ (' + $('cnt').textContent + ') ▼</button>';
+    $('opt').innerHTML = '<button type="button" class="to-loot" data-route="0">ดูของรางวัลที่ได้ (' + $('cnt').textContent + ') ▼</button>';
 
     // แต้ม VIP
     $('pts').innerHTML = state.vip ? '<b>' + fmt(Math.floor(liters)) + '</b> แต้ม VIP <span>เติม 1 ลิตร ได้ 1 แต้ม</span>'
