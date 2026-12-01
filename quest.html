@@ -504,32 +504,6 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 /* ---------- รอบ 2 ตาม ref สปูน 1 ธ.ค. (ref_dashboard.webp): หัวจอมีป้าย FUEL QUEST · การ์ดรูปใหญ่ · ปุ่มลัดแถวเดียวบนจอคอม ---------- */
 .calc-hero { position: relative; }
 /* มือถือ (สปูนสั่ง 1 ธ.ค.): ภาพปั๊มเป็นแบนเนอร์เต็มความกว้างบนสุด ขอบล่างจางให้หัวข้อทับได้นิดหน่อย */
-@media (max-width: 759px) {
-  .calc-hero { display: flex; flex-direction: column; isolation: isolate; }
-  .calc-hero > div:first-child { position: relative; z-index: 1; }
-  .q-art { order: -1; margin: -8px -12px -36px; aspect-ratio: 1200 / 640; max-height: 300px; pointer-events: none;
-    background: url("assets/img/web/quest/station.webp") center top / cover no-repeat; }
-  .item .pic, .item .pic img { height: 116px; max-height: 116px; }
-  /* ปุ่มเล็กกว่า 44px → กดง่ายขึ้น */
-  .back { min-height: 46px; }
-  .ctrl .pm { min-height: 48px; }
-  /* ช่องบาท/ลิตร: ตัด ⇄ ออก ให้ตัวเลขมีที่ (เดิม 360px ตัวเลขโดนตัด) */
-  .inputs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
-  .eq { display: none; }
-  .box { padding: 8px 10px; }
-  .box input { font-size: clamp(21px, 6.1vw, 30px); }
-  .box em { font-size: 13px; flex: none; }
-  /* หัวข้อทางเลือก 2: วันที่เริ่มขึ้นบรรทัดใหม่ทั้งก้อน ไม่ตัดกลาง "5 ธ.ค." */
-  .rt { flex-wrap: wrap; row-gap: 4px; }
-  .rt small { flex-basis: 100%; font: 600 13px Sarabun, sans-serif; color: var(--dim); white-space: nowrap; }
-  /* ปุ่มลัดไปดูของรางวัล (ผลอยู่ใต้แผงควบคุม ลงไปอีกหนึ่งจอ) */
-  .to-loot { display: flex; width: 100%; align-items: center; justify-content: center; gap: 6px; min-height: 48px; margin-top: 12px; border-radius: 12px; cursor: pointer;
-    border: 1px solid var(--lime); background: rgba(183, 240, 0, .1); color: var(--lime); font: 700 16px Prompt, sans-serif; }
-  .to-loot:active { transform: scale(.98); }
-  .loot-panel { scroll-margin-top: 76px; }
-}
-.to-loot { display: none; }
-@media (max-width: 759px) { .to-loot { display: flex; } }
 .or { margin: 12px 0; }
 .or { font-size: 14px; }
 .loot-panel .or { color: var(--ink); }
@@ -598,11 +572,42 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 /* ---------- ลูน่าตรวจรอบ Desktop (1 ธ.ค.): ใช้หน้าลานบนมือถือ ---------- */
 h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outline: none; }   /* โค้ดย้ายโฟกัสไปหัวข้อตอนเปลี่ยนจอ ไม่ต้องโชว์กรอบเหลือง */
 .is-app .q-art { display: none; }   /* โหมดแอป: ไม่มีแบนเนอร์ เครื่องคิดขึ้นบนสุด */
+.is-app .calc-hero { min-height: 0; }
+.is-app .calc-hero > div:first-child { max-width: none; }
 .nw { white-space: nowrap; }
-@media (max-width: 759px) {
-  .box input { font-size: clamp(24px, 6.9vw, 32px); }
-  .box em { font-size: 15px; }
+/* มือถือ: ไม่มีแบนเนอร์ (ใช้เฉพาะจอคอม ≥760px) · จอแคบมาก ≤380px ซ่อน ⇄ ให้ตัวเลขมีที่ */
+@media (max-width: 759px) { .q-art { display: none; } }
+@media (max-width: 380px) {
+  .inputs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .eq { display: none; }
+  .box input { font-size: clamp(22px, 6.6vw, 26px); }
 }
+.rt { flex-wrap: wrap; row-gap: 4px; }
+.rt small { flex-basis: 100%; font: 600 13px Sarabun, sans-serif; color: var(--dim); }
+.ctrl .pm .tx { white-space: nowrap; }
+
+/* ปุ่มทางเลือก 1 / 2 + ปุ่มดูของรางวัล */
+.opt:empty { display: none; }
+.opt { margin-top: 12px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.seg-b { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; padding: 8px 6px; border-radius: 12px; cursor: pointer;
+  border: 1.5px solid rgba(183, 240, 0, .45); background: rgba(0, 0, 0, .25); color: var(--ink); transition: background .25s var(--ease), border-color .25s var(--ease); }
+.seg-b b { font: italic 800 16px/1.2 Prompt, sans-serif; color: var(--lime); }
+.seg-b small { font: 600 13px/1.25 Sarabun, sans-serif; color: var(--dim); text-align: center; }
+.seg-b.gold { border-color: rgba(255, 154, 60, .55); }
+.seg-b.gold b { color: var(--orange); }
+.seg-b[aria-pressed="true"] { background: linear-gradient(180deg, var(--lime-glow), var(--lime)); border-color: var(--lime); box-shadow: 0 0 14px rgba(183, 240, 0, .4); }
+.seg-b.gold[aria-pressed="true"] { background: linear-gradient(180deg, #FFB766, var(--orange)); border-color: var(--orange); box-shadow: 0 0 14px rgba(255, 154, 60, .4); }
+.seg-b[aria-pressed="true"] b, .seg-b[aria-pressed="true"] small { color: #142400; }
+.seg-b.gold[aria-pressed="true"] b, .seg-b.gold[aria-pressed="true"] small { color: #2A1500; }
+.seg-b:active { transform: scale(.98); }
+.loot-panel .seg { margin-bottom: 12px; }
+.route[hidden] { display: none; }
+.to-loot { display: flex; width: 100%; align-items: center; justify-content: center; min-height: 48px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--lime); background: rgba(183, 240, 0, .1); color: var(--lime); font: 700 16px Prompt, sans-serif; }
+.to-loot:active { transform: scale(.98); }
+.loot-panel { scroll-margin-top: 84px; }
+@media (min-width: 760px) { .to-loot { display: none; } .opt:has(.to-loot) { display: none; } }
 </style>
 </head>
 <body>
@@ -696,7 +701,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
             <button class="chip" data-l="150">150 ลิตร<small>เสื้อ VIP</small></button>
             <button class="pm" data-d="100" aria-label="เพิ่ม 100 บาท"><span class="tx">เพิ่ม 100 บาท </span>＋</button>
           </div>
-          <button type="button" class="to-loot" id="to-loot">ดูของรางวัลที่ได้ <span id="to-loot-n"></span> ▼</button>
+          <div class="opt" id="opt" aria-live="polite"></div>
         </div>
       </div>
 
@@ -885,7 +890,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
   /* ---------- เครื่องคิดของแถม ---------- */
   var data = window.FuelPrices ? window.FuelPrices.current() : null;
   var fuels = (data && data.fuels || []).filter(function (f) { return typeof f.price === 'number'; });
-  var state = { fuel: 'dieselS', pay: 'cash', amt: 1000, vip: true, mode: 'baht', lit: 0 };   // mode: ลูกค้ากรอกเป็นบาทหรือลิตรล่าสุด (เปลี่ยนน้ำมันแล้วยึดค่านั้น)
+  var state = { fuel: 'dieselS', pay: 'cash', amt: 1000, vip: true, mode: 'baht', lit: 0, route: 1 };   // mode: ลูกค้ากรอกเป็นบาทหรือลิตรล่าสุด (เปลี่ยนน้ำมันแล้วยึดค่านั้น)
   var MAX_BAHT = 200000;
   if (!fuels.some(function (f) { return f.id === state.fuel; }) && fuels[0]) state.fuel = fuels[0].id;
   if (data && data.effective && data.effective.date) {
@@ -953,10 +958,20 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     });
   });
   $('vip').addEventListener('change', function (e) { state.vip = e.target.checked; render(); });
-  $('to-loot').addEventListener('click', function () {   // ไม่ใช้ลิงก์ # เพราะจะไปชนระบบสลับจอ
-    document.querySelector('.loot-panel').scrollIntoView({ block: 'start' });   // กระโดดทันที (smooth หยุดกลางทางตอนทดสอบ)
-    $('loot-title').setAttribute('tabindex', '-1'); $('loot-title').focus({ preventScroll: true });
-  });
+  /* ปุ่มทางเลือก 1/2 (ใต้ยอดเติม + หัวกล่องของรางวัล): เลือกทางไหน กล่องของรางวัลแสดงทางนั้น · มือถือกดใต้ยอดเติมแล้วเลื่อนลงไปให้ */
+  function pickRoute(e) {
+    var b = e.target.closest('[data-route]'); if (!b) return;
+    var r = +b.dataset.route;
+    if (r) {
+      state.route = r; render();
+      var nb = e.currentTarget.querySelector('[data-route="' + r + '"]'); if (nb) nb.focus({ preventScroll: true });   // วาดปุ่มใหม่แล้ว คืนโฟกัสให้คนใช้คีย์บอร์ด
+    }
+    if (e.currentTarget.id === 'opt' && window.matchMedia && matchMedia('(max-width: 759px)').matches) {
+      var lp = document.querySelector('.loot-panel'); if (lp) lp.scrollIntoView({ block: 'start' });
+    }
+  }
+  $('opt').addEventListener('click', pickRoute);
+  $('routes').addEventListener('click', pickRoute);
 
   /* ของแถมปกติจากยอดเงิน (bonus=false ใช้กับยอดที่เหลือหลังรับเสื้อ: ไม่มีของ 1,200) */
   function freebies(fuel, amt, withBonus, pay) {
@@ -994,6 +1009,11 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     var t = $('toast'); t.textContent = msg; t.classList.add('show');
     clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 1800);
   }
+  function segHtml(r2) {   // ปุ่มคู่ ทางเลือก 1 / 2
+    return '<div class="seg" role="group" aria-label="เลือกทางรับของรางวัล">' +
+      '<button type="button" class="seg-b" data-route="1" aria-pressed="' + !r2 + '"><b>ทางเลือก 1</b><small>ของแถมปกติ</small></button>' +
+      '<button type="button" class="seg-b gold" data-route="2" aria-pressed="' + r2 + '"><b>ทางเลือก 2</b><small>รับเสื้อ OASIS PARK</small></button></div>';
+  }
   function nw(t) { return String(t).replace(/M-150/g, '<span class="nw">M-150</span>'); }   // ไม่ให้ M-150 ขาดกลางคำบนจอแคบ
   function card(it) {
     return '<li class="item' + (it.on ? ' on' : '') + (it.legend ? ' legend' : '') + '" data-k="' + it.key + '">' +
@@ -1024,6 +1044,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
 
     var normal = freebies(fuel, state.amt, true).concat([coupon(fuel, liters)]);
     var sh = shirtStatus(fuel, liters);
+    if (!sh.ok) state.route = 1;   // ไม่มีทางเลือกเสื้อแล้ว → กลับทางเลือก 1 (กันค้างที่ทาง 2 ตอนยอดลด/ปิด VIP)
     var routes = $('routes'), html = '', onList = [], withShirt = [];
 
     if (sh.ok) {   // เลือกได้ 2 ทาง
@@ -1032,10 +1053,10 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
         pic: '<img src="assets/img/web/quest/shirt.webp" alt="" loading="lazy">' }]
         .concat(freebies(fuel, rem, false).map(function (x) { x.key = 'r-' + x.key; x.desc = 'ยอดที่เหลือ ' + baht(rem) + ' บาท · ' + x.desc; return x; }))
         .concat([coupon(fuel, liters)].map(function (x) { x.key = 'r-coupon'; return x; }));
-      html = '<p class="pick">เลือกรับได้ 1 ทาง</p>' +
-        '<div class="route"><h4 class="rt"><span>ทางเลือก 1</span>รับของแถมปกติ</h4><ul class="loot">' + normal.map(card).join('') + '</ul></div>' +
-        '<div class="or"><span class="or-p">หรือ</span></div>' +
-        '<div class="route gold"><h4 class="rt"><span>ทางเลือก 2</span>รับเสื้อ OASIS PARK' + (shirtSoon() ? ' <small>(เริ่ม 5 ธ.ค.)</small>' : '') + '</h4><ul class="loot">' + withShirt.map(card).join('') + '</ul></div>';
+      var r2 = state.route === 2, soon = shirtSoon() ? ' <small>(เริ่ม 5 ธ.ค.)</small>' : '';
+      html = '<p class="pick">เลือกรับได้ 1 ทาง · กดดูทีละทาง</p>' + segHtml(r2) +
+        '<div class="route"' + (r2 ? ' hidden' : '') + '><h4 class="rt"><span>ทางเลือก 1</span>รับของแถมปกติ</h4><ul class="loot">' + normal.map(card).join('') + '</ul></div>' +
+        '<div class="route gold"' + (r2 ? '' : ' hidden') + '><h4 class="rt"><span>ทางเลือก 2</span>รับเสื้อ OASIS PARK' + soon + '</h4><ul class="loot">' + withShirt.map(card).join('') + '</ul></div>';
       onList = normal.concat(withShirt);
       $('loot-title').textContent = 'เลือกของรางวัล';
       $('cnt').textContent = '2 ทางเลือก';
@@ -1048,7 +1069,8 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
       $('cnt').textContent = normal.filter(function (x) { return x.on; }).length + ' รายการ';
     }
     routes.innerHTML = html;
-    $('to-loot-n').textContent = '(' + $('cnt').textContent + ')';
+    $('opt').innerHTML = sh.ok ? segHtml(state.route === 2)
+      : '<button type="button" class="to-loot" data-route="0">ดูของรางวัลที่ได้ (' + $('cnt').textContent + ') ▼</button>';
 
     // แต้ม VIP
     $('pts').innerHTML = state.vip ? '<b>' + fmt(Math.floor(liters)) + '</b> แต้ม VIP <span>เติม 1 ลิตร ได้ 1 แต้ม</span>'
