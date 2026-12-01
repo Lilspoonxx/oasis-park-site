@@ -435,6 +435,56 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 .or { color: var(--ink); }
 .item.on { background: radial-gradient(120% 70% at 50% 30%, rgba(183, 240, 0, .2), rgba(0, 0, 0, .25) 70%); }
 
+/* ปุ่มลัด: แถวบน 4 ปุ่มยอดเติม · แถวล่าง ลด/เพิ่ม 100 บาท ปุ่มกว้าง กดง่ายด้วยนิ้วโป้ง */
+.ctrl { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ctrl .pm { grid-row: 2; grid-column: span 2; min-height: 44px; font: 700 15px Prompt, sans-serif; color: var(--lime); }
+.ctrl .chip { min-height: 54px; font-size: 16px; }
+.ctrl .chip small { font-size: 12px; opacity: .8; }
+
+/* ---------- มือถือเป็นหลัก (สปูน 1 ธ.ค.): ตัวใหญ่ขึ้น อ่านชัด ระยะสมดุล ---------- */
+@media (max-width: 600px) {
+  main { padding-left: 12px; padding-right: 12px; }
+  .panel { --cut: 16px; padding: 16px 14px; }
+  .ttl { font-size: 32px; }
+  .sub { font-size: 15px; margin-bottom: 16px; }
+  .step-h { font-size: 18px; margin-bottom: 10px; }
+  .fuels { gap: 8px; }
+  .fuel { min-height: 58px; padding: 8px 10px; }
+  .fuel span { font-size: 16px; }
+  .fuel small { font-size: 14px; color: #C4D8CB; }
+  .pays { gap: 6px; }
+  .pays button { min-height: 62px; font-size: 14px; white-space: nowrap; letter-spacing: -.01em; }
+  .ctrl { gap: 6px; }
+  .ctrl .chip { font-size: 17px; min-height: 58px; }
+  .ctrl .chip small { font-size: 13px; }
+  .vip-tg b { font-size: 16px; }
+  .vip-tg small { font-size: 14px; }
+  .gauge-wrap { margin-top: 20px; }
+  .fld > span:first-child { font-size: 14px; }
+  .box { padding: 8px 10px; }
+  .box input { font-size: clamp(26px, 7.6vw, 34px); }
+  .box em { font-size: 15px; }
+  .ppl { font-size: 14px; }
+  .next { font-size: 16px; padding: 12px 12px 12px 50px; }
+  .next::before { left: 12px; }
+  .scale { font-size: 13px; }
+  .loot-h h3 { font-size: 22px; }
+  .loot-h .cnt { font-size: 14px; }
+  .pick { font-size: 17px; }
+  .route { padding: 10px; }
+  .rt { font-size: 16px; }
+  .loot-panel .loot { gap: 8px; }
+  .item { min-height: 0; padding: 10px; }
+  .item .pic, .item .pic img { height: 100px; max-height: 100px; }
+  .item h4 { font-size: 17px; }
+  .item p { font-size: 14px; line-height: 1.4; }
+  .item .lock { font-size: 14px; }
+  .item .qty { font-size: 17px; }
+  .pts-bar { font-size: 16px; }
+  .pts-bar span { font-size: 14px; }
+  .fine { font-size: 14px; line-height: 1.55; }
+}
+
 /* จอคอม: แสงเรืองรอบกรอบ (ไม่ใช้บนมือถือ กันกระตุก/จอดำตอนเลื่อน) */
 @media (hover: hover) and (min-width: 861px) {
   .panel { filter: drop-shadow(0 0 14px rgba(183, 240, 0, .18)); }
@@ -542,12 +592,12 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
           </div>
           <div class="scale" id="scale" aria-hidden="true"><span>0</span><span>250 ลิตร</span><span>500 ลิตร</span><span>750 ลิตร</span><span>1,000 ลิตร</span></div>
           <div class="ctrl">
-            <button class="pm" data-d="-100" aria-label="ลด 100 บาท">−</button>
+            <button class="pm" data-d="-100" aria-label="ลด 100 บาท">− ลด 100 บาท</button>
             <button class="chip" data-v="1000">1,000<small>น้ำ 1 ขวด</small></button>
             <button class="chip" data-v="1200">1,200<small>แถมเพิ่ม</small></button>
             <button class="chip" data-l="100">100 ลิตร<small>คูปองอาหาร</small></button>
             <button class="chip" data-l="150">150 ลิตร<small>เสื้อ VIP</small></button>
-            <button class="pm" data-d="100" aria-label="เพิ่ม 100 บาท">+</button>
+            <button class="pm" data-d="100" aria-label="เพิ่ม 100 บาท">เพิ่ม 100 บาท ＋</button>
           </div>
         </div>
       </div>
