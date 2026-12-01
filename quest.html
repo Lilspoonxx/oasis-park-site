@@ -502,7 +502,14 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 
 /* ---------- รอบ 2 ตาม ref สปูน 1 ธ.ค. (ref_dashboard.webp): หัวจอมีป้าย FUEL QUEST · การ์ดรูปใหญ่ · ปุ่มลัดแถวเดียวบนจอคอม ---------- */
 .calc-hero { position: relative; }
-.q-art { display: none; }
+/* มือถือ (สปูนสั่ง 1 ธ.ค.): ภาพปั๊มเป็นแบนเนอร์เต็มความกว้างบนสุด ขอบล่างจางให้หัวข้อทับได้นิดหน่อย */
+@media (max-width: 759px) {
+  .calc-hero { display: flex; flex-direction: column; isolation: isolate; }
+  .calc-hero > div:first-child { position: relative; z-index: 1; }
+  .q-art { order: -1; margin: -8px -12px -36px; aspect-ratio: 1200 / 640; max-height: 300px; pointer-events: none;
+    background: url("assets/img/web/quest/station.webp") center top / cover no-repeat; }
+  .item .pic, .item .pic img { height: 116px; max-height: 116px; }
+}
 .or { margin: 12px 0; }
 .or { font-size: 14px; }
 .loot-panel .or { color: var(--ink); }
