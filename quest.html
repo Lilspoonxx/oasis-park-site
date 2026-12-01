@@ -18,7 +18,8 @@
 <meta name="apple-mobile-web-app-title" content="OASIS PARK">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script>if (navigator.standalone) document.documentElement.classList.add('is-app');</script>
+<script>/* โหมดแอป: ไอคอน iPhone/PWA หรือแอป Android (.apk เปิดด้วย ?app=1) → ซ่อนแบนเนอร์/แถบติดต่อ ให้เครื่องคิดอยู่บนสุด */
+try { if (navigator.standalone || /[?&]app=1/.test(location.search) || matchMedia('(display-mode: standalone)').matches) document.documentElement.classList.add('is-app'); } catch (e) {}</script>
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#04261A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -594,6 +595,14 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
 }
+/* ---------- ลูน่าตรวจรอบ Desktop (1 ธ.ค.): ใช้หน้าลานบนมือถือ ---------- */
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outline: none; }   /* โค้ดย้ายโฟกัสไปหัวข้อตอนเปลี่ยนจอ ไม่ต้องโชว์กรอบเหลือง */
+.is-app .q-art { display: none; }   /* โหมดแอป: ไม่มีแบนเนอร์ เครื่องคิดขึ้นบนสุด */
+.nw { white-space: nowrap; }
+@media (max-width: 759px) {
+  .box input { font-size: clamp(24px, 6.9vw, 32px); }
+  .box em { font-size: 15px; }
+}
 </style>
 </head>
 <body>
@@ -985,11 +994,12 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
     var t = $('toast'); t.textContent = msg; t.classList.add('show');
     clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 1800);
   }
+  function nw(t) { return String(t).replace(/M-150/g, '<span class="nw">M-150</span>'); }   // ไม่ให้ M-150 ขาดกลางคำบนจอแคบ
   function card(it) {
     return '<li class="item' + (it.on ? ' on' : '') + (it.legend ? ' legend' : '') + '" data-k="' + it.key + '">' +
       '<div class="item-top">' + (it.legend ? '<span class="rar">LEGENDARY</span>' : '<span></span>') +
       (it.on ? '<span class="qty">' + (it.qty || '✓') + '</span>' : '') + '</div>' +
-      '<div class="pic">' + it.pic + (it.on ? '' : '<img class="lkb" src="assets/img/web/quest/lock.webp" alt="">') + '</div><h4>' + it.name + '</h4><p>' + it.desc + '</p>' +
+      '<div class="pic">' + it.pic + (it.on ? '' : '<img class="lkb" src="assets/img/web/quest/lock.webp" alt="">') + '</div><h4>' + nw(it.name) + '</h4><p>' + nw(it.desc) + '</p>' +
       '<span class="lock">' + (it.on ? '✓ ได้รับ' : '<img class="lk" src="assets/img/web/quest/lock.webp" alt="">' + it.lock) + '</span></li>';
   }
 
