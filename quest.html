@@ -652,7 +652,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
 .bill-list span.bx { border: 0; }
 .bill-sum { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 0; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .14); font: 600 14px Prompt, sans-serif; color: var(--dim); }
 .bill-sum b { margin-left: auto; font: italic 800 20px Prompt, sans-serif; color: var(--lime); }
-.bill-note { margin: 6px 0 0; font: 600 12px Sarabun, sans-serif; color: var(--orange); }
+.bill-note { margin: 6px 0 0; font: 600 13px Sarabun, sans-serif; color: var(--dim); }
 .next-cust { margin-top: 14px; flex-direction: column; gap: 0; min-height: 54px; border-style: solid; border-color: rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .05); color: var(--ink); font-size: 16px; }
 .next-cust small { font: 500 12px Sarabun, sans-serif; color: var(--dim); }
 .fuels { scroll-margin-top: 90px; }
@@ -1089,17 +1089,43 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
       '<span class="lock">' + (it.on ? '✓ ได้รับ' : '<img class="lk" src="assets/img/web/quest/lock.webp" alt="">' + it.lock) + '</span></li>';
   }
 
-  /* เสื้อในบิลหลายชนิด (สมมติ): รวมลิตรไฮดีเซล S + B20 ในบิล ครบ 150 ลิตร · หักยอด 150 ลิตรตามราคาชนิดที่ร่วมโปร เรียงตามที่กรอก */
-  function shirtMulti(all, amt) {
-    var el = all.filter(function (l) { return R.shirt.fuels.indexOf(l.f.id) >= 0; });
-    var lit = el.reduce(function (a, l) { return a + l.lit; }, 0);
-    if (!el.length) return { ok: false, why: 'เฉพาะไฮดีเซล S และดีเซล B20' };
-    var p = el[el.length - 1].f.price, need = amt + Math.max(0, R.shirt.liters - lit) * p;
-    if (!state.vip) return { ok: false, why: 'เฉพาะสมาชิก VIP', need: need };
-    if (lit + 1e-9 < R.shirt.liters) return { ok: false, why: 'ปลดล็อกที่ 150 ลิตร (ไฮดีเซล S + B20 ในบิลรวม ' + fmt(Math.round(lit * 10) / 10) + ' ลิตร)', need: need };
-    var left = R.shirt.liters, cut = 0;
-    el.forEach(function (l) { var take = Math.min(left, l.lit); cut += take * l.f.price; left -= take; });
-    return { ok: true, cut: Math.round(cut * 100) / 100 };
+  /* บิลหลายชนิด: คิดของแถมแยกแต่ละชนิดด้วยกติกาเดิม (เหมือนเติมทีละครั้ง) แล้วรวมจำนวน
+     takeShirt = ทางเลือก 2: ชนิดที่ได้สิทธิ์เสื้อรับเสื้อ (หัก 150 ลิตร ยอดที่เหลือนับน้ำ ไม่มีของ 1,200) ชนิดอื่นคิดปกติ */
+  function lineLoot(l, takeShirt) {
+    var sh = shirtStatus(l.f, l.lit), useShirt = !!(takeShirt && sh.ok);
+    var base = useShirt ? Math.round((l.amt - sh.cut) * 100) / 100 : l.amt;
+    var n = Math.floor(base / R.waterPer + 1e-9), choice = base >= R.choiceMin;
+    var bonus = !useShirt && !choice && state.pay !== 'fleet' && l.amt >= R.bonusMin, diesel = l.f.category === 'diesel';
+    return { water: choice ? 0 : n, choice: choice ? n : 0, m150: bonus && diesel ? 1 : 0, berry: bonus && !diesel ? 1 : 0,
+      coupon: l.lit + 1e-9 >= R.couponLiters ? 1 : 0, shirt: useShirt ? 1 : 0, shirtOk: sh.ok };
+  }
+  var MITEM = [
+    { k: 'water', name: 'น้ำดื่ม 1.5 ลิตร', unit: 'ขวด', img: 'water15' },
+    { k: 'choice', name: 'น้ำดื่ม หรือ M-150', unit: 'ขวด', img: 'water-or-m150' },
+    { k: 'm150', name: 'M-150 เพิ่ม', unit: 'ขวด', img: 'm150' },
+    { k: 'berry', name: 'เบอร์รี่ เพิ่ม', unit: 'กล่อง', img: 'berry' },
+    { k: 'coupon', name: 'คูปองอาหารฟรี', unit: 'ใบ', img: 'coupon' },
+    { k: 'shirt', name: 'เสื้อ OASIS PARK', unit: 'ตัว', img: 'shirt', legend: true }
+  ];
+  function multiCards(all, takeShirt, pre) {
+    var per = all.map(function (l) { return { l: l, r: lineLoot(l, takeShirt) }; });
+    return MITEM.map(function (it) {
+      var sum = per.reduce(function (a, x) { return a + x.r[it.k]; }, 0);
+      if (!sum) return null;
+      var parts = per.filter(function (x) { return x.r[it.k]; }).map(function (x) { return (SHORT[x.l.f.id] || x.l.f.name) + ' ' + x.r[it.k]; });
+      return { key: pre + it.k, on: true, legend: it.legend, qty: sum + ' ' + it.unit, name: it.name, desc: 'จาก ' + parts.join(' · '),
+        pic: '<img src="assets/img/web/quest/' + it.img + '.webp" alt="" loading="lazy">' };
+    }).filter(Boolean);
+  }
+  function multiLoot(all) {
+    var two = all.some(function (l) { return lineLoot(l, false).shirtOk; });
+    var c1 = multiCards(all, false, 'm-'), empty = '<p class="pick">ยังไม่ได้ของแถม · แต่ละชนิดคิดแยกตามกติกาเดิม</p>';
+    if (!two) return { two: false, count: c1.length, onList: c1, html: c1.length ? '<ul class="loot">' + c1.map(card).join('') + '</ul>' : empty };
+    var c2 = multiCards(all, true, 'm2-'), r2 = state.route === 2, soon = shirtSoon() ? ' <small>(เริ่ม 5 ธ.ค.)</small>' : '';
+    return { two: true, count: c1.length, onList: c1.concat(c2),
+      html: '<p class="pick">เลือกรับได้ 1 ทาง</p>' + segHtml(r2) +
+        '<div class="route"' + (r2 ? ' hidden' : '') + '><h4 class="rt"><span>ทางเลือก 1</span>รับของแถมปกติ</h4>' + (c1.length ? '<ul class="loot">' + c1.map(card).join('') + '</ul>' : empty) + '</div>' +
+        '<div class="route gold"' + (r2 ? '' : ' hidden') + '><h4 class="rt"><span>ทางเลือก 2</span>รับเสื้อ OASIS PARK' + soon + '</h4><ul class="loot">' + c2.map(card).join('') + '</ul></div>' };
   }
   function billHtml(all, multi, amt, litAll) {
     var addBtn = state.amt > 0 ? '<button type="button" class="bill-add" data-add="1">＋ เติมอีกชนิดในบิลเดียวกัน</button>' : '';
@@ -1111,7 +1137,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     }).join('');
     return '<div class="bill-box"><p class="bill-h">บิลนี้เติม ' + all.length + ' ชนิด</p><ul class="bill-list">' + rows + '</ul>' +
       '<p class="bill-sum"><span>รวมทั้งบิล</span><b>' + baht(amt) + ' บาท</b><span>' + fmt(Math.round(litAll * 10) / 10) + ' ลิตร</span></p>' +
-      '<p class="bill-note">ตัวอย่าง: คิดของแถมจากยอดรวมทั้งบิล (รอยืนยันกติกา)</p></div>' + addBtn;
+      '<p class="bill-note">ของแถมคิดแยกแต่ละชนิดตามกติกาเดิม แล้วรวมให้ดูด้านล่าง</p></div>' + addBtn;
   }
   function render() {
     var fuel = curFuel();
@@ -1137,19 +1163,14 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
       .filter(function (l) { return l.f; });
     var multi = all.length > 0;
     if (fuel && state.amt > 0) all.push({ f: fuel, amt: state.amt, lit: liters, cur: true });
-    var amt = state.amt, litAll = liters, bonusFuel = fuel;
-    if (multi) {
-      amt = Math.round(all.reduce(function (a, l) { return a + l.amt; }, 0) * 100) / 100;
-      litAll = all.reduce(function (a, l) { return a + l.lit; }, 0);
-      var dsl = all.filter(function (l) { return l.f.category === 'diesel'; }).reduce(function (a, l) { return a + l.amt; }, 0);
-      bonusFuel = all.filter(function (l) { return (l.f.category === 'diesel') === (dsl * 2 >= amt); })[0].f;   // สมมติ: ของ 1,200 ตามกลุ่มที่เติมมากกว่า
-    }
-    $('bill').innerHTML = billHtml(all, multi, amt, litAll);
+    var amt = state.amt, bonusFuel = fuel;   // ชนิดที่กำลังกรอก คิดตามกติกาเดิมทุกอย่าง
+    var billAmt = Math.round(all.reduce(function (a, l) { return a + l.amt; }, 0) * 100) / 100;
+    var litAll = multi ? all.reduce(function (a, l) { return a + l.lit; }, 0) : liters;
+    $('bill').innerHTML = billHtml(all, multi, billAmt, litAll);
 
-    var normal = freebies(bonusFuel, amt, true).concat([coupon(fuel, litAll)]);
-    if (multi && fuel) normal[normal.length - 1].at = amt + Math.max(0, R.couponLiters - litAll) * fuel.price;
-    var sh = multi ? shirtMulti(all, amt) : shirtStatus(fuel, liters);
-    if (!sh.ok) state.route = 1;   // ไม่มีทางเลือกเสื้อแล้ว → กลับทางเลือก 1 (กันค้างที่ทาง 2 ตอนยอดลด/ปิด VIP)
+    var normal = freebies(bonusFuel, amt, true).concat([coupon(fuel, liters)]);
+    var sh = shirtStatus(fuel, liters);
+    if (!sh.ok && !(multi && all.some(function (l) { return lineLoot(l, false).shirtOk; }))) state.route = 1;   // ไม่มีทางเลือกเสื้อแล้ว → กลับทางเลือก 1 (กันค้างที่ทาง 2 ตอนยอดลด/ปิด VIP)
     var routes = $('routes'), html = '', onList = [], withShirt = [];
 
     if (sh.ok) {   // เลือกได้ 2 ทาง
@@ -1157,7 +1178,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
       withShirt = [{ key: 'shirt', on: true, legend: true, qty: '1 ตัว', name: 'เสื้อ OASIS PARK', desc: (shirtSoon() ? 'รับได้ตั้งแต่ 5 ธ.ค. 2569 · ' : '') + 'หักยอด 150 ลิตร ' + baht(sh.cut) + ' บาท',
         pic: '<img src="assets/img/web/quest/shirt.webp" alt="" loading="lazy">' }]
         .concat(freebies(bonusFuel, rem, false).map(function (x) { x.key = 'r-' + x.key; x.desc = 'ยอดที่เหลือ ' + baht(rem) + ' บาท · ' + x.desc; return x; }))
-        .concat([coupon(fuel, litAll)].map(function (x) { x.key = 'r-coupon'; return x; }));
+        .concat([coupon(fuel, liters)].map(function (x) { x.key = 'r-coupon'; return x; }));
       var r2 = state.route === 2, soon = shirtSoon() ? ' <small>(เริ่ม 5 ธ.ค.)</small>' : '';
       html = '<p class="pick">เลือกรับได้ 1 ทาง</p>' + segHtml(r2) +
         '<div class="route"' + (r2 ? ' hidden' : '') + '><h4 class="rt"><span>ทางเลือก 1</span>รับของแถมปกติ</h4><ul class="loot">' + normal.map(card).join('') + '</ul></div>' +
@@ -1172,6 +1193,12 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
       onList = normal;
       $('loot-title').textContent = 'ของที่ได้';
       $('cnt').textContent = normal.filter(function (x) { return x.on; }).length + ' รายการ';
+    }
+    if (multi) {   // บิลหลายชนิด: แต่ละชนิดคิดตามกติกาเดิม แล้วรวมจำนวนของแถม
+      var m = multiLoot(all);
+      html = m.html; onList = m.onList; sh = { ok: m.two };
+      $('loot-title').textContent = m.two ? 'เลือกของรางวัล' : 'ของที่ได้ทั้งบิล';
+      $('cnt').textContent = m.two ? '2 ทางเลือก' : m.count + ' รายการ';
     }
     routes.innerHTML = html;
     $('opt').innerHTML = '<button type="button" class="to-loot" data-route="0">ดูของรางวัลที่ได้ (' + $('cnt').textContent + ') ▼</button>';
