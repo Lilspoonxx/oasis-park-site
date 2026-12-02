@@ -49,17 +49,28 @@
       <div class="reg-intro">
         <a class="reg-back" href="vip.html">← กลับหน้าสมาชิก VIP</a>
         <span class="pill outline vip-pill">OASIS PARK VIP</span>
-        <h1 id="reg-title">สมัครสมาชิก VIP<br><span>ลงทะเบียนล่วงหน้าออนไลน์</span></h1>
+        <h1 id="reg-title">สมัครสมาชิก VIP<br><span>ออนไลน์ หรือที่ปั๊ม</span></h1>
         <p class="free-badge">สมัครฟรี <b>ไม่มีค่าใช้จ่ายใดๆ</b></p>
-        <p class="reg-lead">กรอกข้อมูลล่วงหน้า เมื่อมาถึงปั๊ม พนักงานจะลงทะเบียนให้ได้ทันทีโดยไม่ต้องกรอกซ้ำ</p>
+        <p class="reg-lead">เลือกสมัครทางที่สะดวก ได้สิทธิ์สมาชิกเหมือนกันทุกอย่าง</p>
 
-        <h2 class="reg-h2">สมัครง่าย 3 ขั้นตอน</h2>
-        <ol class="vip-steps vip-steps-col">
-          <li><span class="vs-n" aria-hidden="true">1</span><p>กรอกข้อมูลในแบบฟอร์มนี้</p></li>
-          <li><span class="vs-n" aria-hidden="true">2</span><p>แวะมาที่ปั๊ม แจ้ง<b>เบอร์โทร</b> และยื่น<b>บัตรประชาชนตัวจริง</b>ให้พนักงาน</p></li>
-          <li><span class="vs-n" aria-hidden="true">3</span><p>พนักงานลงทะเบียนสมาชิกให้ในระบบ LINE OA เริ่มสะสมแต้มได้ทันที</p></li>
-        </ol>
-        <p class="note">ระบบสมาชิก VIP ของปั๊มใช้<b>เลขบัตรประชาชน</b>ในการสมัคร ระบบจะลบเลขบัตรทันทีเมื่อลงทะเบียนเสร็จ · ไม่สะดวกกรอกออนไลน์ สมัครที่ปั๊มได้โดยแสดงบัตรตัวจริง</p>
+        <div class="reg-paths">
+          <div class="rp rp-on">
+            <p class="rp-tag">ทางที่ 1 · ไม่ต้องมาที่ปั๊ม</p>
+            <h2 class="reg-h2">สมัครออนไลน์</h2>
+            <ol class="vip-steps vip-steps-col">
+              <li><span class="vs-n" aria-hidden="true">1</span><p>กรอกแบบฟอร์มนี้ ใช้เวลาประมาณ 2 นาที</p></li>
+              <li><span class="vs-n" aria-hidden="true">2</span><p>พนักงานลงทะเบียนสมาชิกให้ในระบบ VIP ของปั๊ม</p></li>
+              <li><span class="vs-n" aria-hidden="true">3</span><p>มาเติมครั้งหน้า แจ้ง<b>เบอร์โทร</b> สะสมแต้มได้เลย</p></li>
+            </ol>
+            <a class="rp-go" href="#reg-form">กรอกแบบฟอร์ม ↓</a>
+          </div>
+          <div class="rp">
+            <p class="rp-tag">ทางที่ 2</p>
+            <h2 class="reg-h2">สมัครที่ปั๊ม</h2>
+            <p>แจ้งพนักงานหน้าลานว่าจะสมัคร VIP พร้อมยื่น<b>บัตรประชาชนตัวจริง</b> พนักงานลงทะเบียนให้ทันที</p>
+          </div>
+        </div>
+        <p class="note">ระบบสมาชิก VIP ของปั๊มใช้<b>เลขบัตรประชาชนและวันเกิด</b>ในการสมัคร เมื่อลงทะเบียนเสร็จ ระบบจะลบเลขบัตรและวันเกิดออกจากแบบฟอร์มทันที</p>
       </div>
 
       <div class="reg-card">
@@ -79,6 +90,15 @@
             <label for="f-addr">ที่อยู่ <span class="req">*</span></label>
             <textarea id="f-addr" aria-describedby="e-addr" name="address" rows="3" autocomplete="street-address" required maxlength="400" placeholder="บ้านเลขที่ หมู่ ตำบล อำเภอ จังหวัด รหัสไปรษณีย์"></textarea>
             <p class="f-err" id="e-addr"></p>
+          </div>
+          <div class="f-row">
+            <span class="f-lbl" id="l-dob">วันเดือนปีเกิด <span class="req">*</span></span>
+            <div class="dob" role="group" aria-labelledby="l-dob" aria-describedby="e-dob">
+              <select id="f-dob-d" aria-label="วันที่เกิด"><option value="">วัน</option></select>
+              <select id="f-dob-m" aria-label="เดือนเกิด"><option value="">เดือน</option></select>
+              <select id="f-dob-y" aria-label="ปีเกิด (พ.ศ.)"><option value="">ปี พ.ศ.</option></select>
+            </div>
+            <p class="f-err" id="e-dob"></p>
           </div>
           <div class="f-row">
             <label for="f-id">เลขบัตรประชาชน 13 หลัก <span class="req">*</span></label>
@@ -107,7 +127,7 @@
           <div class="f-consent" id="id-consent-row">
             <label class="chk">
               <input id="f-idconsent" aria-describedby="e-idconsent" type="checkbox" required>
-              <span>ข้าพเจ้ายินยอมให้เก็บ<b>เลขบัตรประชาชน</b> เพื่อลงทะเบียนสมาชิก VIP ในระบบของปั๊มเท่านั้น และทราบว่าระบบจะลบเลขบัตรทันทีเมื่อลงทะเบียนเสร็จ หรือภายใน 7 วัน</span>
+              <span>ข้าพเจ้ายินยอมให้เก็บ<b>เลขบัตรประชาชนและวันเกิด</b> เพื่อลงทะเบียนสมาชิก VIP ในระบบของปั๊มเท่านั้น และทราบว่าระบบจะลบข้อมูลทั้งสองทันทีเมื่อลงทะเบียนเสร็จ หรือภายใน 7 วัน</span>
             </label>
             <p class="f-err" id="e-idconsent"></p>
           </div>
@@ -119,7 +139,7 @@
         <div class="reg-done" id="reg-done" hidden tabindex="-1">
           <div class="rd-ico" aria-hidden="true">✓</div>
           <h2>ได้รับข้อมูลแล้ว</h2>
-          <p>ขั้นต่อไป แวะมาที่ปั๊ม Oasis Park แล้ว<b>แจ้งเบอร์ <span id="rd-phone"></span></b>พนักงานจะลงทะเบียนสมาชิกให้</p>
+          <p>พนักงานจะลงทะเบียนสมาชิก VIP ให้ <b>ไม่ต้องมาที่ปั๊ม</b><br>มาเติมครั้งหน้า แจ้งเบอร์ <b><span id="rd-phone"></span></b> เพื่อสะสมแต้มได้เลย</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="https://maps.app.goo.gl/FMdbPYjpVNQoEC7d7" target="_blank" rel="noopener">นำทางมาที่ปั๊ม</a>
             <a class="btn btn-outline" href="https://line.me/R/ti/p/@087rhavv" target="_blank" rel="noopener">แอด LINE OA</a>
@@ -134,11 +154,11 @@
   <h2 id="pdpa-title">การเก็บและใช้ข้อมูลส่วนบุคคล</h2>
   <ul>
     <li><b>ผู้เก็บข้อมูล:</b> Oasis Park (NKN Petroleum) ปั๊มน้ำมันบางจาก เขาย้อย</li>
-    <li><b>ข้อมูลที่เก็บ:</b> ชื่อ-นามสกุล เบอร์โทร ที่อยู่ เบอร์ผู้ชวน (ถ้ามี) และเลขบัตรประชาชน</li>
+    <li><b>ข้อมูลที่เก็บ:</b> ชื่อ-นามสกุล เบอร์โทร ที่อยู่ เบอร์ผู้ชวน (ถ้ามี) วันเดือนปีเกิด และเลขบัตรประชาชน</li>
     <li><b>ใช้ทำอะไร:</b> ลงทะเบียนสมาชิก VIP ลงแต้มชวนเพื่อน และติดต่อเรื่องสมาชิกเท่านั้น ไม่นำไปขายหรือส่งต่อให้ผู้อื่น</li>
     <li><b>ใครเห็นข้อมูล:</b> เฉพาะผู้ดูแลและพนักงานที่ลงทะเบียนสมาชิกของ Oasis Park</li>
     <li><b>เก็บนานแค่ไหน:</b> เมื่อลงทะเบียนสมาชิกเสร็จ ข้อมูลในแบบฟอร์มนี้จะถูกลบ ถ้าไม่มาลงทะเบียนภายใน 30 วัน ข้อมูลจะถูกลบเช่นกัน</li>
-    <li><b>เลขบัตรประชาชน:</b> จำเป็นสำหรับการสมัคร เพราะระบบสมาชิก VIP ของปั๊มต้องใช้ในการลงทะเบียน ใช้เพื่อการนี้เท่านั้น <b>ลบทันทีเมื่อลงทะเบียนเสร็จ ถ้าไม่มาลงทะเบียน ลบภายใน 7 วัน</b> ไม่ส่งทางอีเมลหรือ LINE และไม่แสดงในรายงานใดๆ ถ้าไม่ต้องการกรอกออนไลน์ สมัครที่ปั๊มได้โดยแสดงบัตรตัวจริง</li>
+    <li><b>เลขบัตรประชาชนและวันเกิด:</b> จำเป็นสำหรับการสมัคร เพราะระบบสมาชิก VIP ของปั๊มต้องใช้ในการลงทะเบียน ใช้เพื่อการนี้เท่านั้น <b>ลบทันทีเมื่อลงทะเบียนเสร็จ ถ้าไม่มาลงทะเบียน ลบภายใน 7 วัน</b> ไม่ส่งทางอีเมลหรือ LINE และไม่แสดงในรายงานใดๆ ถ้าไม่ต้องการกรอกออนไลน์ สมัครที่ปั๊มได้โดยแสดงบัตรตัวจริง</li>
     <li><b>สิทธิ์ของคุณ:</b> ขอดู แก้ไข ลบข้อมูล หรือถอนความยินยอมเมื่อไรก็ได้ ติดต่อ 095-441-4142 หรือ LINE OA ของ Oasis Park</li>
   </ul>
   <form method="dialog"><button class="btn btn-primary">เข้าใจแล้ว</button></form>

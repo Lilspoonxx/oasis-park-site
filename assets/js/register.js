@@ -44,6 +44,21 @@
   }
   // เลขบัตรบังคับ (สปูน 2 ธ.ค.: ระบบ VIP ของปั๊มต้องใช้) · ยินยอมแยกเฉพาะเลขบัตร
   var idIn = $('f-id');
+  /* วันเกิด: เลือกวัน/เดือน/ปี พ.ศ. (ลูกค้าไทยคุ้นกับ พ.ศ.) */
+  var MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+  var dD = $('f-dob-d'), dM = $('f-dob-m'), dY = $('f-dob-y'), BE = new Date().getFullYear() + 543;
+  function opt(sel, v, t) { var o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); }
+  for (var i = 1; i <= 31; i++) opt(dD, i, i);
+  MONTHS.forEach(function (m, k) { opt(dM, k + 1, m); });
+  for (var y = BE; y >= BE - 100; y--) opt(dY, y, y);
+  function dob() {   // คืน {d,m,y(พ.ศ.)} ถ้าเป็นวันที่จริงและไม่ใช่อนาคต ไม่งั้น null
+    var d = +dD.value, m = +dM.value, yy = +dY.value;
+    if (!d || !m || !yy) return null;
+    var dt = new Date(yy - 543, m - 1, d);
+    if (dt.getDate() !== d || dt.getMonth() !== m - 1 || dt > new Date()) return null;
+    return { d: d, m: m, y: yy };
+  }
+  function dobStr(o) { return (o.d < 10 ? '0' : '') + o.d + '/' + (o.m < 10 ? '0' : '') + o.m + '/' + o.y; }
   idIn.addEventListener('blur', function () {   // จัดรูปแบบ 1-2345-67890-12-3 อ่านง่าย ตรวจง่าย
     var d = digits(idIn.value);
     if (d.length === 13) idIn.value = d[0] + '-' + d.slice(1, 5) + '-' + d.slice(5, 10) + '-' + d.slice(10, 12) + '-' + d[12];
@@ -62,6 +77,8 @@
     check(addr, 'e-addr', addr.value.trim().length < 10 ? 'กรุณากรอกที่อยู่ให้ครบ' : '');
     check(ref, 'e-ref', ref.value.trim() && !isMobile(r) ? 'เบอร์ผู้ชวนไม่ถูกต้อง (ถ้าไม่มีให้เว้นว่าง)' :
                         r && r === p ? 'เบอร์ผู้ชวนต้องไม่ใช่เบอร์ของคุณเอง' : '');
+    var dobSel = !dD.value ? dD : !dM.value ? dM : !dY.value ? dY : dD;
+    check(dobSel, 'e-dob', !dD.value || !dM.value || !dY.value ? 'กรุณาเลือกวัน เดือน และปีเกิด' : !dob() ? 'วันเกิดไม่ถูกต้อง กรุณาตรวจอีกครั้ง' : '');
     check(idIn, 'e-id', !id ? 'กรุณากรอกเลขบัตรประชาชน 13 หลัก' : !isThaiId(id) ? 'เลขบัตรประชาชนไม่ถูกต้อง กรุณาตรวจอีกครั้ง' : '');
     check(consent, 'e-consent', !consent.checked ? 'กรุณาติ๊กยินยอมก่อนส่งข้อมูล' : '');
     check(idc, 'e-idconsent', !idc.checked ? 'กรุณาติ๊กยินยอมเรื่องเลขบัตรประชาชน' : '');
@@ -71,12 +88,12 @@
 
   // ลบ error ทันทีที่แก้
   form.addEventListener('input', function (e) {
-    var map = { 'f-name': 'e-name', 'f-phone': 'e-phone', 'f-addr': 'e-addr', 'f-ref': 'e-ref', 'f-consent': 'e-consent', 'f-id': 'e-id', 'f-idconsent': 'e-idconsent' };
+    var map = { 'f-name': 'e-name', 'f-phone': 'e-phone', 'f-addr': 'e-addr', 'f-ref': 'e-ref', 'f-consent': 'e-consent', 'f-id': 'e-id', 'f-idconsent': 'e-idconsent', 'f-dob-d': 'e-dob', 'f-dob-m': 'e-dob', 'f-dob-y': 'e-dob' };
     if (map[e.target.id]) setErr(e.target, map[e.target.id], '');
   });
 
   function done(phone) {
-    idIn.value = '';   // ไม่ค้างเลขบัตรในหน้าเว็บหลังส่ง
+    idIn.value = ''; dD.value = dM.value = dY.value = '';   // ไม่ค้างเลขบัตร/วันเกิดในหน้าเว็บหลังส่ง
     $('rd-phone').textContent = phone.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3');
     form.hidden = true;
     var box = $('reg-done');
@@ -94,7 +111,8 @@
     q.append('phone', phone);
     q.append('address', $('f-addr').value.trim());
     q.append('referrer', digits($('f-ref').value));
-    q.append('idok', isThaiId(digits(idIn.value)) && $('f-idconsent').checked ? '1' : '0');   // ทดสอบ: ไม่ส่งเลขบัตรใน URL ส่งแค่ผลตรวจ
+    q.append('idok', isThaiId(digits(idIn.value)) && $('f-idconsent').checked ? '1' : '0');   // ทดสอบ: ไม่ส่งเลขบัตร/วันเกิดใน URL ส่งแค่ผลตรวจ
+    q.append('dobok', dob() ? '1' : '0');
     sending = true;
     btn.disabled = true;
     status.className = 'f-status';
@@ -146,6 +164,7 @@
     body.append('referrer', digits($('f-ref').value));
     body.append('idcard', digits(idIn.value));
     body.append('idconsent', $('f-idconsent').checked ? '1' : '0');
+    body.append('dob', dobStr(dob()));   // วว/ดด/ปปปป (พ.ศ.)
 
     sending = true;
     btn.disabled = true;

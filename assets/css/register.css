@@ -25,7 +25,21 @@
   box-shadow: 0 0 40px -12px rgba(183, 240, 0, .5);
 }
 .f-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
-.f-row label { font-weight: 700; font-size: 17px; }
+.f-row label, .f-lbl { font-weight: 700; font-size: 17px; }
+/* วันเกิด: 3 ช่องเลือก (พ.ศ.) */
+.dob { display: grid; grid-template-columns: 1fr 1.6fr 1.3fr; gap: 8px; }
+.dob select { width: 100%; min-height: 50px; font: inherit; font-size: 17px; color: #fff; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 255, 255, .35); }
+.dob select option { color: #111; }
+.dob select:focus { outline: none; border-color: var(--lime); box-shadow: 0 0 0 3px rgba(183, 240, 0, .25); }
+.dob select[aria-invalid="true"] { border-color: var(--orange); }
+/* สมัคร 2 ทาง */
+.reg-paths { display: grid; gap: 12px; }
+.rp { padding: 16px 18px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .04); }
+.rp p { margin: 0; }
+.rp-on { border-color: rgba(183, 240, 0, .55); background: rgba(183, 240, 0, .06); }
+.rp-tag { font-size: 13px; font-weight: 700; color: var(--lime-glow); letter-spacing: .02em; }
+.rp .reg-h2 { margin: 2px 0 8px; }
+.rp-go { display: inline-block; margin-top: 10px; font-weight: 700; color: var(--lime-glow); }
 .req { color: var(--lime); }
 .opt { font-weight: 500; color: var(--ink-dim); font-size: 15px; }
 .f-row input, .f-row textarea {
