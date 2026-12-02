@@ -42,10 +42,8 @@
     for (var i = 0, s = 0; i < 12; i++) s += +d[i] * (13 - i);
     return (11 - s % 11) % 10 === +d[12];
   }
-  // แสดงช่องยินยอมเลขบัตรเฉพาะตอนกรอกเลขบัตร
-  var idIn = $('f-id'), idRow = $('id-consent-row');
-  function syncId() { var has = !!digits(idIn.value); idRow.hidden = !has; if (!has) { $('f-idconsent').checked = false; setErr($('f-idconsent'), 'e-idconsent', ''); } }
-  idIn.addEventListener('input', syncId);
+  // เลขบัตรบังคับ (สปูน 2 ธ.ค.: ระบบ VIP ของปั๊มต้องใช้) · ยินยอมแยกเฉพาะเลขบัตร
+  var idIn = $('f-id');
   idIn.addEventListener('blur', function () {   // จัดรูปแบบ 1-2345-67890-12-3 อ่านง่าย ตรวจง่าย
     var d = digits(idIn.value);
     if (d.length === 13) idIn.value = d[0] + '-' + d.slice(1, 5) + '-' + d.slice(5, 10) + '-' + d.slice(10, 12) + '-' + d[12];
@@ -64,9 +62,9 @@
     check(addr, 'e-addr', addr.value.trim().length < 10 ? 'กรุณากรอกที่อยู่ให้ครบ' : '');
     check(ref, 'e-ref', ref.value.trim() && !isMobile(r) ? 'เบอร์ผู้ชวนไม่ถูกต้อง (ถ้าไม่มีให้เว้นว่าง)' :
                         r && r === p ? 'เบอร์ผู้ชวนต้องไม่ใช่เบอร์ของคุณเอง' : '');
-    check(idIn, 'e-id', id && !isThaiId(id) ? 'เลขบัตรประชาชนไม่ถูกต้อง กรุณาตรวจอีกครั้ง (ถ้าไม่สะดวกให้เว้นว่าง)' : '');
+    check(idIn, 'e-id', !id ? 'กรุณากรอกเลขบัตรประชาชน 13 หลัก' : !isThaiId(id) ? 'เลขบัตรประชาชนไม่ถูกต้อง กรุณาตรวจอีกครั้ง' : '');
     check(consent, 'e-consent', !consent.checked ? 'กรุณาติ๊กยินยอมก่อนส่งข้อมูล' : '');
-    if (id) check(idc, 'e-idconsent', !idc.checked ? 'กรุณาติ๊กยินยอมเรื่องเลขบัตร หรือลบเลขบัตรออก' : '');
+    check(idc, 'e-idconsent', !idc.checked ? 'กรุณาติ๊กยินยอมเรื่องเลขบัตรประชาชน' : '');
     if (first) first.focus();
     return ok;
   }
@@ -78,7 +76,6 @@
   });
 
   function done(phone) {
-    $('rd-card').hidden = !!digits(idIn.value);   // กรอกเลขบัตรแล้ว ไม่ต้องบอกให้ยื่นบัตร
     idIn.value = '';   // ไม่ค้างเลขบัตรในหน้าเว็บหลังส่ง
     $('rd-phone').textContent = phone.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3');
     form.hidden = true;
@@ -97,7 +94,7 @@
     q.append('phone', phone);
     q.append('address', $('f-addr').value.trim());
     q.append('referrer', digits($('f-ref').value));
-    if (digits(idIn.value)) q.append('idok', isThaiId(digits(idIn.value)) && $('f-idconsent').checked ? '1' : '0');   // ทดสอบ: ไม่ส่งเลขบัตรใน URL ส่งแค่ผลตรวจ
+    q.append('idok', isThaiId(digits(idIn.value)) && $('f-idconsent').checked ? '1' : '0');   // ทดสอบ: ไม่ส่งเลขบัตรใน URL ส่งแค่ผลตรวจ
     sending = true;
     btn.disabled = true;
     status.className = 'f-status';
@@ -147,7 +144,8 @@
     body.append('phone', phone);
     body.append('address', $('f-addr').value.trim());
     body.append('referrer', digits($('f-ref').value));
-    if (digits(idIn.value)) { body.append('idcard', digits(idIn.value)); body.append('idconsent', $('f-idconsent').checked ? '1' : '0'); }
+    body.append('idcard', digits(idIn.value));
+    body.append('idconsent', $('f-idconsent').checked ? '1' : '0');
 
     sending = true;
     btn.disabled = true;
