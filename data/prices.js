@@ -1,13 +1,13 @@
 /* สร้างโดย scripts/update_prices.py - อย่าแก้มือ (สำเนาของ prices.json ให้เปิดไฟล์ตรงได้โดยไม่ต้อง fetch) */
 window.FUEL_PRICES_BUNDLE = {
-  "updated": "2026-11-26T05:04+07:00",
+  "updated": "2026-12-02T20:43+07:00",
   "effective": {
     "date": "2026-11-26",
     "time": "05:00"
   },
   "announced": {
-    "date": "25/11/2569",
-    "time": "20:15"
+    "date": "02/12/2569",
+    "time": "20:00"
   },
   "source": "https://www.bangchak.co.th/th/oilprice",
   "local": true,
@@ -19,7 +19,7 @@ window.FUEL_PRICES_BUNDLE = {
       "category": "gasohol",
       "price": 37.57,
       "previousPrice": 38.27,
-      "tomorrowPrice": 37.57,
+      "tomorrowPrice": 38.32,
       "effectiveDate": "2026-11-26",
       "previousEffectiveDate": "2026-11-19",
       "history": [
@@ -52,7 +52,7 @@ window.FUEL_PRICES_BUNDLE = {
       "category": "gasohol",
       "price": 37.2,
       "previousPrice": 37.9,
-      "tomorrowPrice": 37.2,
+      "tomorrowPrice": 37.95,
       "effectiveDate": "2026-11-26",
       "previousEffectiveDate": "2026-11-19",
       "history": [
@@ -201,5 +201,9 @@ window.FUEL_PRICES_BUNDLE = {
       "offset": 0.13
     }
   ],
-  "checked": "2026-12-02T15:52+07:00"
+  "upcoming": {
+    "date": "2026-12-03",
+    "time": "05:00"
+  },
+  "checked": "2026-12-02T20:43+07:00"
 };
