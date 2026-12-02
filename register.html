@@ -51,7 +51,12 @@
         <span class="pill outline vip-pill">OASIS PARK VIP</span>
         <h1 id="reg-title">สมัครสมาชิก<br><span>OASIS PARK VIP</span></h1>
         <p class="free-badge">สมัครฟรี <b>ไม่มีค่าใช้จ่ายใดๆ</b></p>
-        <p class="reg-lead">ท่านสามารถเลือกช่องทางการสมัครได้ตามความสะดวก สิทธิประโยชน์ของสมาชิกเหมือนกันทุกช่องทาง</p>
+        <p class="reg-lead">เลือกช่องทางการสมัครได้ตามความสะดวก สิทธิประโยชน์เหมือนกันทุกช่องทาง</p>
+        <ul class="reg-elig" aria-label="คุณสมบัติผู้สมัคร">
+          <li>อายุ 20 ปีบริบูรณ์ขึ้นไป</li>
+          <li>1 บุคคล ต่อ 1 บัญชี</li>
+          <li>คะแนนสะสมไม่มีวันหมดอายุ</li>
+        </ul>
 
         <h2 class="reg-h2">ช่องทางการสมัคร</h2>
         <div class="reg-paths">
@@ -75,8 +80,8 @@
 
         <div class="reg-why">
           <h2 class="reg-h3">เหตุใดจึงต้องใช้เลขประจำตัวประชาชน</h2>
-          <p>ระบบสมาชิก VIP ของสถานีบริการใช้เลขประจำตัวประชาชนและวันเดือนปีเกิดในการลงทะเบียนสมาชิก หากไม่ระบุข้อมูลดังกล่าว จะไม่สามารถสมัครทางออนไลน์ได้ ท่านสามารถเลือกสมัครที่สถานีบริการแทนได้</p>
-          <p>เมื่อเจ้าหน้าที่ลงทะเบียนเสร็จ ระบบจะลบเลขประจำตัวประชาชนและวันเดือนปีเกิดออกจากแบบฟอร์มทันที หากยังไม่ได้ลงทะเบียน จะลบภายใน 7 วัน รายละเอียดใน<a href="privacy.html">ประกาศความเป็นส่วนตัว</a></p>
+          <p>ใช้ระบุตัวสมาชิก ตรวจสอบอายุ และป้องกันการสมัครซ้ำ หากไม่ประสงค์ให้ข้อมูลทางออนไลน์ สามารถสมัครที่สถานีบริการได้</p>
+          <p>ระบบลบเลขประจำตัวประชาชนและวันเกิดทันทีเมื่อลงทะเบียนเสร็จ หรือภายใน 7 วัน · อ่าน<a href="privacy.html">ประกาศความเป็นส่วนตัว</a> และ<a href="terms.html">ข้อกำหนดและเงื่อนไข</a></p>
         </div>
       </div>
 
@@ -105,7 +110,7 @@
                 <label class="dob-f"><small>เดือน</small><select id="f-dob-m" aria-label="เดือนเกิด"><option value="">เลือกเดือน</option></select></label>
                 <label class="dob-f"><small>ปี พ.ศ.</small><select id="f-dob-y" aria-label="ปีเกิด (พุทธศักราช)"><option value="">เลือกปี</option></select></label>
               </div>
-              <p class="f-hint dob-sum" id="h-dob" aria-live="polite">ตามที่ระบุในบัตรประจำตัวประชาชน</p>
+              <p class="f-hint dob-sum" id="h-dob" aria-live="polite">ตามบัตรประจำตัวประชาชน · ผู้สมัครต้องมีอายุ 20 ปีบริบูรณ์ขึ้นไป</p>
               <p class="f-err" id="e-dob"></p>
             </div>
             <div class="f-row">
@@ -139,7 +144,7 @@
             <div class="f-row">
               <label for="f-ref">หมายเลขโทรศัพท์ของสมาชิกผู้แนะนำ</label>
               <input id="f-ref" aria-describedby="h-ref e-ref" name="referrer" type="tel" inputmode="numeric" maxlength="12" placeholder="0XX-XXX-XXXX">
-              <p class="f-hint" id="h-ref">ผู้แนะนำและผู้สมัครใหม่ได้รับคนละ 100 แต้ม</p>
+              <p class="f-hint" id="h-ref">ผู้แนะนำและผู้สมัครใหม่ได้รับคะแนนตามเงื่อนไขที่บริษัทกำหนด (ปัจจุบันคนละ 100 คะแนน)</p>
               <p class="f-err" id="e-ref"></p>
             </div>
           </fieldset>

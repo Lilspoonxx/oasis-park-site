@@ -47,7 +47,8 @@
   function opt(sel, v, t) { var o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); }
   for (var i = 1; i <= 31; i++) opt(dD, i, i);
   MONTHS.forEach(function (m, k) { opt(dM, k + 1, m); });
-  for (var y = BE; y >= BE - 100; y--) opt(dY, y, y);
+  var MIN_AGE = 20;   // อายุขั้นต่ำ (ปีบริบูรณ์) ตามนโยบายบริษัท · ฝั่งสคริปต์ตรวจซ้ำ
+  for (var y = BE - MIN_AGE; y >= BE - 100; y--) opt(dY, y, y);
   function dob() {   // {d,m,y พ.ศ.} ถ้าเป็นวันที่มีจริงและไม่ใช่อนาคต ไม่งั้น null
     var d = +dD.value, m = +dM.value, yy = +dY.value;
     if (!d || !m || !yy) return null;
@@ -84,7 +85,8 @@
     check(fn, 'e-fname', fn.value.trim().length < 2 ? 'กรุณากรอกชื่อ' : '');
     check(ln, 'e-lname', ln.value.trim().length < 2 ? 'กรุณากรอกนามสกุล' : '');
     var dobSel = !dD.value ? dD : !dM.value ? dM : !dY.value ? dY : dD;
-    check(dobSel, 'e-dob', !dD.value || !dM.value || !dY.value ? 'กรุณาระบุวัน เดือน และปีเกิด' : !dob() ? 'วันเดือนปีเกิดไม่ถูกต้อง' : '');
+    check(dobSel, 'e-dob', !dD.value || !dM.value || !dY.value ? 'กรุณาระบุวัน เดือน และปีเกิด' : !dob() ? 'วันเดือนปีเกิดไม่ถูกต้อง' :
+                           age(dob().dt) < MIN_AGE ? 'ผู้สมัครต้องมีอายุ ' + MIN_AGE + ' ปีบริบูรณ์ขึ้นไป' : '');
     check(idIn, 'e-id', !id ? 'กรุณากรอกเลขประจำตัวประชาชน 13 หลัก' : !isThaiId(id) ? 'เลขประจำตัวประชาชนไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง' : '');
     check(phone, 'e-phone', !isMobile(p) ? 'กรุณากรอกหมายเลขโทรศัพท์มือถือ 10 หลัก' : '');
     check(addr, 'e-addr', addr.value.trim().length < 10 ? 'กรุณากรอกที่อยู่ตามบัตรประจำตัวประชาชนให้ครบถ้วน' : '');
@@ -124,6 +126,7 @@
     q.append('referrer', digits($('f-ref').value));
     q.append('idok', isThaiId(digits(idIn.value)) ? '1' : '0');
     q.append('dobok', dob() ? '1' : '0');
+    q.append('ageok', dob() && age(dob().dt) >= MIN_AGE ? '1' : '0');
     q.append('accept', $('f-consent').checked ? '1' : '0');
     sending = true;
     btn.disabled = true;

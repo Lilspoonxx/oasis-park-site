@@ -26,3 +26,6 @@
 @media (max-width: 600px) { .lg-rights { columns: 1; } }
 /* ข้อความที่ยังรอผู้บริหาร/ที่ปรึกษากฎหมายยืนยัน — ต้องหายหมดก่อนเปิดใช้จริง */
 mark.tbd { padding: 1px 6px; border-radius: 6px; background: #FF9A3C; color: #2A1500; font-weight: 700; font-size: .92em; }
+.lg-sum { margin: 0 0 20px; padding: 16px 20px; border-radius: 16px; border: 1px solid rgba(183, 240, 0, .45); background: linear-gradient(160deg, rgba(183, 240, 0, .08), rgba(3, 26, 18, .5)); }
+.lg-sum-h { margin: 0 0 6px !important; font-weight: 800; color: var(--lime-glow); }
+.lg-sum ul { margin: 0; }
