@@ -3,7 +3,7 @@
    ENDPOINT ว่าง = โหมดพรีวิว ไม่ส่งข้อมูลจริง · register.html?test=1 = โหมดทดสอบ (GET ไม่บันทึก ไม่ส่งเลขบัตร/วันเกิดใน URL)
    ความเป็นส่วนตัว: ไม่เก็บข้อมูลใน localStorage/sessionStorage · ไม่ log ข้อมูลลง console · ล้างช่องเลขบัตร/วันเกิดหลังส่ง */
 (function () {
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyeX9i2vdTb6L-UiBSGpZHD6NGnn21pyOJgQzY_D5RMtQbCBSWcuXc8QS95ycqwXDeuCA/exec';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwhO1AZ2TpCZPzQIs3TEJh5EQgnS03LOCGAFmZRqGNAjZkJ6iqZwNPq40fUzzK4srX_RQ/exec';   // สคริปต์ v4 ชีตใหม่ (3 ธ.ค. 69)
   var DOC_VER = 'PN1.0/TC1.0';   // เวอร์ชันประกาศความเป็นส่วนตัว/ข้อกำหนด ที่ผู้สมัครยอมรับ (บันทึกพร้อมเวลาสมัคร) — แก้เอกสารเมื่อไรต้องเพิ่มเลข
 
   var form = document.getElementById('reg-form');
