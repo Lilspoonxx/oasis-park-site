@@ -205,5 +205,5 @@ window.FUEL_PRICES_BUNDLE = {
     "date": "2026-12-03",
     "time": "05:00"
   },
-  "checked": "2026-12-02T20:43+07:00"
+  "checked": "2026-12-03T00:36+07:00"
 };
