@@ -62,11 +62,38 @@
         quiet: prevP === price || daysSince(effDate) >= TREND_DAYS,
         effectiveDate: effDate,
         previousEffectiveDate: f.previousEffectiveDate || null,
+        tomorrowPrice: isFinite(Number(f.tomorrowPrice)) && f.tomorrowPrice !== null && f.tomorrowPrice !== undefined ? Number(f.tomorrowPrice) : null,
         history: Array.isArray(f.history) ? f.history.filter(function (h) { return h && isFinite(h.price); }) : []
       };
     }).filter(Boolean);
     if (!fuels.length) return null;
-    return { updated: raw.updated || null, checked: raw.checked || raw.updated || null, local: !!raw.local, remark: raw.remark || null, effective: { date: eff.date || null, time: eff.time || null }, source: source, fuels: fuels };
+    var up = raw.upcoming && /^\d{4}-\d{2}-\d{2}$/.test(raw.upcoming.date || '') ? { date: raw.upcoming.date, time: raw.upcoming.time || '05:00' } : null;
+    return { updated: raw.updated || null, checked: raw.checked || raw.updated || null, local: !!raw.local, remark: raw.remark || null, effective: { date: eff.date || null, time: eff.time || null }, upcoming: up, source: source, fuels: fuels };
+  }
+
+  /* ---------- ราคาใหม่ถึงเวลามีผล → สลับเองในเครื่อง (2 ธ.ค. 69) ----------
+     GitHub ข้ามรอบอัปเดตราคาบ่อย ราคาที่ประกาศแล้ว (tomorrowPrice + upcoming) จึงสลับเองเมื่อถึงเวลามีผลตามเวลาไทย
+     รอบอัปเดตถัดไปของระบบจะเขียนทับด้วยราคาจริงจากบางจากอยู่แล้ว */
+  function reached(up) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(up.date), t = /^(\d{1,2})[:.](\d{2})/.exec(up.time || '05:00') || [0, 5, 0];
+    if (!m) return false;
+    return Date.now() >= Date.UTC(+m[1], m[2] - 1, +m[3], +t[1] - 7, +t[2]);   // เวลาไทย = UTC+7
+  }
+  function live(d) {
+    if (!d) return d;
+    if (!d.upcoming || !reached(d.upcoming)) {   // ส่งสำเนาเสมอ กันหน้าเว็บแก้ข้อมูลกลางโดยตรง
+      var c = {}; for (var k in d) c[k] = d[k];
+      c.fuels = d.fuels.map(function (f) { var o = {}; for (var j in f) o[j] = f[j]; return o; });
+      return c;
+    }
+    var up = d.upcoming;
+    return { updated: d.updated, checked: d.checked, local: d.local, remark: d.remark, effective: { date: up.date, time: up.time }, upcoming: null, source: d.source, switched: true,
+      fuels: d.fuels.map(function (f) {
+        if (f.tomorrowPrice === null || !isFinite(f.tomorrowPrice) || f.tomorrowPrice === f.price) return f;
+        return { id: f.id, name: f.name, category: f.category, price: f.tomorrowPrice, previousPrice: f.price, quiet: false,
+          effectiveDate: up.date, previousEffectiveDate: f.effectiveDate, tomorrowPrice: null,
+          history: f.history.concat([{ date: up.date, price: f.tomorrowPrice }]) };
+      }) };
   }
 
   function readCache() {
@@ -91,7 +118,7 @@
 
   function refresh() {
     if (location.protocol === 'file:' || typeof fetch !== 'function') {     // เปิดไฟล์ตรง: fetch ไม่ได้ ใช้ชุด bundle/แคช/สำรองที่มี
-      return Promise.resolve({ data: latest, changed: false, failed: false, offline: true });
+      return Promise.resolve({ data: live(latest), changed: false, failed: false, offline: true });
     }
     return fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
@@ -100,15 +127,15 @@
         if (!d) throw new Error('bad data');
         var changed = sig(d) !== sig(latest);
         latest = d; lastRaw = raw; writeCache(raw);
-        return { data: d, changed: changed, failed: false };
+        return { data: live(d), changed: changed, failed: false };
       })
       .catch(function () {
-        return { data: latest, changed: false, failed: true };             // ใช้ข้อมูลล่าสุดที่มี ไม่ทำให้หน้าว่าง
+        return { data: live(latest), changed: false, failed: true };             // ใช้ข้อมูลล่าสุดที่มี ไม่ทำให้หน้าว่าง
       });
   }
 
   window.FuelPrices = {
-    current: function () { return latest; },
+    current: function () { return live(latest); },
     refresh: refresh,
     fallback: function () { return normalize(FALLBACK, 'fallback'); }
   };
