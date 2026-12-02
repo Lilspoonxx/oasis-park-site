@@ -36,32 +36,50 @@
     return !msg;
   }
   function isMobile(d) { return /^0[689]\d{8}$/.test(d); }
+  /* เลขบัตรประชาชนไทย: 13 หลัก + หลักสุดท้ายตรงสูตร (ผลรวมหลักที่ 1–12 x 13..2 แล้ว (11 - mod 11) mod 10) */
+  function isThaiId(d) {
+    if (!/^\d{13}$/.test(d)) return false;
+    for (var i = 0, s = 0; i < 12; i++) s += +d[i] * (13 - i);
+    return (11 - s % 11) % 10 === +d[12];
+  }
+  // แสดงช่องยินยอมเลขบัตรเฉพาะตอนกรอกเลขบัตร
+  var idIn = $('f-id'), idRow = $('id-consent-row');
+  function syncId() { var has = !!digits(idIn.value); idRow.hidden = !has; if (!has) { $('f-idconsent').checked = false; setErr($('f-idconsent'), 'e-idconsent', ''); } }
+  idIn.addEventListener('input', syncId);
+  idIn.addEventListener('blur', function () {   // จัดรูปแบบ 1-2345-67890-12-3 อ่านง่าย ตรวจง่าย
+    var d = digits(idIn.value);
+    if (d.length === 13) idIn.value = d[0] + '-' + d.slice(1, 5) + '-' + d.slice(5, 10) + '-' + d.slice(10, 12) + '-' + d[12];
+  });
 
   function validate() {
     var ok = true, first = null;
     function check(input, errId, msg) {
       if (!setErr(input, errId, msg)) { ok = false; first = first || input; }
     }
-    var name = $('f-name'), phone = $('f-phone'), addr = $('f-addr'), ref = $('f-ref'), consent = $('f-consent');
-    var p = digits(phone.value), r = digits(ref.value);
+    var name = $('f-name'), phone = $('f-phone'), addr = $('f-addr'), ref = $('f-ref'), consent = $('f-consent'), idc = $('f-idconsent');
+    var p = digits(phone.value), r = digits(ref.value), id = digits(idIn.value);
 
     check(name, 'e-name', name.value.trim().length < 3 ? 'กรุณากรอกชื่อและนามสกุล' : '');
     check(phone, 'e-phone', !isMobile(p) ? 'กรุณากรอกเบอร์มือถือ 10 หลัก เช่น 0812345678' : '');
     check(addr, 'e-addr', addr.value.trim().length < 10 ? 'กรุณากรอกที่อยู่ให้ครบ' : '');
     check(ref, 'e-ref', ref.value.trim() && !isMobile(r) ? 'เบอร์ผู้ชวนไม่ถูกต้อง (ถ้าไม่มีให้เว้นว่าง)' :
                         r && r === p ? 'เบอร์ผู้ชวนต้องไม่ใช่เบอร์ของคุณเอง' : '');
+    check(idIn, 'e-id', id && !isThaiId(id) ? 'เลขบัตรประชาชนไม่ถูกต้อง กรุณาตรวจอีกครั้ง (ถ้าไม่สะดวกให้เว้นว่าง)' : '');
     check(consent, 'e-consent', !consent.checked ? 'กรุณาติ๊กยินยอมก่อนส่งข้อมูล' : '');
+    if (id) check(idc, 'e-idconsent', !idc.checked ? 'กรุณาติ๊กยินยอมเรื่องเลขบัตร หรือลบเลขบัตรออก' : '');
     if (first) first.focus();
     return ok;
   }
 
   // ลบ error ทันทีที่แก้
   form.addEventListener('input', function (e) {
-    var map = { 'f-name': 'e-name', 'f-phone': 'e-phone', 'f-addr': 'e-addr', 'f-ref': 'e-ref', 'f-consent': 'e-consent' };
+    var map = { 'f-name': 'e-name', 'f-phone': 'e-phone', 'f-addr': 'e-addr', 'f-ref': 'e-ref', 'f-consent': 'e-consent', 'f-id': 'e-id', 'f-idconsent': 'e-idconsent' };
     if (map[e.target.id]) setErr(e.target, map[e.target.id], '');
   });
 
   function done(phone) {
+    $('rd-card').hidden = !!digits(idIn.value);   // กรอกเลขบัตรแล้ว ไม่ต้องบอกให้ยื่นบัตร
+    idIn.value = '';   // ไม่ค้างเลขบัตรในหน้าเว็บหลังส่ง
     $('rd-phone').textContent = phone.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3');
     form.hidden = true;
     var box = $('reg-done');
@@ -79,6 +97,7 @@
     q.append('phone', phone);
     q.append('address', $('f-addr').value.trim());
     q.append('referrer', digits($('f-ref').value));
+    if (digits(idIn.value)) q.append('idok', isThaiId(digits(idIn.value)) && $('f-idconsent').checked ? '1' : '0');   // ทดสอบ: ไม่ส่งเลขบัตรใน URL ส่งแค่ผลตรวจ
     sending = true;
     btn.disabled = true;
     status.className = 'f-status';
@@ -128,6 +147,7 @@
     body.append('phone', phone);
     body.append('address', $('f-addr').value.trim());
     body.append('referrer', digits($('f-ref').value));
+    if (digits(idIn.value)) { body.append('idcard', digits(idIn.value)); body.append('idconsent', $('f-idconsent').checked ? '1' : '0'); }
 
     sending = true;
     btn.disabled = true;

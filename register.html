@@ -59,7 +59,7 @@
           <li><span class="vs-n" aria-hidden="true">2</span><p>แวะมาที่ปั๊ม แจ้ง<b>เบอร์โทร</b> และยื่น<b>บัตรประชาชนตัวจริง</b>ให้พนักงาน</p></li>
           <li><span class="vs-n" aria-hidden="true">3</span><p>พนักงานลงทะเบียนสมาชิกให้ในระบบ LINE OA เริ่มสะสมแต้มได้ทันที</p></li>
         </ol>
-        <p class="note">เพื่อความปลอดภัยของข้อมูล เราไม่ขอเลขบัตรประชาชนทางออนไลน์ พนักงานจะดูจากบัตรตัวจริงที่ปั๊มเท่านั้น</p>
+        <p class="note">เลขบัตรประชาชน<b>ไม่บังคับ</b> กรอกไว้ก่อนจะสมัครที่ปั๊มได้เร็วขึ้น หรือเว้นว่างแล้วแสดงบัตรตัวจริงตอนมาเติมก็ได้ ระบบลบเลขบัตรทันทีเมื่อลงทะเบียนเสร็จ</p>
       </div>
 
       <div class="reg-card">
@@ -81,6 +81,12 @@
             <p class="f-err" id="e-addr"></p>
           </div>
           <div class="f-row">
+            <label for="f-id">เลขบัตรประชาชน 13 หลัก <span class="opt">(ไม่บังคับ)</span></label>
+            <input id="f-id" aria-describedby="h-id e-id" name="idcard" type="text" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="เว้นว่างได้ ถ้าจะแสดงบัตรที่ปั๊ม">
+            <p class="f-hint" id="h-id">ใช้ลงทะเบียนสมาชิก VIP ในระบบของปั๊มเท่านั้น · ลบทันทีเมื่อลงทะเบียนเสร็จ หรือภายใน 7 วัน</p>
+            <p class="f-err" id="e-id"></p>
+          </div>
+          <div class="f-row">
             <label for="f-ref">เบอร์โทรของผู้ชวน <span class="opt">(ถ้ามี)</span></label>
             <input id="f-ref" aria-describedby="h-ref e-ref" name="referrer" type="tel" inputmode="numeric" maxlength="12" placeholder="ถ้าเพื่อนชวนมา ใส่เบอร์เพื่อน">
             <p class="f-hint" id="h-ref">ได้แต้มทั้งคุณและเพื่อน คนละ 100 แต้ม</p>
@@ -98,6 +104,13 @@
             <button type="button" class="link-btn pdpa-link" id="pdpa-open">อ่านรายละเอียด</button>
             <p class="f-err" id="e-consent"></p>
           </div>
+          <div class="f-consent" id="id-consent-row" hidden>
+            <label class="chk">
+              <input id="f-idconsent" aria-describedby="e-idconsent" type="checkbox">
+              <span>ข้าพเจ้ายินยอมให้เก็บ<b>เลขบัตรประชาชน</b> เพื่อลงทะเบียนสมาชิก VIP ในระบบของปั๊มเท่านั้น และทราบว่าระบบจะลบเลขบัตรทันทีเมื่อลงทะเบียนเสร็จ หรือภายใน 7 วัน</span>
+            </label>
+            <p class="f-err" id="e-idconsent"></p>
+          </div>
 
           <button type="submit" class="btn btn-primary reg-submit" id="reg-submit">ยืนยันการสมัคร</button>
           <p class="f-status" id="reg-status" role="status" aria-live="polite"></p>
@@ -106,7 +119,7 @@
         <div class="reg-done" id="reg-done" hidden tabindex="-1">
           <div class="rd-ico" aria-hidden="true">✓</div>
           <h2>ได้รับข้อมูลแล้ว</h2>
-          <p>ขั้นต่อไป แวะมาที่ปั๊ม Oasis Park แล้ว<b>แจ้งเบอร์ <span id="rd-phone"></span></b> พร้อมยื่น<b>บัตรประชาชนตัวจริง</b> พนักงานจะลงทะเบียนสมาชิกให้</p>
+          <p>ขั้นต่อไป แวะมาที่ปั๊ม Oasis Park แล้ว<b>แจ้งเบอร์ <span id="rd-phone"></span></b><span id="rd-card"> พร้อมยื่น<b>บัตรประชาชนตัวจริง</b></span> พนักงานจะลงทะเบียนสมาชิกให้</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="https://maps.app.goo.gl/FMdbPYjpVNQoEC7d7" target="_blank" rel="noopener">นำทางมาที่ปั๊ม</a>
             <a class="btn btn-outline" href="https://line.me/R/ti/p/@087rhavv" target="_blank" rel="noopener">แอด LINE OA</a>
@@ -120,12 +133,13 @@
 <dialog class="pdpa" id="pdpa" aria-labelledby="pdpa-title">
   <h2 id="pdpa-title">การเก็บและใช้ข้อมูลส่วนบุคคล</h2>
   <ul>
-    <li><b>ข้อมูลที่เก็บ:</b> ชื่อ-นามสกุล เบอร์โทร ที่อยู่ และเบอร์ผู้ชวน (ถ้ามี)</li>
+    <li><b>ผู้เก็บข้อมูล:</b> Oasis Park (NKN Petroleum) ปั๊มน้ำมันบางจาก เขาย้อย</li>
+    <li><b>ข้อมูลที่เก็บ:</b> ชื่อ-นามสกุล เบอร์โทร ที่อยู่ เบอร์ผู้ชวน (ถ้ามี) และเลขบัตรประชาชน (ถ้ากรอก ไม่บังคับ)</li>
     <li><b>ใช้ทำอะไร:</b> ลงทะเบียนสมาชิก VIP ลงแต้มชวนเพื่อน และติดต่อเรื่องสมาชิกเท่านั้น ไม่นำไปขายหรือส่งต่อให้ผู้อื่น</li>
     <li><b>ใครเห็นข้อมูล:</b> เฉพาะผู้ดูแลและพนักงานที่ลงทะเบียนสมาชิกของ Oasis Park</li>
     <li><b>เก็บนานแค่ไหน:</b> เมื่อลงทะเบียนสมาชิกเสร็จ ข้อมูลในแบบฟอร์มนี้จะถูกลบ ถ้าไม่มาลงทะเบียนภายใน 30 วัน ข้อมูลจะถูกลบเช่นกัน</li>
-    <li><b>เลขบัตรประชาชน:</b> ไม่เก็บทางออนไลน์ พนักงานดูจากบัตรตัวจริงที่ปั๊มเท่านั้น</li>
-    <li><b>ขอดู แก้ไข หรือลบข้อมูล:</b> ติดต่อ 095-441-4142 หรือ LINE OA ของ Oasis Park</li>
+    <li><b>เลขบัตรประชาชน:</b> ไม่บังคับ ใช้เพราะระบบสมาชิก VIP ของปั๊มต้องใช้ในการลงทะเบียน ใช้เพื่อการนี้เท่านั้น <b>ลบทันทีเมื่อลงทะเบียนเสร็จ ถ้าไม่มาลงทะเบียน ลบภายใน 7 วัน</b> ไม่ส่งทางอีเมลหรือ LINE และไม่แสดงในรายงานใดๆ ถ้าไม่กรอก แสดงบัตรตัวจริงที่ปั๊มแทนได้</li>
+    <li><b>สิทธิ์ของคุณ:</b> ขอดู แก้ไข ลบข้อมูล หรือถอนความยินยอมเมื่อไรก็ได้ ติดต่อ 095-441-4142 หรือ LINE OA ของ Oasis Park</li>
   </ul>
   <form method="dialog"><button class="btn btn-primary">เข้าใจแล้ว</button></form>
 </dialog>
