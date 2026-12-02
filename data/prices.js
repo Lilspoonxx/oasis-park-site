@@ -1,8 +1,8 @@
 /* สร้างโดย scripts/update_prices.py - อย่าแก้มือ (สำเนาของ prices.json ให้เปิดไฟล์ตรงได้โดยไม่ต้อง fetch) */
 window.FUEL_PRICES_BUNDLE = {
-  "updated": "2026-12-02T20:43+07:00",
+  "updated": "2026-12-03T05:04+07:00",
   "effective": {
-    "date": "2026-11-26",
+    "date": "2026-12-03",
     "time": "05:00"
   },
   "announced": {
@@ -17,11 +17,11 @@ window.FUEL_PRICES_BUNDLE = {
       "id": "gasohol95",
       "name": "Gasohol 95 S EVO",
       "category": "gasohol",
-      "price": 37.57,
-      "previousPrice": 38.27,
+      "price": 38.32,
+      "previousPrice": 37.57,
       "tomorrowPrice": 38.32,
-      "effectiveDate": "2026-11-26",
-      "previousEffectiveDate": "2026-11-19",
+      "effectiveDate": "2026-12-03",
+      "previousEffectiveDate": "2026-11-26",
       "history": [
         {
           "date": "2026-11-06",
@@ -42,6 +42,10 @@ window.FUEL_PRICES_BUNDLE = {
         {
           "date": "2026-11-26",
           "price": 37.57
+        },
+        {
+          "date": "2026-12-03",
+          "price": 38.32
         }
       ],
       "offset": 0.13
@@ -50,11 +54,11 @@ window.FUEL_PRICES_BUNDLE = {
       "id": "gasohol91",
       "name": "Gasohol 91 S EVO",
       "category": "gasohol",
-      "price": 37.2,
-      "previousPrice": 37.9,
+      "price": 37.95,
+      "previousPrice": 37.2,
       "tomorrowPrice": 37.95,
-      "effectiveDate": "2026-11-26",
-      "previousEffectiveDate": "2026-11-19",
+      "effectiveDate": "2026-12-03",
+      "previousEffectiveDate": "2026-11-26",
       "history": [
         {
           "date": "2026-11-06",
@@ -75,6 +79,10 @@ window.FUEL_PRICES_BUNDLE = {
         {
           "date": "2026-11-26",
           "price": 37.2
+        },
+        {
+          "date": "2026-12-03",
+          "price": 37.95
         }
       ],
       "offset": 0.13
@@ -201,9 +209,5 @@ window.FUEL_PRICES_BUNDLE = {
       "offset": 0.13
     }
   ],
-  "upcoming": {
-    "date": "2026-12-03",
-    "time": "05:00"
-  },
-  "checked": "2026-12-03T00:36+07:00"
+  "checked": "2026-12-03T05:04+07:00"
 };
