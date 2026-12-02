@@ -208,6 +208,13 @@ dialog.op-modal.fuel[open] { animation: pb-modalin .3s cubic-bezier(.2, .8, .2, 
    ป้ายแนวโน้มมีวงกลมไอคอน, ลิงก์ "กดดูรายละเอียด", แถบสรุปล่าง
    ===================================================================== */
 .pb-status { gap: 10px 12px; }
+/* มือถือ: LIVE กับปุ่มรีเฟรชอยู่แถวเดียวกัน วันที่อัปเดตแถวถัดไป (เดิมเรียง 3 บรรทัด มีช่องว่างแปลก · แก้ 2 ธ.ค.) */
+@media (max-width: 600px) {
+  .pb-status { display: grid; grid-template-columns: auto 1fr auto; align-items: center; }
+  .pb-live { grid-column: 1; grid-row: 1; justify-self: start; }
+  .pb-refresh { grid-column: 3; grid-row: 1; }
+  .pb-date { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+}
 .pb-live { padding: 5px 18px 5px 12px; font-size: 16px; background: rgba(3, 30, 18, .75); box-shadow: 0 0 18px -4px rgba(183, 240, 0, .6); }
 .pb-date { padding: 5px 16px; border: 1.5px solid rgba(183, 240, 0, .45); border-radius: 999px; background: rgba(3, 30, 18, .7); }
 .pb-refresh { width: 38px; height: 38px; background: rgba(3, 30, 18, .7); border-color: rgba(183, 240, 0, .45); }
@@ -261,6 +268,18 @@ dialog.op-modal.fuel[open] { animation: pb-modalin .3s cubic-bezier(.2, .8, .2, 
   .fname { font-size: 16px; }
   .glass.prow .chg { padding: 2px 10px 2px 3px; font-size: 14px; }
   .pb-panel .pb-title { font-size: 19px; }
+  .pb-panel .pb-title { white-space: nowrap; max-width: 100%; }   /* จอ 360: "แก๊สโซฮอล์" ไม่ขาดกลางคำ */
+}
+@media (max-width: 374px) {
+  .pb-panel .pb-title { font-size: 17px; padding-right: 16px; gap: 8px; }
+  .pb-panel .pb-title svg { width: 34px; height: 34px; }
+}
+@media (max-width: 340px) {   /* จอเล็กมาก 320: ป้ายราคาไม่ล้นการ์ด */
+  .glass.prow { grid-template-columns: 52px minmax(0, 1fr) auto 10px; }
+  .fbadge { width: 52px; height: 46px; }
+  .glass.prow .pcell { padding: 3px 8px 3px 10px; gap: 4px; }
+  .glass.prow .pcell .fuel-price { font-size: 26px; }
+  .glass.prow .pcell .unit { font-size: 11px; }
 }
 
 /* แถวบนเดสก์ท็อป: ชื่อ + ป้ายแนวโน้มซ้อนกัน ราคาในป้ายไลม์อยู่ขวา (กันชื่อโดนบีบเมื่อแผงกว้างครึ่งหน้า) */
@@ -407,11 +426,14 @@ header.price-site { background: linear-gradient(110deg, #205109 0%, #061d15 27%,
 .price-site nav.primary a { border: 1px solid transparent; }
 .price-site nav.primary a.active { border-color: #b5ed33; color: #e8ff8b; background: linear-gradient(180deg, #193809, #071d13); }
 
-.hero.price-hero {
+/* .nl ใส่ไว้ด้วย: skin.css (ธีม Neon Glass 30 พ.ย.) ตั้ง .nl .hero { background: transparent } โหลดทีหลังแล้วทับรูปพื้นหลังหายจนหัวหน้าโล่ง (แก้ 2 ธ.ค.) */
+.nl .hero.price-hero, .hero.price-hero {
   display: flex;
   align-items: center;
   min-height: clamp(290px, 36vw, 510px);
-  padding: 44px 0;
+  padding: 120px 0 44px;   /* 76 = หลบแถบเมนูลอย (.nl .hero ดึงขึ้น -76px) + 44 เดิม */
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);   /* ขอบล่างกลืนพื้นหลัง ไม่เป็นเส้นตัด เหมือนหน้าอื่น */
+  mask-image: linear-gradient(180deg, #000 70%, transparent);
   background:
     linear-gradient(90deg, #041c11eb, #052918a1 45%, transparent 85%),
     linear-gradient(0deg, #04261a 0%, transparent 28%),
@@ -446,7 +468,7 @@ header.price-site { background: linear-gradient(110deg, #205109 0%, #061d15 27%,
 .fxd-guide-copy { padding: 12px 16px; margin-top: 5px; border: 1px solid #a9ec0080; border-radius: 14px; background: #08291a; text-align: left; }
 
 @media (max-width: 560px) {
-  .hero.price-hero { background-position: center, center, 66% 30%; }
+  .nl .hero.price-hero, .hero.price-hero { background-position: center, center, 66% 30%; }
   .fxd-num { font-size: clamp(50px, 15vw, 70px); }
   .fxd-chip { font-size: 13px; }
 }
@@ -469,3 +491,35 @@ header.price-site { background: linear-gradient(110deg, #205109 0%, #061d15 27%,
   .fxs .fxd-guide summary { min-height: 0; height: 100%; padding: 0; }
   .fxs .fxd-guide-copy { position: absolute; bottom: 100%; margin: 0 0 5px; width: 100%; }
 }
+
+/* ===== ระยะห่างหน้าราคา (สปูนสั่ง 2 ธ.ค.: ไม่ห่าง/ชิดเกินไป ให้เท่ากันทั้งหน้า) =====
+   สเกลเดียว: 8 ในกลุ่มเดียวกัน · 16–24 ระหว่างส่วน · 48 ก่อนฟุตเตอร์
+   หัวหน้า: หัวข้อ→คำอธิบาย 8 · คำอธิบาย→ปุ่ม 20 · ปุ่ม→แถว LIVE 64 (หัวหน้า 48 + ส่วนถัดไป 16) */
+.nl .hero.price-hero {
+  min-height: 0;
+  padding: 116px 0 48px;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 48px), transparent);   /* จางเฉพาะ 48px ล่าง ปุ่มไม่โดนจาง */
+  mask-image: linear-gradient(180deg, #000 calc(100% - 48px), transparent);
+}
+.nl .price-hero h1.page { margin: 0; }
+.nl .price-hero p.lead { margin: 8px 0 20px; }
+.nl section.block.tight-top:has(#price-board) { padding-top: 16px; padding-bottom: 48px; }   /* หมายเหตุที่มา → ฟุตเตอร์ 48 (เดิมติดกัน 0) */
+.nl .pb-head { margin-bottom: 24px; gap: 8px; }
+.pb-board { gap: 24px; }
+#priceSrcNote { margin-top: 24px !important; margin-bottom: 0; }
+@media (min-width: 900px) {
+  .nl .hero.price-hero { padding: 140px 0 56px; -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 56px), transparent); }
+  .nl section.block.tight-top:has(#price-board) { padding-top: 24px; padding-bottom: 64px; }
+}
+/* จอคอม 2 คอลัมน์: การ์ดเบนซิน (4 ชนิด) กับดีเซล (3 ชนิด) สูงเท่ากัน ปุ่ม "กดดูรายละเอียด" อยู่ล่างสุดตรงกัน (สปูนขอให้บาลานซ์ 2 ธ.ค.) */
+@media (min-width: 901px) {
+  .pb-board { align-items: stretch; }
+  .pb-panel { display: flex; flex-direction: column; }
+  .pb-panel > .pb-more { margin-top: auto; align-self: flex-end; }
+}
+/* ตัวเลขราคาไม่ทับกัน (สปูนแจ้ง 2 ธ.ค.): หน้าต่างรายละเอียดเดิมเปิดช่องวงล้อสูง 1.8em เห็นเลขบน/ล่างจางๆ โผล่ ดูเหมือนตัวเลขซ้อน
+   → ช่องสูงเท่าตัวเลขพอดี (1em) ยังหมุนได้เหมือนเดิมแต่เห็นแค่เลขเดียว · เผื่อที่ให้ตัวเอียงไม่โดนตัดขอบ */
+.fxd-num .roll { -webkit-mask-image: none; mask-image: none; }
+.fxd-num .rd { height: 1em; }
+.fxd-num .rc { margin-top: 0; }
+.rd { padding: 0 .07em; margin: 0 -.05em; }
