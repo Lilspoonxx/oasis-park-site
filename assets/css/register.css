@@ -137,6 +137,7 @@
 .dob-f select:focus { outline: none; }
 .dob-f select option { color: #111; font-weight: 500; }
 .dob-f select option:disabled { color: #aaa; }
+@media (max-width: 360px) { .dob { grid-template-columns: .8fr 1.35fr 1.25fr; } .dob-f small { padding: 0 8px; } .dob-f select { padding: 2px 20px 8px 8px; font-size: 16px; background-position: right 5px center; } }
 .dob:has([aria-invalid="true"]) { border-color: var(--orange); }
 .dob-sum.ok { color: var(--lime-glow); font-weight: 600; }
 
