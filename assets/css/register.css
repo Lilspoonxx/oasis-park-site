@@ -25,7 +25,7 @@
   box-shadow: 0 0 40px -12px rgba(183, 240, 0, .5);
 }
 .f-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
-.f-row label { font-weight: 700; font-size: 17px; }
+.f-row label, .f-lbl { font-weight: 700; font-size: 17px; }
 .req { color: var(--lime); }
 .opt { font-weight: 500; color: var(--ink-dim); font-size: 15px; }
 .f-row input, .f-row textarea {
@@ -48,7 +48,6 @@
 .chk { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.55; cursor: pointer; }
 .chk input { flex: none; width: 24px; height: 24px; margin-top: 2px; accent-color: var(--lime); }
 .link-btn { background: none; border: 0; padding: 0; color: var(--lime-glow); text-decoration: underline; font-size: inherit; cursor: pointer; }
-.pdpa-link { display: inline-block; margin: 2px 0 0 43px; padding: 6px 0; font-size: 16px; } /* เยื้องให้ตรงข้อความยินยอม (วัดจริงในจอ 375px) */
 
 .reg-submit { width: 100%; justify-content: center; font-size: 19px; }
 .reg-submit[disabled] { opacity: .6; pointer-events: none; }
@@ -91,3 +90,62 @@
   .reg-intro h1 { font-size: 34px; }
 }
 #rd-phone { white-space: nowrap; }
+
+/* =====================================================
+   v3 (2 ธ.ค. 69) — ภาษาทางการ แบ่งหมวดแบบฟอร์ม · ช่องทางสมัคร 2 ทาง · วันเกิดแบบใหม่ · ซ่อน/แสดงเลขบัตร
+   ===================================================== */
+.reg-h3 { margin: 0 0 6px; font-weight: 700; font-size: 18px; }
+.reg-paths { display: grid; gap: 12px; }
+.rp { padding: 18px 20px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .035); }
+.rp p { margin: 0; }
+.rp-on { border-color: rgba(183, 240, 0, .5); background: linear-gradient(160deg, rgba(183, 240, 0, .08), rgba(3, 26, 18, .4)); }
+.rp-tag { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: var(--lime-glow); }
+.rp-h { margin: 2px 0 0; font-weight: 800; font-size: 21px; }
+.rp-sub { color: var(--ink-dim); font-size: 15px; margin-top: 2px !important; }
+.rp-steps { list-style: none; counter-reset: rp; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+.rp-steps li { counter-increment: rp; display: grid; grid-template-columns: 30px 1fr; column-gap: 12px; }
+.rp-steps li::before { content: counter(rp); grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; color: var(--on-lime); background: var(--lime); }
+.rp-steps b { font-size: 16px; line-height: 1.35; }
+.rp-steps span { font-size: 14.5px; color: var(--ink-dim); line-height: 1.5; }
+.rp-go { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--lime-glow); }
+.reg-elig { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.reg-elig li { padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(183, 240, 0, .4); background: rgba(183, 240, 0, .06); font-size: 14.5px; font-weight: 600; }
+.reg-elig li::before { content: '✓ '; color: var(--lime); font-weight: 800; }
+.reg-why { padding: 16px 18px; border-radius: 16px; border-left: 3px solid var(--lime); background: rgba(0, 0, 0, .22); }
+.reg-why p { margin: 0 0 8px; font-size: 15px; line-height: 1.65; color: var(--ink-dim); }
+.reg-why p:last-child { margin: 0; }
+.reg-why a { color: var(--lime-glow); }
+
+/* แบบฟอร์มแบ่งหมวด */
+.f-legend-note { margin: 0 0 14px; font-size: 14px; color: var(--ink-dim); }
+.f-sec { margin: 0 0 8px; padding: 0; border: 0; min-width: 0; }
+.f-sec + .f-sec { padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .1); }
+.f-sec legend { display: flex; align-items: center; gap: 10px; padding: 0; margin-bottom: 14px; font-weight: 800; font-size: 19px; }
+.f-sec legend .opt { margin-left: -4px; }
+.f-no { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 14px; color: var(--on-lime); background: var(--lime); }
+.f-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+@media (max-width: 380px) { .f-2col { grid-template-columns: 1fr; } }
+
+/* วัน/เดือน/ปีเกิด: กล่องเดียว 3 ช่อง มีหัวเล็กบอกแต่ละช่อง */
+.dob { display: grid; grid-template-columns: .8fr 1.5fr 1.1fr; border-radius: 14px; border: 1.5px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .07); overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+.dob:focus-within { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(183, 240, 0, .25); }
+.dob-f { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 7px 0 0; font-weight: 500; }
+.dob-f + .dob-f { border-left: 1px solid rgba(255, 255, 255, .14); }
+.dob-f small { padding: 0 12px; font-size: 12px; color: var(--ink-dim); line-height: 1.2; }
+.dob-f select { appearance: none; -webkit-appearance: none; width: 100%; min-height: 40px; padding: 2px 30px 8px 12px; border: 0; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23B7F000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center; color: rgba(255, 255, 255, .5); font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; }
+.dob-f select.has { color: #fff; }
+.dob-f select:focus { outline: none; }
+.dob-f select option { color: #111; font-weight: 500; }
+.dob-f select option:disabled { color: #aaa; }
+@media (max-width: 360px) { .dob { grid-template-columns: .72fr 1.6fr 1.08fr; } .dob-f small { padding: 0 7px; } .dob-f select { padding: 2px 17px 8px 7px; font-size: 16px; background-position: right 4px center; } }
+.dob:has([aria-invalid="true"]) { border-color: var(--orange); }
+.dob-sum.ok { color: var(--lime-glow); font-weight: 600; }
+
+/* เลขบัตร: ปุ่มซ่อน/แสดง */
+.f-secret { position: relative; }
+.f-secret input { padding-right: 76px; letter-spacing: .04em; }
+.f-eye { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); min-width: 56px; min-height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(183, 240, 0, .45); background: rgba(183, 240, 0, .08); color: var(--lime-glow); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.f-eye[aria-pressed="true"] { background: var(--lime); color: var(--on-lime); }
+
+.chk a { color: var(--lime-glow); text-decoration: underline; }
+

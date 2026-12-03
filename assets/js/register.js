@@ -1,22 +1,17 @@
-/* หน้าสมัครสมาชิก VIP ออนไลน์
+/* หน้าสมัครสมาชิก VIP ออนไลน์ (v3 · 2 ธ.ค. 69)
    ข้อมูลส่งตรงเข้า Google Sheet บัญชีร้าน ผ่าน Apps Script เว็บแอป (โค้ดฝั่งชีต: briefs/vip-register/apps-script.gs)
-   ENDPOINT ว่าง = โหมดพรีวิว ไม่ส่งข้อมูลจริง */
+   ENDPOINT ว่าง = โหมดพรีวิว ไม่ส่งข้อมูลจริง · register.html?test=1 = โหมดทดสอบ (GET ไม่บันทึก ไม่ส่งเลขบัตร/วันเกิดใน URL)
+   ความเป็นส่วนตัว: ไม่เก็บข้อมูลใน localStorage/sessionStorage · ไม่ log ข้อมูลลง console · ล้างช่องเลขบัตร/วันเกิดหลังส่ง */
 (function () {
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyeX9i2vdTb6L-UiBSGpZHD6NGnn21pyOJgQzY_D5RMtQbCBSWcuXc8QS95ycqwXDeuCA/exec';       // เช่น https://script.google.com/macros/s/XXXX/exec
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwhO1AZ2TpCZPzQIs3TEJh5EQgnS03LOCGAFmZRqGNAjZkJ6iqZwNPq40fUzzK4srX_RQ/exec';   // สคริปต์ v4 ชีตใหม่ (3 ธ.ค. 69)
+  var DOC_VER = 'PN1.0/TC1.0';   // เวอร์ชันประกาศความเป็นส่วนตัว/ข้อกำหนด ที่ผู้สมัครยอมรับ (บันทึกพร้อมเวลาสมัคร) — แก้เอกสารเมื่อไรต้องเพิ่มเลข
 
   var form = document.getElementById('reg-form');
   if (!form) return;
   var $ = function (id) { return document.getElementById(id); };
   var btn = $('reg-submit'), status = $('reg-status');
+  var TEST = /[?&]test=1/.test(location.search);
   var sending = false;   // กันกดส่งซ้ำระหว่างรอ
-
-  // PDPA (เบราว์เซอร์เก่าที่ไม่มี showModal → เปิด/ปิดด้วย attribute open แทน)
-  var pdpa = $('pdpa');
-  $('pdpa-open').addEventListener('click', function () { if (pdpa.showModal) pdpa.showModal(); else pdpa.setAttribute('open', ''); });
-  pdpa.querySelector('form').addEventListener('submit', function (e) {
-    if (!pdpa.close) { e.preventDefault(); pdpa.removeAttribute('open'); $('pdpa-open').focus(); }
-  });
-  pdpa.addEventListener('click', function (e) { if (e.target === pdpa && pdpa.close) pdpa.close(); });
 
   function digits(s) { return (s || '').replace(/\D/g, ''); }
   function setErr(input, errId, msg) {
@@ -25,39 +20,143 @@
     return !msg;
   }
   function isMobile(d) { return /^0[689]\d{8}$/.test(d); }
+  /* เลขประจำตัวประชาชน: 13 หลัก + หลักตรวจสอบ (ผลรวมหลักที่ 1–12 คูณ 13..2 แล้ว (11 - mod 11) mod 10)
+     ตรวจรูปแบบเท่านั้น ไม่ได้ยืนยันกับฐานข้อมูลภาครัฐ */
+  function isThaiId(d) {
+    if (!/^\d{13}$/.test(d)) return false;
+    for (var i = 0, s = 0; i < 12; i++) s += +d[i] * (13 - i);
+    return (11 - s % 11) % 10 === +d[12];
+  }
 
+  /* ---------- เลขประจำตัวประชาชน: ซ่อน/แสดง + จัดรูปแบบ ---------- */
+  var idIn = $('f-id'), eye = $('f-id-eye');
+  function fmtId(d) { return d.length === 13 ? d[0] + '-' + d.slice(1, 5) + '-' + d.slice(5, 10) + '-' + d.slice(10, 12) + '-' + d[12] : d; }
+  eye.addEventListener('click', function () {
+    var show = idIn.type === 'password';
+    idIn.type = show ? 'text' : 'password';
+    eye.textContent = show ? 'ซ่อน' : 'แสดง';
+    eye.setAttribute('aria-pressed', show);
+    eye.setAttribute('aria-label', show ? 'ซ่อนเลขประจำตัวประชาชน' : 'แสดงเลขประจำตัวประชาชน');
+  });
+  eye.setAttribute('aria-label', 'แสดงเลขประจำตัวประชาชน');
+  idIn.addEventListener('blur', function () { idIn.value = fmtId(digits(idIn.value)); });
+
+  /* ---------- วัน/เดือน/ปีเกิด (พ.ศ.) ---------- */
+  var MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+  // วันที่อ้างอิง = วันนี้ตามเวลาไทย (Asia/Bangkok) ไม่ขึ้นกับเขตเวลาของเครื่อง · ตรงกับฝั่งสคริปต์
+  function today() {
+    try {
+      var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
+      if (p.length === 3) return new Date(+p[0], +p[1] - 1, +p[2]);
+    } catch (err) {}
+    var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+  var dD = $('f-dob-d'), dM = $('f-dob-m'), dY = $('f-dob-y'), BE = today().getFullYear() + 543;
+  function opt(sel, v, t) { var o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); }
+  for (var i = 1; i <= 31; i++) opt(dD, i, i);
+  MONTHS.forEach(function (m, k) { opt(dM, k + 1, m); });
+  var MIN_AGE = 20;   // อายุขั้นต่ำ (ปีบริบูรณ์) ตามนโยบายบริษัท · ฝั่งสคริปต์ตรวจซ้ำ
+  for (var y = BE - MIN_AGE; y >= BE - 100; y--) opt(dY, y, y);
+  function dob() {   // {d,m,y พ.ศ.} ถ้าเป็นวันที่มีจริงและไม่ใช่อนาคต ไม่งั้น null
+    var d = +dD.value, m = +dM.value, yy = +dY.value;
+    if (!d || !m || !yy) return null;
+    var dt = new Date(yy - 543, m - 1, d);
+    if (dt.getDate() !== d || dt.getMonth() !== m - 1 || dt > today()) return null;
+    return { d: d, m: m, y: yy, dt: dt };
+  }
+  function dobStr(o) { return (o.d < 10 ? '0' : '') + o.d + '/' + (o.m < 10 ? '0' : '') + o.m + '/' + o.y; }
+  function age(dt) { var n = today(), a = n.getFullYear() - dt.getFullYear(); if (n.getMonth() < dt.getMonth() || (n.getMonth() === dt.getMonth() && n.getDate() < dt.getDate())) a--; return a; }
+  // จำนวนวันตามเดือน/ปี (ซ่อนวันที่ไม่มีจริง เช่น 30–31 ก.พ.)
+  function syncDays() {
+    var m = +dM.value, yy = +dY.value, max = m ? new Date(yy ? yy - 543 : 2000, m, 0).getDate() : 31;
+    for (var k = 1; k < dD.options.length; k++) dD.options[k].disabled = +dD.options[k].value > max;
+    if (+dD.value > max) dD.value = '';
+  }
+  var sum = $('h-dob'), sumDefault = sum.textContent;
+  function syncDob() {
+    syncDays();
+    var o = dob();
+    sum.textContent = o ? o.d + ' ' + MONTHS[o.m - 1] + ' พ.ศ. ' + o.y + ' · อายุ ' + age(o.dt) + ' ปี' : sumDefault;
+    sum.classList.toggle('ok', !!o);
+    [dD, dM, dY].forEach(function (s) { s.classList.toggle('has', !!s.value); });
+  }
+  [dD, dM, dY].forEach(function (s) { s.addEventListener('change', syncDob); });
+
+  /* ---------- ตรวจข้อมูล ---------- */
   function validate() {
     var ok = true, first = null;
     function check(input, errId, msg) {
       if (!setErr(input, errId, msg)) { ok = false; first = first || input; }
     }
-    var name = $('f-name'), phone = $('f-phone'), addr = $('f-addr'), ref = $('f-ref'), consent = $('f-consent');
-    var p = digits(phone.value), r = digits(ref.value);
-
-    check(name, 'e-name', name.value.trim().length < 3 ? 'กรุณากรอกชื่อและนามสกุล' : '');
-    check(phone, 'e-phone', !isMobile(p) ? 'กรุณากรอกเบอร์มือถือ 10 หลัก เช่น 0812345678' : '');
-    check(addr, 'e-addr', addr.value.trim().length < 10 ? 'กรุณากรอกที่อยู่ให้ครบ' : '');
-    check(ref, 'e-ref', ref.value.trim() && !isMobile(r) ? 'เบอร์ผู้ชวนไม่ถูกต้อง (ถ้าไม่มีให้เว้นว่าง)' :
-                        r && r === p ? 'เบอร์ผู้ชวนต้องไม่ใช่เบอร์ของคุณเอง' : '');
-    check(consent, 'e-consent', !consent.checked ? 'กรุณาติ๊กยินยอมก่อนส่งข้อมูล' : '');
+    var fn = $('f-fname'), ln = $('f-lname'), phone = $('f-phone'), addr = $('f-addr'), ref = $('f-ref'), consent = $('f-consent');
+    var p = digits(phone.value), r = digits(ref.value), id = digits(idIn.value);
+    check(fn, 'e-fname', fn.value.trim().length < 2 ? 'กรุณากรอกชื่อ' : '');
+    check(ln, 'e-lname', ln.value.trim().length < 2 ? 'กรุณากรอกนามสกุล' : '');
+    var dobSel = !dD.value ? dD : !dM.value ? dM : !dY.value ? dY : dD;
+    check(dobSel, 'e-dob', !dD.value || !dM.value || !dY.value ? 'กรุณาระบุวัน เดือน และปีเกิด' : !dob() ? 'วันเดือนปีเกิดไม่ถูกต้อง' :
+                           age(dob().dt) < MIN_AGE ? 'ผู้สมัครต้องมีอายุ ' + MIN_AGE + ' ปีบริบูรณ์ขึ้นไป' : '');
+    check(idIn, 'e-id', !id ? 'กรุณากรอกเลขประจำตัวประชาชน 13 หลัก' : !isThaiId(id) ? 'เลขประจำตัวประชาชนไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง' : '');
+    check(phone, 'e-phone', !isMobile(p) ? 'กรุณากรอกหมายเลขโทรศัพท์มือถือ 10 หลัก' : '');
+    check(addr, 'e-addr', addr.value.trim().length < 10 ? 'กรุณากรอกที่อยู่ตามบัตรประจำตัวประชาชนให้ครบถ้วน' : '');
+    check(ref, 'e-ref', ref.value.trim() && !isMobile(r) ? 'หมายเลขโทรศัพท์ผู้แนะนำไม่ถูกต้อง (หากไม่มี กรุณาเว้นว่าง)' :
+                        r && r === p ? 'หมายเลขผู้แนะนำต้องไม่ใช่หมายเลขของผู้สมัคร' : '');
+    check(consent, 'e-consent', !consent.checked ? 'กรุณาอ่านและยอมรับเงื่อนไขก่อนยืนยันการสมัคร' : '');
     if (first) first.focus();
     return ok;
   }
+  // ลบข้อความแจ้งเตือนทันทีที่แก้
+  var MAP = { 'f-fname': 'e-fname', 'f-lname': 'e-lname', 'f-phone': 'e-phone', 'f-addr': 'e-addr', 'f-ref': 'e-ref', 'f-consent': 'e-consent', 'f-id': 'e-id', 'f-dob-d': 'e-dob', 'f-dob-m': 'e-dob', 'f-dob-y': 'e-dob' };
+  function clearErr(e) { if (MAP[e.target.id]) setErr(e.target, MAP[e.target.id], ''); }
+  form.addEventListener('input', clearErr);
+  form.addEventListener('change', clearErr);
 
-  // ลบ error ทันทีที่แก้
-  form.addEventListener('input', function (e) {
-    var map = { 'f-name': 'e-name', 'f-phone': 'e-phone', 'f-addr': 'e-addr', 'f-ref': 'e-ref', 'f-consent': 'e-consent' };
-    if (map[e.target.id]) setErr(e.target, map[e.target.id], '');
-  });
+  function fullName() { return ($('f-fname').value.trim() + ' ' + $('f-lname').value.trim()).replace(/\s+/g, ' '); }
+  function wipeSensitive() { idIn.value = ''; idIn.type = 'password'; eye.textContent = 'แสดง'; eye.setAttribute('aria-pressed', 'false'); eye.setAttribute('aria-label', 'แสดงเลขประจำตัวประชาชน'); dD.value = dM.value = dY.value = ''; syncDob(); }
 
   function done(phone) {
-    $('rd-phone').textContent = phone.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3');
+    form.reset();      // ล้างทุกช่องหลังส่ง (เหลือแค่เบอร์บนกล่องสำเร็จ ให้ผู้สมัครใช้แจ้งเจ้าหน้าที่)
+    wipeSensitive();
+    $('rd-phone').textContent = phone.slice(-4);   // แสดงแค่ 4 ตัวท้าย (ข้อมูลเต็มล้างออกจากหน้าจอแล้ว)
     form.hidden = true;
     var box = $('reg-done');
     box.hidden = false;
     box.focus();
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     box.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+  }
+
+  // โหมดทดสอบ: GET ให้สคริปต์ตรวจเฉยๆ (ไม่บันทึก ไม่ส่งอีเมล) · ส่งเฉพาะผลตรวจ (1/0) ไม่มีชื่อ เบอร์ ที่อยู่ เลขบัตร หรือวันเกิดใน URL
+  function runTest(phone) {
+    var q = new URLSearchParams();
+    q.append('test', '1');
+    q.append('nameok', $('f-fname').value.trim() && $('f-lname').value.trim() ? '1' : '0');
+    q.append('phoneok', isMobile(phone) ? '1' : '0');
+    q.append('addrok', $('f-addr').value.trim().length >= 10 ? '1' : '0');
+    q.append('idok', isThaiId(digits(idIn.value)) ? '1' : '0');
+    q.append('dobok', dob() ? '1' : '0');
+    q.append('ageok', dob() && age(dob().dt) >= MIN_AGE ? '1' : '0');
+    q.append('accept', $('f-consent').checked ? '1' : '0');
+    q.append('docver', DOC_VER);
+    sending = true;
+    btn.disabled = true;
+    status.className = 'f-status';
+    status.textContent = 'กำลังทดสอบการเชื่อมต่อ...';
+    function finish(cls, msg) {
+      sending = false;
+      btn.disabled = false;
+      status.className = 'f-status' + (cls ? ' ' + cls : '');
+      status.textContent = msg;
+    }
+    fetch(ENDPOINT + '?' + q.toString())
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var j = null;
+        try { j = JSON.parse(t); } catch (err) { j = null; }
+        if (!j || !j.test) finish('bad', 'สคริปต์ฝั่งชีตยังเป็นเวอร์ชันเก่า ยังไม่รองรับโหมดทดสอบ (เชื่อมต่อได้ และไม่มีข้อมูลถูกบันทึก)');
+        else if (j.ok) { wipeSensitive(); finish('', '✓ ทดสอบผ่าน (ล้างเลขบัตร/วันเกิดแล้ว): ระบบรับข้อมูลทำงานปกติ (สคริปต์ v' + j.version + ') · ไม่มีข้อมูลถูกบันทึก'); }
+        else finish('bad', '✗ สคริปต์ไม่รับข้อมูลชุดนี้: ' + (j.reason || 'ไม่ทราบสาเหตุ'));
+      })
+      .catch(function () { finish('bad', '✗ เชื่อมต่อสคริปต์ฝั่งชีตไม่ได้'); });
   }
 
   form.addEventListener('submit', function (e) {
@@ -75,19 +174,23 @@
       done(phone);
       return;
     }
+    if (TEST) { runTest(phone); return; }
 
     var body = new URLSearchParams();
-    body.append('name', $('f-name').value.trim());
+    body.append('name', fullName());
     body.append('phone', phone);
     body.append('address', $('f-addr').value.trim());
     body.append('referrer', digits($('f-ref').value));
+    body.append('idcard', digits(idIn.value));
+    body.append('dob', dobStr(dob()));      // วว/ดด/ปปปป (พ.ศ.)
+    body.append('accept', '1');
+    body.append('docver', DOC_VER);
 
     sending = true;
     btn.disabled = true;
-    btn.textContent = 'กำลังส่ง...';
+    btn.textContent = 'กำลังส่งข้อมูล...';
     status.textContent = 'กำลังส่งข้อมูล กรุณารอสักครู่';
-    // อ่านคำตอบจากชีตจริง ({ok:true}) ก่อนขึ้นว่าสำเร็จ — ถ้าชีต/สคริปต์มีปัญหา ลูกค้าจะเห็นให้ลองใหม่แทนการขึ้นสำเร็จหลอก
-    // (ส่งซ้ำได้ปลอดภัย: ฝั่ง Apps Script กันเบอร์เดิมบันทึกซ้ำใน 10 นาที)
+    // อ่านคำตอบจากชีตจริง ({ok:true}) ก่อนขึ้นว่าสำเร็จ (ส่งซ้ำได้ปลอดภัย: ฝั่งสคริปต์กันเบอร์เดิมบันทึกซ้ำใน 10 นาที)
     fetch(ENDPOINT, { method: 'POST', body: body })
       .then(function (res) { return res.json(); })
       .then(function (r) {
@@ -98,9 +201,10 @@
       .catch(function () {
         sending = false;
         btn.disabled = false;
-        btn.textContent = 'ยืนยันการสมัคร';
+        btn.textContent = 'ยืนยันการสมัครสมาชิก';
         status.className = 'f-status bad';
-        status.textContent = 'ส่งไม่สำเร็จ กรุณาลองอีกครั้ง หรือโทร 095-441-4142';
+        status.textContent = 'ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง หรือติดต่อ 095-441-4142';
       });
   });
+  btn.disabled = false;   // ปุ่มส่งใช้ได้เมื่อสคริปต์พร้อมเท่านั้น (สคริปต์โหลดไม่ได้ = ส่งไม่ได้ ข้อมูลไม่หลุดไปกับฟอร์ม HTML)
 })();
