@@ -49,11 +49,13 @@
     el.addEventListener('input', function (e) {
       var v = el.value, pos = el.selectionStart == null ? v.length : el.selectionStart;
       var before = digits(v.slice(0, pos)).length, d = digits(v);
+      if (/^66[689]\d{8}$/.test(d)) { d = '0' + d.slice(2); before = d.length; }   // วาง +66 8x xxx xxxx → 08x xxx xxxx
       // ลบช่องว่าง (Backspace) → ลบตัวเลขก่อนหน้าแทน ไม่ให้เคอร์เซอร์ค้าง
       if (e.inputType === 'deleteContentBackward' && d === digits(prev) && before > 0) { d = d.slice(0, before - 1) + d.slice(before); before--; }
       var out = fmtPhone(d); el.value = out; prev = out;
       var n = 0, c = 0;
       while (c < out.length && n < before) { if (/\d/.test(out[c])) n++; c++; }
+      if (n > 0 && out[c] === ' ') c++;   // อยู่ท้ายกลุ่ม → วางเคอร์เซอร์หลังช่องว่าง (พิมพ์ต่อ/ลบต่อได้ตรงที่)
       if (document.activeElement === el) { try { el.setSelectionRange(c, c); } catch (err) {} }
     });
     el.addEventListener('focus', function () { prev = el.value; });
