@@ -1091,13 +1091,13 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     var b = e.target.closest('[data-sp]'); if (!b || b.disabled) return;
     var k = b.dataset.sp, n = +b.dataset.n, r = +b.dataset.r, m = splitPick(n, r);
     if (k === 'm+' || k === 'w-') m++; else m--;
-    state.mpick[r] = Math.max(0, Math.min(n, m)); swapBump = true; render();
+    state.mpick[r] = Math.max(0, Math.min(n, m)); swapBump = 'sp'; render();
     refocus(b, '[data-sp="' + k + '"]', '[data-sp="' + k.charAt(0) + (k.charAt(1) === '+' ? '-' : '+') + '"]');
   });
   $('routes').addEventListener('click', function (e) {   // แลกน้ำ 2 ขวด = M-150 1 ขวด (ไม่ถึง 10,000)
     var b = e.target.closest('[data-sw]'); if (!b || b.disabled) return;
     var d = b.dataset.sw, n = +b.dataset.n, r = +b.dataset.r, k = swapPick(n, r) + (d === '+' ? 1 : -1);
-    state.swap[r] = Math.max(0, Math.min(Math.floor(n / 2), k)); swapBump = true; render();
+    state.swap[r] = Math.max(0, Math.min(Math.floor(n / 2), k)); swapBump = 'sw'; render();
     refocus(b, '[data-sw="' + d + '"]', '[data-sw="' + (d === '+' ? '-' : '+') + '"]');
   });
   /* วาดการ์ดใหม่แล้ว คืนโฟกัสปุ่มเดิม · ถ้าปุ่มเดิมถูกปิด (ถึงขอบ) ไปปุ่มฝั่งตรงข้าม (เวก้า) · ประกาศยอดรวมให้โปรแกรมอ่านหน้าจอที่จุดเดียว */
@@ -1107,7 +1107,8 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     var nb = q(sel); if (!nb || nb.disabled) nb = q(alt);
     if (nb && !nb.disabled) nb.focus({ preventScroll: true });
     var tot = $('routes').querySelector('.route:not([hidden]) .sp-tot') || $('routes').querySelector('.sp-tot');
-    $('sr-live').textContent = tot ? tot.textContent : '';
+    var sm = tot && tot.querySelector('small');
+    $('sr-live').textContent = tot ? tot.textContent.replace(sm ? sm.textContent : '', '').trim() + (sm ? ' · ' + sm.textContent : '') : '';
   }
   /* บิลหลายชนิด (ตัวอย่าง 1 ธ.ค. รอสปูนยืนยันกติกา): เก็บชนิดที่กรอกแล้วไว้ในบิล แล้วกรอกชนิดถัดไป */
   $('bill').addEventListener('click', function (e) {
@@ -1233,7 +1234,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     var w = list.filter(function (x) { return x.on && x.swap >= 2; })[0]; if (!w) return list;
     var mx = mExtra(list), k = swapPick(w.swap, rtOf(w.key));
     if (!k) return list;
-    w.qty = (w.swap - 2 * k) + ' ขวด'; w.bump = 1; w.desc += ' · แลกเป็น M-150 ไป ' + 2 * k + ' ขวด';
+    w.qty = (w.swap - 2 * k) + ' ขวด'; w.bump = 1; w.desc += ' · ใช้น้ำ ' + 2 * k + ' ขวด แลก M-150 ได้ ' + k + ' ขวด';   // เวก้า r2: เดิม "แลกเป็น M-150 ไป 2k" อ่านเหมือนได้ M-150 สองเท่า
     var mc = list.filter(function (x) { return x.on && /(bonus|m150)$/.test(x.key) && /M-150/.test(x.name); })[0];
     if (mc) { mc.qty = (mx + k) + ' ขวด'; mc.name = 'M-150'; mc.desc = 'เติมครบ 1,200 ได้ ' + mx + ' · แลกจากน้ำ ' + k + ' ขวด'; mc.bump = 1; return list; }
     var add = { key: w.key.replace(/water$/, 'swapm'), on: true, bump: 1, qty: k + ' ขวด', name: 'M-150 แลกจากน้ำ', desc: 'น้ำ 2 ขวด แลกได้ 1 ขวด · แลก ' + k + ' ขวด',
@@ -1327,6 +1328,8 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
   }
   function render() {
     var fuel = curFuel(); clockKey = clockNow();
+    $('sr-live').textContent = '';   // เวก้า r2: ยอดลูกค้าคนก่อน/ยอดเก่าห้ามค้างให้โปรแกรมอ่านหน้าจออ่าน · refocus() ใส่ใหม่หลังกดแลก/แบ่งเท่านั้น
+    $('next').setAttribute('aria-live', swapBump ? 'off' : 'polite');   // กดแลก/แบ่ง → ประกาศที่ #sr-live จุดเดียว
     Array.prototype.forEach.call(box.children, function (b) { var on = b.dataset.id === state.fuel; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
     Array.prototype.forEach.call(pays.children, function (b, i) { var on = b.dataset.pay === state.pay; b.setAttribute('aria-checked', on); b.tabIndex = on || (!state.pay && !i) ? 0 : -1; });
     pays.classList.toggle('need', !state.pay); $('pay-req').textContent = state.pay ? '' : '· เลือกก่อน';
@@ -1456,14 +1459,14 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     /* เวก้า 3 ธ.ค.: เตือนทุกรายการในบิล (เดิมหายเมื่อกดเติมอีกชนิด) · รวมเกณฑ์หลังหักเสื้อ 7,200 / 16,000 · ขอบ ±3 รวมปลายทั้งสองข้าง */
     var warns = [], sureCoupon = all.some(function (l) { return !l.byLit && l.lit > R.couponLiters + 3 + 1e-9 || l.byLit && l.lit + 1e-9 >= R.couponLiters; });
     all.forEach(function (l) {
-      var who = all.length > 1 ? (SHORT[l.f.id] || l.f.name) + ' ' : '';
+      var who = all.length > 1 ? (SHORT[l.f.id] || l.f.name) + ' ' + baht(l.amt) + ' บาท' + (l.cur ? ' (กำลังกรอก)' : '') + ': ' : '';   // เวก้า r2: ชนิดเดียวกันหลายคันแยกได้
       if (!l.byLit && !sureCoupon && l.lit >= R.couponLiters - 3 - 1e-9 && l.lit <= R.couponLiters + 3 + 1e-9)
         warns.push('⚠ ' + who + 'ใกล้ 100 ลิตร · คูปองอาหาร ให้ดูลิตรจริงที่หน้าตู้จ่าย (ถึง 100.00 ลิตรถึงได้)');
       if (l.byLit) {
         var lo = l.amt * 0.97, hi = l.amt * 1.03, gates = [R.bonusMin, R.choiceMin];
         if (R.shirt.fuels.indexOf(l.f.id) >= 0 && state.vip) gates.push(R.shirt.baht, R.shirt.baht + R.bonusMin, R.shirt.baht + R.choiceMin);
         if (Math.ceil(lo / R.waterPer - 1e-9) * R.waterPer <= hi + 1e-9 || gates.some(function (g) { return lo <= g + 1e-9 && hi + 1e-9 >= g; }))
-          warns.push('⚠ ' + who + 'ยอดบาทใกล้เกณฑ์ · ดูยอดเงินจริงที่หน้าตู้ แล้วกรอกช่องบาทแทนลิตร');
+          warns.push('⚠ ' + who + 'ยอดบาทใกล้เกณฑ์ · ดูยอดเงินจริงที่หน้าตู้ ' + (l.cur ? 'แล้วกรอกช่องบาทแทนลิตร' : 'แล้วกด ✕ ลบรายการนี้ในบิล กรอกใหม่เป็นยอดบาท'));
       }
     });
     var warn = warns.join('<br>');
@@ -1473,7 +1476,8 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     // เด้งการ์ดที่เพิ่งปลดล็อก
     var newly = onList.filter(function (it) { return it.on && !prevOn[it.key] && !first; });
     newly.forEach(function (it) { var el = routes.querySelector('[data-k="' + it.key + '"]'); if (el && !still) el.classList.add('pop'); });
-    if (swapBump) onList.forEach(function (it) { var el = it.on && (it.bump || /water$/.test(it.key) || (/(bonus|m150|swapm)$/.test(it.key) && /M-150/.test(it.name))) && routes.querySelector('[data-k="' + it.key + '"]'); if (el && !still) el.classList.add('pop'); });   // กดแลก (เพิ่ม/ลด) → การ์ดน้ำ/M-150 เด้ง
+    if (swapBump === 'sp') onList.forEach(function (it) { var el = it.on && it.split && routes.querySelector('[data-k="' + it.key + '"]'); if (el && !still) el.classList.add('pop'); });
+    if (swapBump === 'sw') onList.forEach(function (it) { var el = it.on && (it.bump || /water$/.test(it.key) || (/(bonus|m150|swapm)$/.test(it.key) && /M-150/.test(it.name))) && routes.querySelector('[data-k="' + it.key + '"]'); if (el && !still) el.classList.add('pop'); });   // กดแลก (เพิ่ม/ลด) → การ์ดน้ำ/M-150 เด้ง
     if (swapBump) newly = newly.filter(function (it) { return !/swapm$/.test(it.key); });   // การ์ดแลกน้ำไม่ใช่ของที่ "ปลดล็อก"
     swapBump = false;
     if (newly.length) { toast('ปลดล็อก! ' + newly.map(function (x) { return x.name; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(' · ')); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} }
