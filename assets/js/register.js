@@ -43,7 +43,15 @@
 
   /* ---------- วัน/เดือน/ปีเกิด (พ.ศ.) ---------- */
   var MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
-  var dD = $('f-dob-d'), dM = $('f-dob-m'), dY = $('f-dob-y'), BE = new Date().getFullYear() + 543;
+  // วันที่อ้างอิง = วันนี้ตามเวลาไทย (Asia/Bangkok) ไม่ขึ้นกับเขตเวลาของเครื่อง · ตรงกับฝั่งสคริปต์
+  function today() {
+    try {
+      var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
+      if (p.length === 3) return new Date(+p[0], +p[1] - 1, +p[2]);
+    } catch (err) {}
+    var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+  var dD = $('f-dob-d'), dM = $('f-dob-m'), dY = $('f-dob-y'), BE = today().getFullYear() + 543;
   function opt(sel, v, t) { var o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); }
   for (var i = 1; i <= 31; i++) opt(dD, i, i);
   MONTHS.forEach(function (m, k) { opt(dM, k + 1, m); });
@@ -53,11 +61,11 @@
     var d = +dD.value, m = +dM.value, yy = +dY.value;
     if (!d || !m || !yy) return null;
     var dt = new Date(yy - 543, m - 1, d);
-    if (dt.getDate() !== d || dt.getMonth() !== m - 1 || dt > new Date()) return null;
+    if (dt.getDate() !== d || dt.getMonth() !== m - 1 || dt > today()) return null;
     return { d: d, m: m, y: yy, dt: dt };
   }
   function dobStr(o) { return (o.d < 10 ? '0' : '') + o.d + '/' + (o.m < 10 ? '0' : '') + o.m + '/' + o.y; }
-  function age(dt) { var n = new Date(), a = n.getFullYear() - dt.getFullYear(); if (n.getMonth() < dt.getMonth() || (n.getMonth() === dt.getMonth() && n.getDate() < dt.getDate())) a--; return a; }
+  function age(dt) { var n = today(), a = n.getFullYear() - dt.getFullYear(); if (n.getMonth() < dt.getMonth() || (n.getMonth() === dt.getMonth() && n.getDate() < dt.getDate())) a--; return a; }
   // จำนวนวันตามเดือน/ปี (ซ่อนวันที่ไม่มีจริง เช่น 30–31 ก.พ.)
   function syncDays() {
     var m = +dM.value, yy = +dY.value, max = m ? new Date(yy ? yy - 543 : 2000, m, 0).getDate() : 31;
@@ -103,10 +111,11 @@
   form.addEventListener('change', clearErr);
 
   function fullName() { return ($('f-fname').value.trim() + ' ' + $('f-lname').value.trim()).replace(/\s+/g, ' '); }
-  function wipeSensitive() { idIn.value = ''; idIn.type = 'password'; dD.value = dM.value = dY.value = ''; syncDob(); }
+  function wipeSensitive() { idIn.value = ''; idIn.type = 'password'; eye.textContent = 'แสดง'; eye.setAttribute('aria-pressed', 'false'); dD.value = dM.value = dY.value = ''; syncDob(); }
 
   function done(phone) {
-    wipeSensitive();   // ไม่ค้างเลขบัตร/วันเกิดในหน้าเว็บหลังส่ง
+    form.reset();      // ล้างทุกช่องหลังส่ง (เหลือแค่เบอร์บนกล่องสำเร็จ ให้ผู้สมัครใช้แจ้งเจ้าหน้าที่)
+    wipeSensitive();
     $('rd-phone').textContent = phone.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3');
     form.hidden = true;
     var box = $('reg-done');
@@ -116,18 +125,18 @@
     box.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
   }
 
-  // โหมดทดสอบ: GET ให้สคริปต์ตรวจเฉยๆ (ไม่บันทึก ไม่ส่งอีเมล) · ส่งเฉพาะผลตรวจเลขบัตร/วันเกิด ไม่ส่งตัวข้อมูลใน URL
+  // โหมดทดสอบ: GET ให้สคริปต์ตรวจเฉยๆ (ไม่บันทึก ไม่ส่งอีเมล) · ส่งเฉพาะผลตรวจ (1/0) ไม่มีชื่อ เบอร์ ที่อยู่ เลขบัตร หรือวันเกิดใน URL
   function runTest(phone) {
     var q = new URLSearchParams();
     q.append('test', '1');
-    q.append('name', fullName());
-    q.append('phone', phone);
-    q.append('address', $('f-addr').value.trim());
-    q.append('referrer', digits($('f-ref').value));
+    q.append('nameok', $('f-fname').value.trim() && $('f-lname').value.trim() ? '1' : '0');
+    q.append('phoneok', isMobile(phone) ? '1' : '0');
+    q.append('addrok', $('f-addr').value.trim().length >= 10 ? '1' : '0');
     q.append('idok', isThaiId(digits(idIn.value)) ? '1' : '0');
     q.append('dobok', dob() ? '1' : '0');
     q.append('ageok', dob() && age(dob().dt) >= MIN_AGE ? '1' : '0');
     q.append('accept', $('f-consent').checked ? '1' : '0');
+    q.append('docver', DOC_VER);
     sending = true;
     btn.disabled = true;
     status.className = 'f-status';
@@ -144,7 +153,7 @@
         var j = null;
         try { j = JSON.parse(t); } catch (err) { j = null; }
         if (!j || !j.test) finish('bad', 'สคริปต์ฝั่งชีตยังเป็นเวอร์ชันเก่า ยังไม่รองรับโหมดทดสอบ (เชื่อมต่อได้ และไม่มีข้อมูลถูกบันทึก)');
-        else if (j.ok) finish('', '✓ ทดสอบผ่าน: ระบบรับข้อมูลทำงานปกติ (สคริปต์ v' + j.version + ') · ไม่มีข้อมูลถูกบันทึก');
+        else if (j.ok) { wipeSensitive(); finish('', '✓ ทดสอบผ่าน (ล้างเลขบัตร/วันเกิดแล้ว): ระบบรับข้อมูลทำงานปกติ (สคริปต์ v' + j.version + ') · ไม่มีข้อมูลถูกบันทึก'); }
         else finish('bad', '✗ สคริปต์ไม่รับข้อมูลชุดนี้: ' + (j.reason || 'ไม่ทราบสาเหตุ'));
       })
       .catch(function () { finish('bad', '✗ เชื่อมต่อสคริปต์ฝั่งชีตไม่ได้'); });
@@ -197,4 +206,5 @@
         status.textContent = 'ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง หรือติดต่อ 095-441-4142';
       });
   });
+  btn.disabled = false;   // ปุ่มส่งใช้ได้เมื่อสคริปต์พร้อมเท่านั้น (สคริปต์โหลดไม่ได้ = ส่งไม่ได้ ข้อมูลไม่หลุดไปกับฟอร์ม HTML)
 })();
