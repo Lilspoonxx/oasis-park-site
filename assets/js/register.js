@@ -53,8 +53,9 @@
       if (e.inputType === 'deleteContentForward' && d === digits(prev) && before < d.length) d = d.slice(0, before) + d.slice(before + 1);
       // เบอร์มือถือไทยขึ้นต้น 0 เสมอ → ขึ้นต้น 66 = รูปแบบ +66: พิมพ์/วางจนครบ 11 หลักแล้วแปลงเป็น 0XX
       if (/^66/.test(d)) {
-        if (/^66[689]\d{8}$/.test(d)) { d = '0' + d.slice(2); before = d.length; }
-        else { el.value = prev = '+' + d.slice(0, 11); return; }
+        if (/^660[689]\d{8}$/.test(d)) { d = d.slice(2); before = d.length; }   // +66 (0)8x xxx xxxx
+        else if (/^66[689]\d{8}$/.test(d)) { d = '0' + d.slice(2); before = d.length; }
+        else { el.value = prev = '+' + d.slice(0, 12); return; }
       }
       // ลบช่องว่าง (Backspace) → ลบตัวเลขก่อนหน้าแทน ไม่ให้เคอร์เซอร์ค้าง
       if (e.inputType === 'deleteContentBackward' && d === digits(prev) && before > 0) { d = d.slice(0, before - 1) + d.slice(before); before--; }
