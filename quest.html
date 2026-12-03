@@ -388,6 +388,15 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 .next .got { display: block; margin-bottom: 6px; color: var(--ink); }
 .next .got b { color: var(--lime); }
 .next .got .gold { color: var(--orange); }
+/* 3 ธ.ค.: กันแจกผิด — คำเตือนพนักงาน · ต้องเลือกวิธีจ่ายก่อน · โปรหมด */
+.next .warn { display: block; margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 176, 32, .14); border: 1px solid rgba(255, 176, 32, .6); color: #FFD27A; font: 700 14px/1.4 Prompt, sans-serif; }
+.pays.need button { border-color: #FFB020; border-style: dashed; }
+.step-h .req { margin-left: 6px; font: 700 13px Prompt, sans-serif; color: #FFD27A; }
+.stop { margin: 0; padding: 16px; border-radius: 16px; border: 2px solid #FF5A4E; background: rgba(255, 90, 78, .12); color: var(--ink); font: 600 15px/1.5 Prompt, sans-serif; }
+.stop b { display: block; margin-bottom: 4px; color: #FF8A80; font-size: 18px; }
+.stop.ask { border-color: #FFB020; background: rgba(255, 176, 32, .1); }
+.stop.ask b { color: #FFD27A; }
+.chk { margin: -4px 0 12px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 154, 60, .12); color: #FFD9B0; font: 600 13px/1.45 Prompt, sans-serif; }
 .next .need { display: block; color: var(--dim); }
 
 /* ---------- หน้าตาตาม ref สปูน 1 ธ.ค. 69 (mood-board/2026-12-01_quest-app/) ----------
@@ -725,7 +734,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
         <h3 class="step-h"><b>1</b>เลือกน้ำมัน</h3>
         <div class="fuels" id="fuels" role="radiogroup" aria-label="ชนิดน้ำมัน"></div>
 
-        <h3 class="step-h" style="margin-top:16px"><b>2</b>จ่ายด้วย</h3>
+        <h3 class="step-h" style="margin-top:16px"><b>2</b>จ่ายด้วย<span class="req" id="pay-req"></span></h3>
         <div class="pays" id="pays" role="radiogroup" aria-label="วิธีชำระเงิน">
           <button type="button" role="radio" data-pay="cash"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/></svg>เงินสด</button>
           <button type="button" role="radio" data-pay="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg>บัตรเครดิต</button>
@@ -734,7 +743,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
         </div>
 
         <label class="vip-tg">
-          <input type="checkbox" id="vip" checked>
+          <input type="checkbox" id="vip">
           <span class="sw" aria-hidden="true"></span>
           <svg class="crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>
           <span><b>ฉันเป็นสมาชิก VIP</b><small>เติม 1 ลิตร ได้ 1 แต้ม · มีสิทธิ์รับเสื้อ</small></span>
@@ -885,8 +894,13 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
        เลือกเสื้อ → หัก 6,000 บาท ยอดที่เหลือคิดเหมือนบิลปกติ: น้ำทุก 1,000 · ครบ 1,200 ได้ M-150/เบอร์รี่ (สปูน 2 ธ.ค. แทน "ไม่มีของ 1,200" เดิม) · ครบ 10,000 เลือกน้ำ/M-150 */
   var R = {
     waterPer: 1000, bonusMin: 1200, choiceMin: 10000, couponLiters: 100, maxLiters: 1000,
-    shirt: { baht: 6000, fuels: ['dieselS', 'b20'], date: '2026-12-05' }
+    shirt: { baht: 6000, fuels: ['dieselS', 'b20'], date: '2026-12-05' },
+    end: '2026-12-15'   // วันสุดท้ายของโปร · เลยวันนี้แอปหยุดคิดของแถมทั้งหมด + ขึ้นเตือน (สปูน 3 ธ.ค.) จนกว่าจะอัปเดตกติกาใหม่
   };
+  var DEBUG = /[?&]debug=1/.test(location.search);
+  function now() { return DEBUG && window.__nowMs ? window.__nowMs : Date.now(); }   // ทดสอบ: ตั้ง window.__nowMs เป็นเวลาที่ต้องการ (เฉพาะ ?debug=1)
+  var promoEndMs = new Date(R.end + 'T00:00:00+07:00').getTime() + 864e5;   // เที่ยงคืนหลังวันสุดท้าย (เวลาไทย)
+  function promoOver() { return now() >= promoEndMs; }
   var IMG = 'assets/img/web/';
   var COLORS = { gasohol95: '#FF8A2A', gasohol91: '#3DBA5C', e20: '#9BD300', premium98: '#C9A24B', b20: '#2F8CFF', dieselS: '#3C5BFF', premiumDiesel: '#D8DEE0' };
   var SHORT = { gasohol95: 'แก๊สโซฮอล์ 95', gasohol91: 'แก๊สโซฮอล์ 91', e20: 'แก๊สโซฮอล์ E20', premium98: 'ไฮพรีเมียม 98', b20: 'ดีเซล B20', dieselS: 'ไฮดีเซล S', premiumDiesel: 'ไฮพรีเมียมดีเซล' };
@@ -945,7 +959,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
   var left = Math.ceil((shirtStart - Date.now()) / 864e5);
   if (left > 0) $('days').innerHTML = left + '<small>วัน</small>';
   else { $('days').classList.add('done'); $('days').innerHTML = '✓<small>เริ่มแจกแล้ว</small>'; }
-  var shirtSoon = function () { return Date.now() < shirtStart; };   // ก่อน 5 ธ.ค. ยังรับเสื้อไม่ได้
+  var shirtSoon = function () { return now() < shirtStart; };   // ก่อน 5 ธ.ค. ยังรับเสื้อไม่ได้ (3 ธ.ค.: แอปไม่ให้ทางเลือกเสื้อเลย กันแจกก่อนวัน)
 
   /* ---------- แกลเลอรีเสื้อ ---------- */
   document.querySelectorAll('.thumbs button').forEach(function (b, _, all) {
@@ -958,7 +972,8 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
   /* ---------- เครื่องคิดของแถม ---------- */
   var data = window.FuelPrices ? window.FuelPrices.current() : null;
   var fuels = (data && data.fuels || []).filter(function (f) { return typeof f.price === 'number'; });
-  var state = { fuel: 'dieselS', pay: 'cash', amt: 1000, vip: true, mode: 'baht', lit: 0, route: 1, lines: [], mpick: 0 };   // mpick = ครบ 10,000 ลูกค้าเลือก M-150 กี่ขวด (ที่เหลือเป็นน้ำ)   // lines = น้ำมันชนิดอื่นในบิลเดียวกัน [{fuel, amt}]   // mode: ลูกค้ากรอกเป็นบาทหรือลิตรล่าสุด (เปลี่ยนน้ำมันแล้วยึดค่านั้น)
+  /* 3 ธ.ค. (สปูน): วิธีจ่ายต้องเลือกเองทุกคน (เริ่มว่าง) และ VIP เริ่มเป็นไม่ติ๊ก กันลืมเปลี่ยนจากลูกค้าคนก่อน → แจกเสื้อ/M-150 เกิน */
+  var state = { fuel: 'dieselS', pay: null, amt: 1000, vip: false, mode: 'baht', lit: 0, route: 1, lines: [], mpick: 0 };   // mpick = ครบ 10,000 ลูกค้าเลือก M-150 กี่ขวด (ที่เหลือเป็นน้ำ)   // lines = น้ำมันชนิดอื่นในบิลเดียวกัน [{fuel, amt}]   // mode: ลูกค้ากรอกเป็นบาทหรือลิตรล่าสุด (เปลี่ยนน้ำมันแล้วยึดค่านั้น)
   var MAX_BAHT = 200000;
   if (!fuels.some(function (f) { return f.id === state.fuel; }) && fuels[0]) state.fuel = fuels[0].id;
   if (data && data.effective && data.effective.date) {
@@ -1072,7 +1087,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
   $('bill').addEventListener('click', function (e) {
     var add = e.target.closest('[data-add]'), del = e.target.closest('[data-del]');
     if (add && state.amt > 0) {
-      state.lines.push({ fuel: state.fuel, amt: state.amt });
+      state.lines.push({ fuel: state.fuel, amt: state.amt, lit: state.mode === 'lit' ? state.lit : null });   // กรอกเป็นลิตร → เก็บลิตรจริงไว้ (คูปอง/แต้มไม่คลาดจากการปัดบาท)
       state.mode = 'baht'; state.amt = 0; state.lit = 0; render();
       var fb = $('fuels'); if (fb) fb.scrollIntoView({ block: 'start' });
       toast('เพิ่มในบิลแล้ว · เลือกน้ำมันชนิดถัดไป แล้วใส่ยอด');
@@ -1081,7 +1096,9 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
   });
   /* ลูกค้าคนถัดไป: ล้างยอด/บิล กลับบนสุด (คงน้ำมัน วิธีจ่าย VIP ไว้) */
   $('next-cust').addEventListener('click', function () {
-    state.lines = []; state.mode = 'baht'; state.amt = 0; state.lit = 0; state.route = 1; state.mpick = 0; render();
+    state.lines = []; state.mode = 'baht'; state.amt = 0; state.lit = 0; state.route = 1; state.mpick = 0;
+    state.pay = null; state.vip = false; $('vip').checked = false;   // 3 ธ.ค. (สปูน): ล้างวิธีจ่าย + VIP ทุกคน ต้องเลือกใหม่
+    render();
     window.scrollTo(0, 0); focusHead('s-calc');
   });
 
@@ -1103,7 +1120,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     return out;
   }
   function coupon(fuel, liters) {
-    return { key: 'coupon', on: liters + 1e-9 >= R.couponLiters,   /* +1e-9 กันเศษทศนิยม: 91 เติม 3,720 = 100 ลิตรพอดี เดิมคิดได้ 99.999… ไม่ให้คูปอง */ qty: '', name: 'คูปองอาหารฟรี', desc: 'เติมตั้งแต่ 100 ลิตร · ศูนย์อาหาร 07.00–15.00 น.',
+    return { key: 'coupon', on: liters + 1e-9 >= R.couponLiters,   /* +1e-9 กันเศษทศนิยม: 91 เติม 3,720 = 100 ลิตรพอดี เดิมคิดได้ 99.999… ไม่ให้คูปอง */ qty: '', name: 'คูปองอาหารฟรี', desc: 'เติมตั้งแต่ 100 ลิตร · ศูนย์อาหาร 07.00–15.00 น. · 1 ใบต่อคน',
       pic: '<img src="assets/img/web/quest/coupon.webp" alt="" loading="lazy">',
       lock: 'ปลดล็อกที่ 100 ลิตร' + (fuel ? ' (ประมาณ ' + fmt(Math.ceil(R.couponLiters * fuel.price)) + ' บาท)' : ''), at: fuel ? R.couponLiters * fuel.price : null };
   }
@@ -1112,6 +1129,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     var need = R.shirt.baht;
     if (!okFuel) return { ok: false, why: 'เฉพาะไฮดีเซล S และดีเซล B20' };
     if (!state.vip) return { ok: false, why: 'เฉพาะสมาชิก VIP', need: need };
+    if (shirtSoon()) return { ok: false, why: 'เริ่มแจก 5 ธ.ค. 2569 · ยังแจกไม่ได้' };
     if (amt + 1e-9 < need) return { ok: false, why: 'ปลดล็อกที่ ' + baht(need) + ' บาท', need: need };
     return { ok: true, cut: need };
   }
@@ -1121,6 +1139,8 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     var t = $('toast'); t.textContent = msg; t.classList.add('show');
     clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 1800);
   }
+  /* 3 ธ.ค.: แอปไม่รู้ประวัติลูกค้า → เตือนพนักงานเช็กเองทุกครั้งก่อนให้เสื้อ */
+  var CHK = '<p class="chk">ก่อนให้เสื้อ เช็ก 2 ข้อ: ① เป็นสมาชิก VIP จริง (ดูบัตร/เบอร์) ② วันนี้ยังไม่ได้รับเสื้อ</p>';
   function segHtml(r2) {   // ปุ่มคู่ ทางเลือก 1 / 2
     return '<div class="seg" role="group" aria-label="เลือกทางรับของรางวัล">' +
       '<button type="button" class="seg-b" data-route="1" aria-pressed="' + !r2 + '"><b>ทางเลือก 1</b><small>ของแถมปกติ</small></button>' +
@@ -1194,9 +1214,9 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
       var parts = per.filter(function (x) { return x.r[it.k]; }).map(function (x) { return (SHORT[x.l.f.id] || x.l.f.name) + ' ' + x.r[it.k]; });
       var desc = 'จาก ' + parts.join(' · ');
       if (it.k === 'shirt') desc = 'รับจาก ' + parts[0].replace(/ 1$/, '') + ' (หักยอด ' + baht(R.shirt.baht) + ' บาท) · 1 ตัวต่อคนต่อวัน';
-      if (it.k === 'coupon') {   // สปูน 2 ธ.ค.: คูปองอาหารได้ 1 ใบต่อบิลเท่านั้น ไม่ว่าเติมกี่ชนิด/กี่ลิตร
+      if (it.k === 'coupon') {   // สปูน 2 ธ.ค.: คูปองอาหาร 1 ใบต่อคนเท่านั้น ไม่ว่าเติมกี่ชนิด/กี่ลิตร
         sum = 1;
-        desc = 'ได้ 1 ใบต่อบิล · ครบ 100 ลิตร: ' + per.filter(function (x) { return x.r.coupon; }).map(function (x) { return SHORT[x.l.f.id] || x.l.f.name; }).join(' · ');
+        desc = 'ได้ 1 ใบต่อคน · ครบ 100 ลิตร: ' + per.filter(function (x) { return x.r.coupon; }).map(function (x) { return SHORT[x.l.f.id] || x.l.f.name; }).join(' · ');
       }
       return { key: pre + it.k, on: true, legend: it.legend, qty: sum + ' ' + it.unit, name: it.name, desc: desc, split: it.k === 'choice' ? sum : 0,
         pic: '<img src="assets/img/web/quest/' + it.img + '.webp" alt="" loading="lazy">' };
@@ -1210,7 +1230,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     return { two: true, count: c1.length, onList: c1.concat(c2), c1: c1, c2: c2,
       html: '<p class="pick">เลือกรับได้ 1 ทาง</p>' + segHtml(r2) +
         '<div class="route"' + (r2 ? ' hidden' : '') + '><h4 class="rt"><span>ทางเลือก 1</span>รับของแถมปกติ</h4>' + (c1.length ? '<ul class="loot">' + cards(c1) + '</ul>' : empty) + '</div>' +
-        '<div class="route gold"' + (r2 ? '' : ' hidden') + '><h4 class="rt"><span>ทางเลือก 2</span>รับเสื้อ OASIS PARK' + soon + '</h4><ul class="loot">' + cards(c2) + '</ul></div>' };
+        '<div class="route gold"' + (r2 ? '' : ' hidden') + '><h4 class="rt"><span>ทางเลือก 2</span>รับเสื้อ OASIS PARK' + soon + '</h4>' + CHK + '<ul class="loot">' + cards(c2) + '</ul></div>' };
   }
   function billHtml(all, multi, amt, litAll) {
     var addBtn = state.amt > 0 ? '<button type="button" class="bill-add" data-add="1">＋ เติมอีกชนิดในบิลเดียวกัน</button>' : '';
@@ -1227,7 +1247,8 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
   function render() {
     var fuel = curFuel();
     Array.prototype.forEach.call(box.children, function (b) { var on = b.dataset.id === state.fuel; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
-    Array.prototype.forEach.call(pays.children, function (b) { var on = b.dataset.pay === state.pay; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+    Array.prototype.forEach.call(pays.children, function (b, i) { var on = b.dataset.pay === state.pay; b.setAttribute('aria-checked', on); b.tabIndex = on || (!state.pay && !i) ? 0 : -1; });
+    pays.classList.toggle('need', !state.pay); $('pay-req').textContent = state.pay ? '' : '· เลือกก่อน';
     if (state.mode === 'lit' && fuel) state.amt = Math.round(state.lit * fuel.price * 100) / 100;
     // แถบเลื่อนยาวถึง 1,000 ลิตรของน้ำมันที่เลือก (ปัดขึ้นเป็นหลักร้อยบาท)
     range.max = fuel ? Math.ceil(R.maxLiters * fuel.price / 100) * 100 : 30000;
@@ -1244,7 +1265,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     $('ppl').textContent = fuel ? (SHORT[fuel.id] || fuel.name) + ' ราคา ' + fuel.price.toFixed(2) + ' บาท/ลิตร' : 'ไม่มีข้อมูลราคา';
 
     /* ---- รวมทั้งบิล: ชนิดที่เก็บไว้ + ชนิดที่กำลังกรอก ---- */
-    var all = state.lines.map(function (l) { var f = fuels.find(function (x) { return x.id === l.fuel; }); return { f: f, amt: l.amt, lit: f ? l.amt / f.price : 0 }; })
+    var all = state.lines.map(function (l) { var f = fuels.find(function (x) { return x.id === l.fuel; }); return { f: f, amt: l.amt, lit: !f ? 0 : l.lit != null ? l.lit : l.amt / f.price }; })
       .filter(function (l) { return l.f; });
     var multi = all.length > 0;
     if (fuel && state.amt > 0) all.push({ f: fuel, amt: state.amt, lit: liters, cur: true });
@@ -1267,7 +1288,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
       var r2 = state.route === 2, soon = shirtSoon() ? ' <small>(เริ่ม 5 ธ.ค.)</small>' : '';
       html = '<p class="pick">เลือกรับได้ 1 ทาง</p>' + segHtml(r2) +
         '<div class="route"' + (r2 ? ' hidden' : '') + '><h4 class="rt"><span>ทางเลือก 1</span>รับของแถมปกติ</h4><ul class="loot">' + cards(normal) + '</ul></div>' +
-        '<div class="route gold"' + (r2 ? '' : ' hidden') + '><h4 class="rt"><span>ทางเลือก 2</span>รับเสื้อ OASIS PARK' + soon + '</h4><ul class="loot">' + cards(withShirt) + '</ul></div>';
+        '<div class="route gold"' + (r2 ? '' : ' hidden') + '><h4 class="rt"><span>ทางเลือก 2</span>รับเสื้อ OASIS PARK' + soon + '</h4>' + CHK + '<ul class="loot">' + cards(withShirt) + '</ul></div>';
       onList = normal.concat(withShirt);
       $('loot-title').textContent = 'เลือกของรางวัล';
       $('cnt').textContent = '2 ทางเลือก';
@@ -1285,8 +1306,18 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
       $('loot-title').textContent = m.two ? 'เลือกของรางวัล' : 'ของที่ได้ทั้งบิล';
       $('cnt').textContent = m.two ? '2 ทางเลือก' : m.count + ' รายการ';
     }
+    /* 3 ธ.ค. กันแจกผิด: โปรหมดแล้ว → หยุดทุกอย่าง · ยังไม่เลือกวิธีจ่าย → ยังไม่โชว์ของแถม (Fleet ไม่ได้ M-150) */
+    var block = promoOver() ? 'over' : !state.pay ? 'pay' : '';
+    if (block) {
+      html = block === 'over'
+        ? '<p class="stop" role="alert"><b>โปรหมดเขตแล้ว (1–15 ธ.ค. 2569)</b>ห้ามแจกของตามแอปนี้ · รอแอปอัปเดตกติกาโปรใหม่</p>'
+        : '<p class="stop ask"><b>เลือกวิธีจ่ายก่อน</b>กดข้อ 2 (เงินสด / บัตรเครดิต / QR Code / Fleet Card) แล้วแอปจะคิดของแถมให้</p>';
+      onList = []; sh = { ok: false }; state.route = 1;
+      $('loot-title').textContent = block === 'over' ? 'โปรหมดแล้ว' : 'ของที่ได้';
+      $('cnt').textContent = '—';
+    }
     routes.innerHTML = html;
-    $('opt').innerHTML = '<button type="button" class="to-loot" data-route="0">ดูของรางวัลที่ได้ (' + $('cnt').textContent + ') ▼</button>';
+    $('opt').innerHTML = block ? '' : '<button type="button" class="to-loot" data-route="0">ดูของรางวัลที่ได้ (' + $('cnt').textContent + ') ▼</button>';
 
     // แต้ม VIP
     /* แต้ม VIP แยกตามชนิดน้ำมัน (สปูน 2 ธ.ค.): แต่ละชนิดปัดลงเป็นแต้มเต็ม แล้วรวมทั้งบิล (คิดแยกชนิดเหมือนของแถม) */
@@ -1332,14 +1363,32 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
       ? '<span class="need">เติมเพิ่มอีก <b>' + baht(Math.ceil((nx.at - amt) * 100) / 100) + ' บาท</b> ได้ <b>' + nx.name + '</b></span><div class="bar" style="--q:' + Math.min(1, amt / nx.at) + '"><i></i></div>'
       : '<span class="need">' + (amt ? 'ได้ครบทุกอย่างในยอดนี้แล้ว' : 'กรอกยอดเติมเพื่อเริ่ม') + '</span>');
 
+    /* 3 ธ.ค.: ยอดที่แอปแปลงจากราคาในเว็บ (บาท↔ลิตร) ใกล้เกณฑ์ → ให้ดูตัวเลขจริงที่หน้าตู้ (ราคาเว็บช้า/ปัดเศษ อาจข้ามเกณฑ์ผิดฝั่ง) */
+    var warn = '';
+    if (fuel && amt > 0) {
+      if (state.mode === 'baht' && liters >= R.couponLiters - 3 && liters < R.couponLiters + 3)
+        warn = '⚠ ใกล้ 100 ลิตร · คูปองอาหาร ให้ดูลิตรจริงที่หน้าตู้จ่าย (ถึง 100.00 ลิตรถึงได้)';
+      if (state.mode === 'lit') {
+        var lo = amt * 0.97, hi = amt * 1.03, gates = [R.bonusMin, R.choiceMin];
+        if (R.shirt.fuels.indexOf(fuel.id) >= 0) gates.push(R.shirt.baht);
+        if (Math.floor(lo / R.waterPer) !== Math.floor(hi / R.waterPer) || gates.some(function (g) { return lo < g && hi >= g; }))
+          warn = '⚠ ยอดบาทใกล้เกณฑ์ · ดูยอดเงินจริงที่หน้าตู้ แล้วกรอกช่องบาทแทนลิตร';
+      }
+    }
+    if (block) $('next').innerHTML = '<span class="need">' + (block === 'over' ? 'โปรหมดเขตแล้ว · ห้ามแจกของตามแอป' : 'เลือกวิธีจ่ายก่อน (ข้อ 2) แล้วแอปจะคิดของแถมให้') + '</span>';
+    else if (warn) $('next').insertAdjacentHTML('beforeend', '<span class="warn" role="note">' + warn + '</span>');
+
     // เด้งการ์ดที่เพิ่งปลดล็อก
     var newly = onList.filter(function (it) { return it.on && !prevOn[it.key] && !first; });
     newly.forEach(function (it) { var el = routes.querySelector('[data-k="' + it.key + '"]'); if (el && !still) el.classList.add('pop'); });
     if (newly.length) { toast('ปลดล็อก! ' + newly.map(function (x) { return x.name; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(' · ')); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} }
     prevOn = {}; onList.forEach(function (it) { prevOn[it.key] = it.on; });
-    first = false;
+    first = !!block;   // เพิ่งเลือกวิธีจ่าย ไม่ต้องเด้ง "ปลดล็อก!" ทุกการ์ด (จะเด้งทุกลูกค้า น่ารำคาญ)
   }
-  if (/[?&]debug=1/.test(location.search)) window.__set = function (v) { state.mode = 'baht'; state.amt = v; render(); };   // ใช้ทดสอบตัวอย่างยอดทศนิยม
+  if (DEBUG) {
+    window.__set = function (v) { state.mode = 'baht'; state.amt = v; render(); };   // ใช้ทดสอบตัวอย่างยอดทศนิยม
+    window.__setNow = function (ms) { window.__nowMs = ms; render(); };   // ทดสอบวันที่: ก่อน 5 ธ.ค. / หลัง 15 ธ.ค.
+  }
   /* ---------- ตัวอย่างในหน้ากติกา: คำนวณจากราคาล่าสุด (v2.2.2 เดิมพิมพ์ราคาตายตัว ราคาเปลี่ยนแล้วไม่ตรง) ---------- */
   function exLoot(fuel, amt, withBonus) {
     var w = freebies(fuel, amt, withBonus, 'cash'), parts = [];
