@@ -111,12 +111,12 @@
   form.addEventListener('change', clearErr);
 
   function fullName() { return ($('f-fname').value.trim() + ' ' + $('f-lname').value.trim()).replace(/\s+/g, ' '); }
-  function wipeSensitive() { idIn.value = ''; idIn.type = 'password'; eye.textContent = 'แสดง'; eye.setAttribute('aria-pressed', 'false'); dD.value = dM.value = dY.value = ''; syncDob(); }
+  function wipeSensitive() { idIn.value = ''; idIn.type = 'password'; eye.textContent = 'แสดง'; eye.setAttribute('aria-pressed', 'false'); eye.setAttribute('aria-label', 'แสดงเลขประจำตัวประชาชน'); dD.value = dM.value = dY.value = ''; syncDob(); }
 
   function done(phone) {
     form.reset();      // ล้างทุกช่องหลังส่ง (เหลือแค่เบอร์บนกล่องสำเร็จ ให้ผู้สมัครใช้แจ้งเจ้าหน้าที่)
     wipeSensitive();
-    $('rd-phone').textContent = phone.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3');
+    $('rd-phone').textContent = phone.slice(-4);   // แสดงแค่ 4 ตัวท้าย (ข้อมูลเต็มล้างออกจากหน้าจอแล้ว)
     form.hidden = true;
     var box = $('reg-done');
     box.hidden = false;
