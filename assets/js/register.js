@@ -41,6 +41,24 @@
   eye.setAttribute('aria-label', 'แสดงเลขประจำตัวประชาชน');
   idIn.addEventListener('blur', function () { idIn.value = fmtId(digits(idIn.value)); });
 
+  /* ---------- เบอร์มือถือ: เว้นวรรคอัตโนมัติ 0XX XXX XXXX (ส่งเฉพาะตัวเลข) ---------- */
+  function fmtPhone(d) { d = d.slice(0, 10); return d.length > 6 ? d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6) : d.length > 3 ? d.slice(0, 3) + ' ' + d.slice(3) : d; }
+  ['f-phone', 'f-ref'].forEach(function (id) {
+    var el = $(id), prev = '';
+    if (!el) return;
+    el.addEventListener('input', function (e) {
+      var v = el.value, pos = el.selectionStart == null ? v.length : el.selectionStart;
+      var before = digits(v.slice(0, pos)).length, d = digits(v);
+      // ลบช่องว่าง (Backspace) → ลบตัวเลขก่อนหน้าแทน ไม่ให้เคอร์เซอร์ค้าง
+      if (e.inputType === 'deleteContentBackward' && d === digits(prev) && before > 0) { d = d.slice(0, before - 1) + d.slice(before); before--; }
+      var out = fmtPhone(d); el.value = out; prev = out;
+      var n = 0, c = 0;
+      while (c < out.length && n < before) { if (/\d/.test(out[c])) n++; c++; }
+      if (document.activeElement === el) { try { el.setSelectionRange(c, c); } catch (err) {} }
+    });
+    el.addEventListener('focus', function () { prev = el.value; });
+  });
+
   /* ---------- วัน/เดือน/ปีเกิด (พ.ศ.) ---------- */
   var MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
   // วันที่อ้างอิง = วันนี้ตามเวลาไทย (Asia/Bangkok) ไม่ขึ้นกับเขตเวลาของเครื่อง · ตรงกับฝั่งสคริปต์
