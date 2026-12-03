@@ -1205,9 +1205,9 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
   function multiLoot(all) {
     var two = all.some(function (l) { return lineLoot(l, false).shirtOk; });
     var c1 = multiCards(all, false, 'm-'), empty = '<p class="pick">ยังไม่ได้ของแถม · แต่ละชนิดคิดแยกตามกติกาเดิม</p>';
-    if (!two) return { two: false, count: c1.length, onList: c1, html: c1.length ? '<ul class="loot">' + cards(c1) + '</ul>' : empty };
+    if (!two) return { two: false, count: c1.length, onList: c1, c1: c1, c2: [], html: c1.length ? '<ul class="loot">' + cards(c1) + '</ul>' : empty };
     var c2 = multiCards(all, true, 'm2-'), r2 = state.route === 2, soon = shirtSoon() ? ' <small>(เริ่ม 5 ธ.ค.)</small>' : '';
-    return { two: true, count: c1.length, onList: c1.concat(c2),
+    return { two: true, count: c1.length, onList: c1.concat(c2), c1: c1, c2: c2,
       html: '<p class="pick">เลือกรับได้ 1 ทาง</p>' + segHtml(r2) +
         '<div class="route"' + (r2 ? ' hidden' : '') + '><h4 class="rt"><span>ทางเลือก 1</span>รับของแถมปกติ</h4>' + (c1.length ? '<ul class="loot">' + cards(c1) + '</ul>' : empty) + '</div>' +
         '<div class="route gold"' + (r2 ? '' : ' hidden') + '><h4 class="rt"><span>ทางเลือก 2</span>รับเสื้อ OASIS PARK' + soon + '</h4><ul class="loot">' + cards(c2) + '</ul></div>' };
@@ -1311,7 +1311,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
         if (x.key.indexOf('shirt') >= 0) return '<span class="gold">เสื้อ 1 ตัว</span>';
         if (x.split) { var m = splitPick(x.split); return 'น้ำดื่ม ' + (x.split - m) + ' + M-150 ' + m + ' ขวด'; }
         if (x.key.indexOf('water') >= 0) return (x.name.indexOf('M-150') >= 0 ? 'น้ำดื่มหรือ M-150 ' : 'น้ำดื่ม ') + x.qty;
-        if (x.key.indexOf('bonus') >= 0) return x.name.replace(' เพิ่ม', '') + ' ' + x.qty;
+        if (/(bonus|m150|berry)$/.test(x.key)) return x.name.replace(' เพิ่ม', '') + ' ' + x.qty;
         if (x.key.indexOf('coupon') >= 0) return 'คูปองอาหาร';
         return x.name;
       }).join(' · ');
@@ -1319,6 +1319,9 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     var gotHtml;
     if (sh.ok) gotHtml = 'เลือกได้ 1 ทาง: <b>①</b> ' + (got(normal) || '—') + ' <b>หรือ ②</b> ' + got(withShirt);
     else gotHtml = got(normal) ? 'ได้รับแล้ว: ' + got(normal) : 'ยังไม่ได้ของแถม';
+    /* 3 ธ.ค.: บิลหลายชนิด สรุปจากผลรวมทั้งบิล (เดิมสรุปแค่ชนิดที่กำลังกรอก · ทางเลือก 2 ว่างถ้าเสื้อมาจากชนิดก่อนหน้า) */
+    if (multi) gotHtml = m.two ? 'ทั้งบิล เลือกได้ 1 ทาง: <b>①</b> ' + (got(m.c1) || '—') + ' <b>หรือ ②</b> ' + got(m.c2)
+      : (got(m.c1) ? 'ทั้งบิลได้รับ: ' + got(m.c1) : 'ยังไม่ได้ของแถม');
 
     // ของถัดไป
     var cands = normal.filter(function (it) { return !it.on && it.at; }).map(function (it) { return { name: it.name, at: it.at }; });
