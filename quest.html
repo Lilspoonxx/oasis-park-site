@@ -1089,7 +1089,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
   $('routes').addEventListener('click', function (e) {   // แลกน้ำ 2 ขวด = M-150 1 ขวด (ไม่ถึง 10,000)
     var b = e.target.closest('[data-sw]'); if (!b || b.disabled) return;
     var d = b.dataset.sw, n = +b.dataset.n, k = swapPick(n) + (d === '+' ? 1 : -1);
-    state.swap = Math.max(0, Math.min(Math.floor(n / 2), k)); render();
+    state.swap = Math.max(0, Math.min(Math.floor(n / 2), k)); swapBump = true; render();
     var card = b.closest('[data-k]'), nb = card && $('routes').querySelector('[data-k="' + card.dataset.k + '"] [data-sw="' + d + '"]');
     if (nb && !nb.disabled) nb.focus({ preventScroll: true });
   });
@@ -1144,7 +1144,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     return { ok: true, cut: need };
   }
 
-  var prevOn = {}, first = true, toastT;
+  var prevOn = {}, first = true, toastT, swapBump = false;
   function toast(msg) {
     var t = $('toast'); t.textContent = msg; t.classList.add('show');
     clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 1800);
@@ -1188,10 +1188,22 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
   function mExtra(list) {   // M-150 ที่ได้จากเติมครบ 1,200 ในรายการนี้ (บิลเดียว 'bonus' / หลายชนิด 'm150')
     return list.reduce(function (a, x) { return a + (x.on && /(bonus|m150)$/.test(x.key) && /M-150/.test(x.name) ? parseInt(x.qty, 10) || 0 : 0); }, 0);
   }
+  /* แลกน้ำแล้ว (สปูน 3 ธ.ค.): ตัวเลขบนการ์ดรูปเปลี่ยนตามจริง — การ์ดน้ำลดลง · การ์ด M-150 เพิ่มขึ้น
+     ไม่มีการ์ด M-150 (แก๊สโซฮอล์ได้เบอร์รี่ / Fleet / หลายชนิดไม่มี M-150) → เพิ่มการ์ด "M-150 แลกจากน้ำ" · ทำครั้งเดียวต่อรายการ (ทั้ง cards() และ got() ใช้ผลเดียวกัน) */
+  function swapApply(list) {
+    var w = list.filter(function (x) { return x.on && x.swap >= 2; })[0]; if (!w) return list;
+    var mx = mExtra(list), k = swapPick(w.swap); w.mx = mx;
+    if (!k) return list;
+    w.qty = (w.swap - 2 * k) + ' ขวด'; w.bump = 1;
+    var mc = list.filter(function (x) { return x.on && /(bonus|m150)$/.test(x.key) && /M-150/.test(x.name); })[0];
+    if (mc) { mc.qty = (mx + k) + ' ขวด'; mc.name = 'M-150'; mc.desc = 'เติมครบ 1,200 ได้ ' + mx + ' · แลกจากน้ำ ' + k + ' ขวด'; mc.bump = 1; return list; }
+    var add = { key: w.key.replace(/water$/, 'swapm'), on: true, bump: 1, qty: k + ' ขวด', name: 'M-150 แลกจากน้ำ', desc: 'น้ำ 2 ขวด แลกได้ 1 ขวด · แลก ' + k + ' ขวด',
+      pic: '<img src="assets/img/web/quest/m150.webp" alt="" loading="lazy">' };
+    var i = list.indexOf(w); return list.slice(0, i + 1).concat([add], list.slice(i + 1));
+  }
   function cards(list) {
-    var mx = mExtra(list); list.forEach(function (x) { if (x.swap) x.mx = mx; });
-    var rank = function (x) { return x.on && x.split ? 0 : x.on && x.swap >= 2 ? 1 : 2; };   // ตัวแบ่ง 10,000 ก่อน → ตัวแลกน้ำ → ที่เหลือ (คงลำดับเดิมในกลุ่ม)
-    return [0, 1, 2].reduce(function (a, r) { return a.concat(list.filter(function (x) { return rank(x) === r; })); }, []).map(card).join('');
+    var rank = function (x) { return x.on && x.split ? 0 : x.on && x.swap >= 2 ? 1 : x.on && x.bump ? 2 : 3; };   // ตัวแบ่ง 10,000 → ตัวแลกน้ำ → การ์ด M-150 ที่เพิ่งเปลี่ยน → ที่เหลือ
+    return [0, 1, 2, 3].reduce(function (a, r) { return a.concat(list.filter(function (x) { return rank(x) === r; })); }, []).map(card).join('');
   }
   function nw(t) { return String(t).replace(/M-150/g, '<span class="nw">M-150</span>'); }   // ไม่ให้ M-150 ขาดกลางคำบนจอแคบ
   function card(it) {
@@ -1251,9 +1263,9 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
   }
   function multiLoot(all) {
     var two = all.some(function (l) { return lineLoot(l, false).shirtOk; });
-    var c1 = multiCards(all, false, 'm-'), empty = '<p class="pick">ยังไม่ได้ของแถม · แต่ละชนิดคิดแยกตามกติกาเดิม</p>';
+    var c1 = swapApply(multiCards(all, false, 'm-')), empty = '<p class="pick">ยังไม่ได้ของแถม · แต่ละชนิดคิดแยกตามกติกาเดิม</p>';
     if (!two) return { two: false, count: c1.length, onList: c1, c1: c1, c2: [], html: c1.length ? '<ul class="loot">' + cards(c1) + '</ul>' : empty };
-    var c2 = multiCards(all, true, 'm2-'), r2 = state.route === 2, soon = shirtSoon() ? ' <small>(เริ่ม 5 ธ.ค.)</small>' : '';
+    var c2 = swapApply(multiCards(all, true, 'm2-')), r2 = state.route === 2, soon = shirtSoon() ? ' <small>(เริ่ม 5 ธ.ค.)</small>' : '';
     return { two: true, count: c1.length, onList: c1.concat(c2), c1: c1, c2: c2,
       html: '<p class="pick">เลือกรับได้ 1 ทาง</p>' + segHtml(r2) +
         '<div class="route"' + (r2 ? ' hidden' : '') + '><h4 class="rt"><span>ทางเลือก 1</span>รับของแถมปกติ</h4>' + (c1.length ? '<ul class="loot">' + cards(c1) + '</ul>' : empty) + '</div>' +
@@ -1301,7 +1313,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     var litAll = multi ? all.reduce(function (a, l) { return a + l.lit; }, 0) : liters;
     $('bill').innerHTML = billHtml(all, multi, billAmt, litAll);
 
-    var normal = freebies(bonusFuel, amt, true).concat([coupon(fuel, liters)]);
+    var normal = swapApply(freebies(bonusFuel, amt, true).concat([coupon(fuel, liters)]));
     var sh = shirtStatus(fuel, amt);
     if (!sh.ok && !(multi && all.some(function (l) { return lineLoot(l, false).shirtOk; }))) state.route = 1;   // ไม่มีทางเลือกเสื้อแล้ว → กลับทางเลือก 1 (กันค้างที่ทาง 2 ตอนยอดลด/ปิด VIP)
     var routes = $('routes'), html = '', onList = [], withShirt = [];
@@ -1312,6 +1324,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
         pic: '<img src="assets/img/web/quest/shirt.webp" alt="" loading="lazy">' }]
         .concat(freebies(bonusFuel, rem, true).map(function (x) { x.key = 'r-' + x.key; x.desc = 'ยอดที่เหลือ ' + baht(rem) + ' บาท · ' + x.desc; return x; }))
         .concat([coupon(fuel, liters)].map(function (x) { x.key = 'r-coupon'; return x; }));
+      withShirt = swapApply(withShirt);
       var r2 = state.route === 2, soon = shirtSoon() ? ' <small>(เริ่ม 5 ธ.ค.)</small>' : '';
       html = '<p class="pick">เลือกรับได้ 1 ทาง</p>' + segHtml(r2) +
         '<div class="route"' + (r2 ? ' hidden' : '') + '><h4 class="rt"><span>ทางเลือก 1</span>รับของแถมปกติ</h4><ul class="loot">' + cards(normal) + '</ul></div>' +
@@ -1365,11 +1378,10 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
 
     // สรุปสั้นใต้ยอดเติม (ดึงจากผลคำนวณเดียวกับการ์ด)
     function got(list) {
-      var sw = list.filter(function (x) { return x.on && x.swap >= 2; })[0], sk = sw ? swapPick(sw.swap) : 0, mx = mExtra(list);
-      return list.filter(function (x) { return x.on && !(sk && /(bonus|m150)$/.test(x.key) && /M-150/.test(x.name)); }).map(function (x) {   // แลกแล้ว: รวม M-150 เป็นตัวเลขเดียว
+      return list.filter(function (x) { return x.on; }).map(function (x) {   // ตัวเลขแลกน้ำอยู่ใน qty ของการ์ดแล้ว (swapApply)
         if (x.key.indexOf('shirt') >= 0) return '<span class="gold">เสื้อ 1 ตัว</span>';
         if (x.split) { var m = splitPick(x.split); return 'น้ำดื่ม ' + (x.split - m) + ' + M-150 ' + m + ' ขวด'; }
-        if (x === sw && sk) return 'น้ำดื่ม ' + (x.swap - 2 * sk) + ' ขวด · M-150 รวม ' + (sk + mx) + ' ขวด';
+        if (/swapm$/.test(x.key)) return 'M-150 ' + x.qty;
         if (x.key.indexOf('water') >= 0) return (x.name.indexOf('M-150') >= 0 ? 'น้ำดื่มหรือ M-150 ' : 'น้ำดื่ม ') + x.qty;
         if (/(bonus|m150|berry)$/.test(x.key)) return x.name.replace(' เพิ่ม', '') + ' ' + x.qty;
         if (x.key.indexOf('coupon') >= 0) return 'คูปองอาหาร';
@@ -1410,6 +1422,9 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     // เด้งการ์ดที่เพิ่งปลดล็อก
     var newly = onList.filter(function (it) { return it.on && !prevOn[it.key] && !first; });
     newly.forEach(function (it) { var el = routes.querySelector('[data-k="' + it.key + '"]'); if (el && !still) el.classList.add('pop'); });
+    if (swapBump) onList.forEach(function (it) { var el = it.bump && routes.querySelector('[data-k="' + it.key + '"]'); if (el && !still) el.classList.add('pop'); });   // กดแลก → การ์ดน้ำ/M-150 เด้ง
+    if (swapBump) newly = newly.filter(function (it) { return !/swapm$/.test(it.key); });   // การ์ดแลกน้ำไม่ใช่ของที่ "ปลดล็อก"
+    swapBump = false;
     if (newly.length) { toast('ปลดล็อก! ' + newly.map(function (x) { return x.name; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(' · ')); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} }
     prevOn = {}; onList.forEach(function (it) { prevOn[it.key] = it.on; });
     first = !!block;   // เพิ่งเลือกวิธีจ่าย ไม่ต้องเด้ง "ปลดล็อก!" ทุกการ์ด (จะเด้งทุกลูกค้า น่ารำคาญ)
