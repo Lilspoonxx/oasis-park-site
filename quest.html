@@ -283,6 +283,9 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 .split button:disabled, .swap button:disabled { opacity: .3; cursor: default; }
 .sp-v { text-align: center; font: italic 800 20px Prompt, sans-serif; color: var(--lime); }
 .sp-sum { margin: 0; font-size: 12px; color: var(--mute); }
+.sp-tot { margin: 2px 0 0; padding: 8px 10px; border-radius: 10px; background: rgba(183, 240, 0, .1); border: 1px solid rgba(183, 240, 0, .45); font: 700 15px/1.4 Prompt, sans-serif; color: var(--ink); }
+.sp-tot b { color: var(--lime); font-size: 18px; }
+.sp-tot small { display: block; font: 600 12px Prompt, sans-serif; color: var(--dim); }
 .pick { margin: 0 0 12px; font: italic 800 16px Prompt, sans-serif; color: var(--orange); }
 .route { padding: 12px; border-radius: 20px; border: 1px solid rgba(183, 240, 0, .35); background: rgba(0, 0, 0, .18); }
 .route.gold { border-color: rgba(255, 154, 60, .6); background: rgba(255, 154, 60, .06); }
@@ -1170,17 +1173,23 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
   }
   /* ไม่ถึง 10,000 บาท (สปูน 3 ธ.ค.): ลูกค้าเอาน้ำที่ได้ 2 ขวด แลก M-150 1 ขวด · ปุ่ม +/− ทีละ 1 คู่ */
   function swapPick(n) { return Math.max(0, Math.min(Math.floor(n / 2), state.swap)); }
-  function swapHtml(n) {
+  function swapHtml(n, mx) {   // mx = M-150 ที่ได้อยู่แล้ว (เติมครบ 1,200) เอามารวมในสรุปทั้งหมด (สปูน 3 ธ.ค.)
     var k = swapPick(n), max = Math.floor(n / 2);
     return '<div class="swap" role="group" aria-label="แลกน้ำดื่ม 2 ขวด เป็น M-150 1 ขวด">' +
       '<div class="sp-row m"><span class="sp-n">แลกเป็น M-150</span>' +
       '<button type="button" data-sw="-" data-n="' + n + '" aria-label="แลก M-150 ลด 1 ขวด"' + (k ? '' : ' disabled') + '>−</button>' +
       '<b class="sp-v" aria-live="polite">' + k + '</b>' +
       '<button type="button" data-sw="+" data-n="' + n + '" aria-label="แลก M-150 เพิ่ม 1 ขวด"' + (k < max ? '' : ' disabled') + '>＋</button></div>' +
-      '<p class="sp-sum">น้ำ 2 ขวด แลก M-150 1 ขวด · ' + (k ? 'รับจริง น้ำ ' + (n - 2 * k) + ' + M-150 ' + k + ' ขวด' : 'ไม่แลก รับน้ำ ' + n + ' ขวด') + '</p></div>';
+      '<p class="sp-sum">น้ำ 2 ขวด แลก M-150 1 ขวด · ' + (k ? 'แลกไป ' + k + ' ครั้ง ใช้น้ำ ' + 2 * k + ' ขวด' : 'ยังไม่แลก') + '</p>' +
+      '<p class="sp-tot" aria-live="polite">สรุปทั้งหมด: น้ำ <b>' + (n - 2 * k) + '</b> ขวด · M-150 <b>' + (k + (mx || 0)) + '</b> ขวด' +
+      (mx ? '<small>M-150 รวมของเติมครบ 1,200 อีก ' + mx + ' ขวดแล้ว</small>' : '') + '</p></div>';
   }
   /* สปูน 2 ธ.ค.: การ์ดที่ลูกค้าต้องเลือก (แบ่งน้ำ/M-150) ขึ้นบนสุด ตามด้วยของแถมที่ได้เลยไม่ต้องเลือก จะได้ไม่งง */
+  function mExtra(list) {   // M-150 ที่ได้จากเติมครบ 1,200 ในรายการนี้ (บิลเดียว 'bonus' / หลายชนิด 'm150')
+    return list.reduce(function (a, x) { return a + (x.on && /(bonus|m150)$/.test(x.key) && /M-150/.test(x.name) ? parseInt(x.qty, 10) || 0 : 0); }, 0);
+  }
   function cards(list) {
+    var mx = mExtra(list); list.forEach(function (x) { if (x.swap) x.mx = mx; });
     var rank = function (x) { return x.on && x.split ? 0 : x.on && x.swap >= 2 ? 1 : 2; };   // ตัวแบ่ง 10,000 ก่อน → ตัวแลกน้ำ → ที่เหลือ (คงลำดับเดิมในกลุ่ม)
     return [0, 1, 2].reduce(function (a, r) { return a.concat(list.filter(function (x) { return rank(x) === r; })); }, []).map(card).join('');
   }
@@ -1190,7 +1199,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
       '<div class="item-top">' + (it.legend ? '<span class="rar">LEGENDARY</span>' : '<span></span>') +
       (it.on ? '<span class="qty">' + (it.qty || '✓') + '</span>' : '') + '</div>' +
       '<div class="pic">' + it.pic + (it.on ? '' : '<img class="lkb" src="assets/img/web/quest/lock.webp" alt="">') + '</div><h4>' + nw(it.name) + '</h4><p>' + nw(it.desc) + '</p>' +
-      (it.on && it.split ? splitHtml(it.split) : '') + (it.on && it.swap >= 2 ? swapHtml(it.swap) : '') +
+      (it.on && it.split ? splitHtml(it.split) : '') + (it.on && it.swap >= 2 ? swapHtml(it.swap, it.mx) : '') +
       '<span class="lock">' + (it.on ? '✓ ได้รับ' : '<img class="lk" src="assets/img/web/quest/lock.webp" alt="">' + it.lock) + '</span></li>';
   }
 
@@ -1356,10 +1365,11 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
 
     // สรุปสั้นใต้ยอดเติม (ดึงจากผลคำนวณเดียวกับการ์ด)
     function got(list) {
-      return list.filter(function (x) { return x.on; }).map(function (x) {
+      var sw = list.filter(function (x) { return x.on && x.swap >= 2; })[0], sk = sw ? swapPick(sw.swap) : 0, mx = mExtra(list);
+      return list.filter(function (x) { return x.on && !(sk && /(bonus|m150)$/.test(x.key) && /M-150/.test(x.name)); }).map(function (x) {   // แลกแล้ว: รวม M-150 เป็นตัวเลขเดียว
         if (x.key.indexOf('shirt') >= 0) return '<span class="gold">เสื้อ 1 ตัว</span>';
         if (x.split) { var m = splitPick(x.split); return 'น้ำดื่ม ' + (x.split - m) + ' + M-150 ' + m + ' ขวด'; }
-        if (x.swap >= 2 && swapPick(x.swap)) { var k = swapPick(x.swap); return 'น้ำดื่ม ' + (x.swap - 2 * k) + ' ขวด · M-150 (แลกน้ำ) ' + k + ' ขวด'; }
+        if (x === sw && sk) return 'น้ำดื่ม ' + (x.swap - 2 * sk) + ' ขวด · M-150 รวม ' + (sk + mx) + ' ขวด';
         if (x.key.indexOf('water') >= 0) return (x.name.indexOf('M-150') >= 0 ? 'น้ำดื่มหรือ M-150 ' : 'น้ำดื่ม ') + x.qty;
         if (/(bonus|m150|berry)$/.test(x.key)) return x.name.replace(' เพิ่ม', '') + ' ' + x.qty;
         if (x.key.indexOf('coupon') >= 0) return 'คูปองอาหาร';
