@@ -1144,7 +1144,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     return { ok: true, cut: need };
   }
 
-  var prevOn = {}, first = true, toastT, swapBump = false;
+  var prevOn = {}, first = true, toastT, swapBump = false, lastSig = null;
   function toast(msg) {
     var t = $('toast'); t.textContent = msg; t.classList.add('show');
     clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 1800);
@@ -1289,6 +1289,9 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     Array.prototype.forEach.call(pays.children, function (b, i) { var on = b.dataset.pay === state.pay; b.setAttribute('aria-checked', on); b.tabIndex = on || (!state.pay && !i) ? 0 : -1; });
     pays.classList.toggle('need', !state.pay); $('pay-req').textContent = state.pay ? '' : '· เลือกก่อน';
     if (state.mode === 'lit' && fuel) state.amt = Math.round(state.lit * fuel.price * 100) / 100;
+    /* 3 ธ.ค. บั๊ก: แลกน้ำ/แบ่ง M-150 แล้วแก้ยอด เดิมจำนวนแลกเก่ากลับมาเองตอนยอดกลับ (ไม่มีใครกด) → ยอด/ชนิด/บิลเปลี่ยน = ล้างให้เลือกใหม่ */
+    var sig = state.fuel + '|' + state.amt + '|' + state.lines.map(function (l) { return l.fuel + ':' + l.amt + ':' + l.lit; }).join(',');
+    if (sig !== lastSig) { if (lastSig !== null) { state.swap = 0; state.mpick = 0; } lastSig = sig; }
     // แถบเลื่อนยาวถึง 1,000 ลิตรของน้ำมันที่เลือก (ปัดขึ้นเป็นหลักร้อยบาท)
     range.max = fuel ? Math.ceil(R.maxLiters * fuel.price / 100) * 100 : 30000;
     var liters = fuel ? (state.mode === 'lit' ? state.lit : state.amt / fuel.price) : 0;
@@ -1422,7 +1425,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     // เด้งการ์ดที่เพิ่งปลดล็อก
     var newly = onList.filter(function (it) { return it.on && !prevOn[it.key] && !first; });
     newly.forEach(function (it) { var el = routes.querySelector('[data-k="' + it.key + '"]'); if (el && !still) el.classList.add('pop'); });
-    if (swapBump) onList.forEach(function (it) { var el = it.bump && routes.querySelector('[data-k="' + it.key + '"]'); if (el && !still) el.classList.add('pop'); });   // กดแลก → การ์ดน้ำ/M-150 เด้ง
+    if (swapBump) onList.forEach(function (it) { var el = it.on && (it.bump || /water$/.test(it.key) || (/(bonus|m150|swapm)$/.test(it.key) && /M-150/.test(it.name))) && routes.querySelector('[data-k="' + it.key + '"]'); if (el && !still) el.classList.add('pop'); });   // กดแลก (เพิ่ม/ลด) → การ์ดน้ำ/M-150 เด้ง
     if (swapBump) newly = newly.filter(function (it) { return !/swapm$/.test(it.key); });   // การ์ดแลกน้ำไม่ใช่ของที่ "ปลดล็อก"
     swapBump = false;
     if (newly.length) { toast('ปลดล็อก! ' + newly.map(function (x) { return x.name; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(' · ')); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} }
