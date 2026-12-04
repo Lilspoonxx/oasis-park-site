@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<!-- OASIS VIP สมัคร — แอปพนักงานสำหรับเครื่องปั้ม (ลูน่า 5 ธ.ค. 69 · สคริปต์ v28)
+     ใช้ได้เฉพาะเครื่องที่จับคู่แล้ว (กุญแจเครื่องเก็บในเครื่อง ไม่ต้องล็อกอิน Google) · สูงสุด 3 เครื่อง · ล็อกได้จากแอป OASIS VIP ของเจ้าของ
+     หน้านี้ไม่มีข้อมูลลูกค้าในตัว ข้อมูลมาจาก Apps Script เมื่อเครื่องยืนยันกุญแจผ่านเท่านั้น
+     Android: ไฟล์นี้ถูกฝังในแอป .apk (tools/vip-desk-app) · iPhone: เปิดจากเว็บแล้ว "เพิ่มไปยังหน้าจอโฮม" -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#03170F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VIP สมัคร">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>OASIS VIP สมัคร</title>
+<style>
+:root{--bg:#03170F;--card:#082A1C;--line:#134A31;--lime:#B7F000;--txt:#EAF7EF;--mute:#8FB5A0;--warn:#FFB547;--bad:#FF6B6B;--f:Prompt,-apple-system,"Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 60% at 50% -10%,#0E4A2F 0,var(--bg) 60%) fixed;color:var(--txt);font:16px/1.5 var(--f);padding:max(16px,env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+h1{margin:4px 0 2px;font:italic 700 28px/1.1 var(--f);letter-spacing:.5px}h1 b{color:var(--lime)}
+.sub{color:var(--mute);font-size:14px;margin-bottom:14px}
+.bar{display:flex;gap:8px;margin-bottom:14px}
+button{font:600 16px var(--f);border:0;border-radius:14px;padding:12px 14px;min-height:48px;cursor:pointer;color:var(--txt)}
+.lime{background:linear-gradient(180deg,#D4FF4D,#9BD300);color:#05230F;box-shadow:0 4px 14px rgba(183,240,0,.25)}
+.ghost{background:transparent;border:1px solid var(--line)}
+.danger{background:#5A1414;color:#FFDADA;border:1px solid #8A2626}
+.w{width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.card.stale{border-color:var(--warn)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ref{font:600 15px ui-monospace,Menlo,monospace;color:var(--lime);letter-spacing:.5px}
+.chip{font-size:12px;padding:3px 10px;border-radius:99px;background:#3A2A08;color:var(--warn);white-space:nowrap}.chip.ack{background:#0F3A22;color:#7DE3A0}
+.who{font-size:18px;margin:6px 0 2px}.meta,.due{color:var(--mute);font-size:13px}.card.stale .due{color:var(--warn)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.acts button{padding:10px 8px;white-space:nowrap}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+input{width:100%;font:600 17px var(--f);padding:12px;border-radius:12px;border:1px solid var(--line);background:#02110A;color:var(--txt);margin:0 0 10px}
+#q{margin:0;flex:1.4;min-width:0}
+#code{font:700 30px/1.2 ui-monospace,Menlo,monospace;text-align:center;letter-spacing:4px;text-transform:uppercase}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:9}.sheet.on{display:flex}
+.panel{background:#061F14;border-top:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-height:92vh;overflow:auto;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+.panel h2{margin:0 0 8px;font-size:20px}
+.warnbox{background:#3A0E0E;color:#FFC9C9;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.f{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.f .tx{flex:1;min-width:0}.f .lab{color:var(--mute);font-size:13px}.f .val{font-weight:600;font-size:17px;word-break:break-word;-webkit-user-select:text;user-select:text}
+.f .val.gone{color:var(--mute);font-weight:400;font-size:14px}
+.cp{min-height:44px;padding:8px 12px;font-size:15px;white-space:nowrap;background:#0F3A22;border:1px solid #1E6B42;color:#C8FF5A}
+.cp.ok{background:var(--lime);color:#05230F;border-color:var(--lime)}
+.parts{display:flex;gap:6px;margin-top:6px}.parts .cp{min-height:36px;padding:4px 12px;font-size:14px}
+pre{white-space:pre-wrap;font:15px/1.7 var(--f);margin:0 0 14px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--lime);color:#05230F;font-weight:700;padding:10px 18px;border-radius:99px;opacity:0;transition:.2s;z-index:20;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.spin{opacity:.6;pointer-events:none}
+.cover .panel{filter:blur(18px);pointer-events:none}
+details{margin-top:22px;color:var(--mute)}summary{padding:8px 0}
+.logo{display:flex;align-items:center;gap:12px;margin:30px 0 18px}.logo i{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:linear-gradient(160deg,#D4FF4D,#7DBA00);color:#05230F;font:italic 800 18px var(--f)}
+.hint{color:var(--mute);font-size:14px}.bad{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+var EP="https://script.google.com/macros/s/AKfycbxtqGkn5mE0Y-2YmeJ3-IYqkuwgvg4d7exDd30GhAKBVnDIie6MVsAfPCrgzNsVbxZZvg/exec";   // สคริปต์เดียวกับฟอร์มสมัคร (register.js)
+var NOCHANGE="ยังไม่ได้ลบอะไร";
+var HIDE_CLOSE_MS=5*60e3;
+var OPEN_MAX_MS=10*60e3;    // หน้าข้อมูลเปิดค้างได้นานสุด 10 นาที
+var RECHECK_MS=30e3;        // ระหว่างเปิดข้อมูล ตรวจกุญแจเครื่องซ้ำทุก 30 วินาที   // ออกจากแอปเกิน 5 นาที → ปิดหน้าข้อมูลเองเมื่อกลับมา
+var B=window.OasisApp||null;   // ตัวเชื่อมแอป Android (คัดลอก/ที่เก็บกุญแจ) · iPhone = ไม่มี ใช้เว็บแทน
+var busy=false,cur="",Q=null,cfg=null,hiddenAt=0,pend=null,toastT=0,dataOpen=false,gen=0,openedAt=0,lastCheck=0,vfail=0;   // dataOpen = แผงที่เปิดอยู่มีข้อมูลส่วนบุคคล
+var $=function(id){return document.getElementById(id)};
+
+function el(t,a,txt){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+function btn(cls,txt,fn){var b=el("button",{class:cls,type:"button"},txt);b.onclick=fn;return b}
+
+/* ---- กุญแจเครื่อง ---- */
+function cfgLoad(){try{var s=B&&B.get?B.get():localStorage.getItem("oasisDesk");var c=JSON.parse(s||"null");return c&&/^D[0-9A-F]{8}$/.test(c.dev)&&/^[0-9a-f]{64}$/.test(c.key)?c:null}catch(e){return null}}
+function cfgSave(c){var s=JSON.stringify(c);if(B&&B.set)B.set(s);else localStorage.setItem("oasisDesk",s)}
+function cfgWipe(){cfg=null;try{if(B&&B.wipe)B.wipe();else localStorage.removeItem("oasisDesk")}catch(e){}}
+
+/* ---- คลิปบอร์ด ---- */
+function legacyCopy(t){var a=el("textarea",{readonly:""});a.value=t;a.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";document.body.appendChild(a);a.focus();a.select();try{a.setSelectionRange(0,t.length)}catch(e){}var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(a);return ok}
+function copy(t,label,b){
+  var done=function(){toast("คัดลอก"+label+"แล้ว ✓");if(b){b.classList.add("ok");b.textContent="✓ คัดลอกแล้ว";setTimeout(function(){b.classList.remove("ok");b.textContent=b.getAttribute("data-t")},1600)}};
+  var fail=function(){toast("คัดลอกไม่สำเร็จ · กดค้างที่ข้อความแล้วเลือกคัดลอก")};
+  if(B&&B.copy){try{B.copy(t);done()}catch(e){fail()}return}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){legacyCopy(t)?done():fail()});return}
+  legacyCopy(t)?done():fail();
+}
+function clearClip(){try{if(B&&B.clearClip){B.clearClip();return}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText("").catch(function(){})}catch(e){}}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},1800)}
+
+/* ---- เรียกเซิร์ฟเวอร์ ---- */
+function post(p){
+  var b=new URLSearchParams();for(var k in p)b.append(k,p[k]);
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},30000);
+  return fetch(EP,{method:"POST",body:b,signal:ctl?ctl.signal:undefined,credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer"})
+    .then(function(r){clearTimeout(tm);return r.json()},function(e){clearTimeout(tm);throw e});
+}
+function idle(){busy=false;document.body.classList.remove("spin")}
+// ok(r) เมื่อสำเร็จ · fail(msg) เมื่อไม่สำเร็จ (msg ว่าง = ต่อเน็ตไม่ได้) · กุญแจไม่ผ่าน = ล้างกุญแจ → หน้าจับคู่
+// view: คำตอบที่ขอไว้ก่อนสลับแอป/ล็อกจอ (gen เปลี่ยน) ถูกทิ้ง ไม่แสดงข้อมูล (เวก้า v28b: เครื่องอาจถูกล็อกระหว่างนั้น)
+function call(op,x,ok,fail){
+  if(busy||!cfg)return;busy=true;cur=op;var my=gen;document.body.classList.add("spin");
+  var p={op:op,dev:cfg.dev,key:cfg.key};for(var k in x)p[k]=x[k];
+  post(p).then(function(r){idle();
+    if(op==="view"&&(my!==gen||document.hidden))return;
+    if(r&&r.err==="locked"){cfgWipe();closeSheet();pairScreen("เครื่องนี้ถูกล็อกหรือยกเลิกแล้ว · ขอรหัสจับคู่ใหม่จากสปูน");return}
+    if(!r||!r.ok){(fail||oops)((r&&r.msg)||"ระบบขัดข้อง");return}
+    ok(r);
+  },function(){idle();if(op==="view"&&(my!==gen||document.hidden))return;(fail||oops)("")});
+}
+function oops(m){note("ยังทำไม่สำเร็จ",m||"ต่อเน็ตไม่ได้ · เช็ก Wi-Fi/เน็ตมือถือ แล้วลองใหม่")}
+
+/* ---- แผงล่าง ---- */
+function show(title,nodes){dataOpen=false;var P=$("panel");P.textContent="";P.scrollTop=0;P.appendChild(el("h2",null,title));nodes.forEach(function(n){P.appendChild(n)});$("sheet").classList.add("on")}
+function closeSheet(){dataOpen=false;$("sheet").classList.remove("on");$("panel").textContent=""}
+function closeBtn(t){return btn("ghost w",t||"ปิด",closeSheet)}
+function note(t,m){if(document.hidden){pend=[t,m];return}show(t,[el("pre",null,m),closeBtn("เสร็จ")])}
+
+/* ---- หน้าจับคู่ ---- */
+function pairScreen(msg){
+  var A=$("app");A.textContent="";Q=null;
+  var lg=el("div",{class:"logo"});lg.appendChild(el("i",null,"VIP"));var h=el("div");var h1=el("h1");h1.appendChild(document.createTextNode("OASIS "));h1.appendChild(el("b",null,"VIP"));h.appendChild(h1);h.appendChild(el("div",{class:"sub",style:"margin:0"},"แอปสมัครสมาชิก · สำหรับเครื่องปั้ม"));lg.appendChild(h);A.appendChild(lg);
+  if(msg)A.appendChild(el("p",{class:"bad"},msg));
+  A.appendChild(el("p",{class:"hint"},"จับคู่เครื่องครั้งแรก: ขอรหัสจับคู่ 8 ตัวจากสปูน (แอป OASIS VIP → เครื่องที่ใช้แอปสมัคร VIP → เพิ่มเครื่อง) แล้วพิมพ์ด้านล่าง · รหัสใช้ได้ครั้งเดียว ภายใน 10 นาที"));
+  var i=el("input",{id:"code",placeholder:"XXXX-XXXX",maxlength:"9",autocomplete:"off",autocapitalize:"characters",spellcheck:"false",inputmode:"text"});
+  i.oninput=function(){var v=i.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);i.value=v.length>4?v.slice(0,4)+"-"+v.slice(4):v};
+  var st=el("p",{class:"hint",role:"status"});
+  var go=btn("lime w","จับคู่เครื่องนี้",function(){
+    var c=i.value.replace(/[^A-Z0-9]/g,"");if(c.length!==8){st.textContent="รหัสต้องมี 8 ตัว";return}
+    if(busy)return;busy=true;go.disabled=true;st.textContent="กำลังจับคู่…";
+    post({op:"pair",code:c}).then(function(r){busy=false;go.disabled=false;
+      if(r&&r.ok&&r.dev&&r.key){cfg={dev:r.dev,key:r.key,name:r.name};cfgSave(cfg);mainScreen();load();toast("จับคู่เครื่องแล้ว ✓");return}
+      st.textContent=({code:"รหัสไม่ถูกต้องหรือหมดอายุ · ขอรหัสใหม่จากสปูน",full:"ครบ 3 เครื่องแล้ว · ให้สปูนล็อกเครื่องเก่าก่อน",wait:"พิมพ์ผิดหลายครั้ง · รอ 10 นาทีแล้วลองใหม่"})[r&&r.err]||"จับคู่ไม่สำเร็จ ลองใหม่อีกครั้ง";
+    },function(){busy=false;go.disabled=false;st.textContent="ต่อเน็ตไม่ได้ · เช็ก Wi-Fi/เน็ตมือถือ แล้วลองใหม่"});
+  });
+  A.appendChild(i);A.appendChild(go);A.appendChild(st);
+}
+
+/* ---- หน้าคิว ---- */
+function mainScreen(){
+  var A=$("app");A.textContent="";
+  var h1=el("h1");h1.appendChild(document.createTextNode("OASIS "));h1.appendChild(el("b",null,"VIP"));h1.appendChild(document.createTextNode(" สมัคร"));A.appendChild(h1);
+  A.appendChild(el("div",{class:"sub",id:"sub"},"กำลังโหลด…"));
+  var bar=el("div",{class:"bar"}),q=el("input",{id:"q",type:"tel",inputmode:"numeric",maxlength:"4",placeholder:"🔍 เบอร์ 4 ตัวท้าย",autocomplete:"off"});q.oninput=draw;bar.appendChild(q);bar.appendChild(btn("ghost","↻ รีเฟรช",load));A.appendChild(bar);
+  A.appendChild(el("div",{id:"list"}));
+  var d=el("details");d.appendChild(el("summary",null,"ตั้งค่าเครื่องนี้"));d.appendChild(el("p",null,"เครื่อง: "+((cfg&&cfg.name)||"-")));
+  d.appendChild(btn("ghost w","ลบการจับคู่ในเครื่องนี้",function(){show("ลบการจับคู่",[el("pre",null,"ลบกุญแจออกจากเครื่องนี้? ต้องขอรหัสจับคู่ใหม่จากสปูนถึงจะใช้ได้อีก\n(ถ้าเครื่องหาย ให้สปูนกด ล็อก ในแอป OASIS VIP แทน)"),btn("danger w","ยืนยัน ลบการจับคู่",function(){cfgWipe();closeSheet();pairScreen("")}),el("div",{style:"height:8px"}),closeBtn("ไม่ลบ")])}));
+  A.appendChild(d);
+}
+function load(){call("list",{},function(r){Q=r.q;if(r.name&&cfg&&cfg.name!==r.name){cfg.name=r.name;cfgSave(cfg)}draw()},function(m){var s=$("sub");if(s)s.textContent=m?"โหลดคิวไม่สำเร็จ · กด ↻ รีเฟรช":"ต่อเน็ตไม่ได้ · กด ↻ รีเฟรช"})}
+function ago(t,now){if(!t)return"";var m=Math.floor((now-t)/6e4);if(m<60)return m+" นาทีที่แล้ว";var h=Math.floor(m/60);if(h<24)return h+" ชม.ที่แล้ว";return Math.floor(h/24)+" วันที่แล้ว"}
+function days(t,now){return t?(now-t)/864e5:0}
+function draw(){
+  var L=$("list");if(!Q||!L)return;var r=Q,qi=$("q"),q=String((qi&&qi.value)||"").replace(/\D/g,"");L.textContent="";
+  var st=r.items.filter(function(it){return days(it.t,r.now)>=r.stale}).length,vis=r.items.filter(function(it){return!q||it.phone.replace(/\D/g,"").slice(-4).indexOf(q)>=0});
+  $("sub").textContent="รอลงทะเบียน "+r.items.length+" คน"+(st?" · ค้างเกิน "+r.stale+" วัน "+st+" คน":"")+(q?" · ค้นเจอ "+vis.length:"");
+  if(!r.items.length){L.appendChild(el("div",{class:"empty"},"ไม่มีคำขอค้าง 🎉"));return}
+  if(!vis.length){L.appendChild(el("div",{class:"empty"},"ไม่พบเบอร์ที่ลงท้าย "+q));return}
+  vis.forEach(function(it){
+    var d=days(it.t,r.now),old=d>=r.stale,c=el("div",{class:"card"+(old?" stale":"")}),top=el("div",{class:"row"});
+    top.appendChild(el("span",{class:"ref"},it.ref));top.appendChild(el("span",{class:"chip"+(it.status==="รับรู้แล้ว"?" ack":"")},it.status));c.appendChild(top);
+    c.appendChild(el("div",{class:"who"},it.name+"  ·  "+it.phone));
+    c.appendChild(el("div",{class:"meta"},ago(it.t,r.now)+(it.referred?" · มีผู้แนะนำ":"")));
+    var left=Math.ceil(r.keep-1-d);c.appendChild(el("div",{class:"due"},(old?"⚠ ค้าง "+Math.floor(d)+" วัน ควรโทรตาม · ":"")+(left>0?"ลบอัตโนมัติในอีก ~"+left+" วัน":"ลบอัตโนมัติคืนนี้")));
+    var a=el("div",{class:"acts"});a.appendChild(btn("lime","📋 เปิดข้อมูล",function(){view(it.ref)}));a.appendChild(btn("ghost","ลงทะเบียนเสร็จ",function(){askDone(it.ref,it.name)}));c.appendChild(a);L.appendChild(c);
+  });
+}
+
+/* ---- ดูข้อมูล + คัดลอก ---- */
+function cpBtn(val,label,txt){var b=el("button",{class:"cp",type:"button","data-t":txt||"📋 คัดลอก","aria-label":"คัดลอก"+label},txt||"📋 คัดลอก");b.onclick=function(ev){ev.stopPropagation();copy(val,label,b)};return b}
+function view(ref){
+  call("view",{ref:ref},function(r){
+    if(r.msg){show("ผู้สมัคร "+ref,[el("pre",null,r.msg),closeBtn()]);load();return}
+    var nodes=[el("div",{class:"warnbox"},"ข้อมูลส่วนบุคคล · คัดลอกไปวางในระบบสมาชิกเท่านั้น · ห้ามวางในแชท/LINE ห้ามแคปหน้าจอ")];
+    r.rows.forEach(function(x){
+      var label=x[0],shown=x[1],val=x[2]||"",f=el("div",{class:"f"}),tx=el("div",{class:"tx"});
+      tx.appendChild(el("div",{class:"lab"},label));tx.appendChild(el("div",{class:"val"+(val?"":" gone")},shown));
+      if(val&&label==="ชื่อ-นามสกุล"){var sp=val.indexOf(" ");if(sp>0){var pr=el("div",{class:"parts"});pr.appendChild(cpBtn(val.slice(0,sp),"ชื่อ","ชื่อ"));pr.appendChild(cpBtn(val.slice(sp+1),"นามสกุล","นามสกุล"));tx.appendChild(pr)}}
+      f.appendChild(tx);if(val)f.appendChild(cpBtn(val,label));nodes.push(f);
+    });
+    nodes.push(el("div",{style:"height:14px"}));
+    nodes.push(btn("lime w","ลงทะเบียนเสร็จแล้ว → ลบข้อมูล",function(){askDone(ref,"")}));
+    nodes.push(el("div",{style:"height:8px"}));nodes.push(closeBtn());
+    show("ผู้สมัคร "+ref,nodes);dataOpen=true;openedAt=lastCheck=Date.now();vfail=0;
+  });
+}
+function askDone(ref,name){
+  var y=btn("danger w","ยืนยัน ลงทะเบียนแล้ว · ลบข้อมูลทันที",function(){
+    clearClip();   // ล้างข้อมูลที่คัดลอกค้างไว้ในเครื่อง (ทำตอนกด ยังอยู่ในจังหวะที่ผู้ใช้แตะ)
+    call("done",{ref:ref},function(r){note("ผลการปิดคำขอ",r.msg);load()},function(m){
+      if(m.indexOf(NOCHANGE)===0){note("ยังไม่ได้ปิดคำขอ",m);load();return}
+      note("ยังยืนยันผลการปิดคำขอไม่ได้",(m?"":"ต่อเน็ตไม่ได้ระหว่างปิดคำขอ\n")+"ระบบอาจปิดไปแล้วหรือยังไม่ได้ปิด → กด ↻ รีเฟรช ถ้ายังเห็นคำขอ "+ref+" ให้แจ้งสปูนปิดคำขอซ้ำด้วยรหัสนี้");load()});
+  });
+  show("ยืนยันการลงทะเบียน",[el("pre",null,"ลงทะเบียน "+ref+(name?" ("+name+")":"")+" ในระบบสมาชิกเรียบร้อยแล้ว?\n\nข้อมูลส่วนบุคคลของคำขอนี้จะถูกลบทันที กู้คืนไม่ได้"),y,el("div",{style:"height:8px"}),closeBtn("ยกเลิก")]);
+}
+
+/* ---- สลับแอป ----
+ * ไม่ปิดหน้าข้อมูลทันทีตอนสลับแอป (ต้องสลับไปวางในแอปสมัครสมาชิกแล้วกลับมาคัดลอกช่องถัดไป)
+ * ซ่อน → เบลอแผงข้อมูล + กดไม่ได้ · ออกไปเกิน 5 นาที → ปิดหน้าข้อมูลเมื่อกลับมา
+ * กลับมาภายใน 5 นาที → ถามเซิร์ฟเวอร์ก่อนว่าเครื่องยังไม่ถูกล็อก ถึงจะเลิกเบลอ (เวก้า v28: เครื่องที่ล็อกระหว่างนั้นต้องคัดลอกต่อไม่ได้)
+ *   ล็อกแล้ว = ล้างกุญแจ + ปิดข้อมูล · ตรวจไม่ได้ (เน็ต/ระบบ) = ปิดข้อมูล (กดเปิดใหม่ได้เมื่อเน็ตกลับ)
+ * ระหว่างเปิดข้อมูลในแอป: ตรวจกุญแจซ้ำทุก 30 วิ (ล็อกแล้ว = ปิดทันที) · เปิดค้างครบ 10 นาที = ปิดเอง (เวก้า v28b)
+ * "ปิดการเข้าถึง" = เบลอ + inert (แตะ/คีย์บอร์ด/โปรแกรมอ่านจอเข้าไม่ได้) + ปิดปุ่มทุกปุ่มในแผง */
+var chk=0;
+function setCover(on){
+  document.body.classList.toggle("cover",on);var P=$("panel");P.inert=on;
+  if(on)P.setAttribute("aria-hidden","true");else P.removeAttribute("aria-hidden");
+  [].forEach.call(P.querySelectorAll("button"),function(b){b.disabled=on});
+}
+function shut(m){closeSheet();setCover(false);toast(m);load()}
+// ตรวจว่ากุญแจเครื่องยังใช้ได้ · strict = ตรวจไม่ได้ก็ปิดข้อมูล (ตอนกลับเข้าแอป) · ไม่ strict = เน็ตหลุดชั่วคราวไม่ปิด (ตรวจรอบ 30 วิ · มีเพดาน 10 นาทีอยู่แล้ว)
+function verify(strict){
+  if(!cfg||!dataOpen)return;var my=++chk;
+  post({op:"list",dev:cfg.dev,key:cfg.key}).then(function(r){
+    if(my!==chk||document.hidden||!dataOpen)return;
+    if(r&&r.err==="locked"){cfgWipe();closeSheet();setCover(false);pairScreen("เครื่องนี้ถูกล็อกหรือยกเลิกแล้ว · ขอรหัสจับคู่ใหม่จากสปูน");return}
+    if(!r||!r.ok){vbad(strict,"ตรวจสิทธิ์เครื่องไม่ได้");return}
+    vfail=0;if(r.q){Q=r.q;draw()}
+    setCover(false);
+  },function(){if(my!==chk||document.hidden||!dataOpen)return;vbad(strict,"ต่อเน็ตไม่ได้")});
+}
+// ตรวจไม่ผ่าน (เน็ต/ระบบ): ตอนกลับเข้าแอป = ปิดทันที · ตรวจรอบ 30 วิ = ยอมเน็ตกระตุก 1 ครั้ง ปิดเมื่อพลาด 2 ครั้งติด (กุญแจยังอยู่)
+function vbad(strict,why){if(strict||++vfail>=2)shut(why+" · ปิดหน้าข้อมูลแล้ว")}
+setInterval(function(){   // ทุก 1 วิ: เพดาน 10 นาทีตรงเวลา · ตรวจกุญแจทุก RECHECK_MS
+  if(!dataOpen||document.hidden)return;
+  if(Date.now()-openedAt>OPEN_MAX_MS){closeSheet();toast("ปิดหน้าข้อมูลแล้ว (เปิดค้างครบ 10 นาที)");load();return}
+  if(Date.now()-lastCheck>=RECHECK_MS&&!document.body.classList.contains("cover")){lastCheck=Date.now();verify(false)}
+},1000);
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){gen++;chk++;hiddenAt=Date.now();setCover(true);return}
+  var away=hiddenAt?Date.now()-hiddenAt:0;hiddenAt=0;
+  if(dataOpen&&away>HIDE_CLOSE_MS){closeSheet();toast("ปิดหน้าข้อมูลแล้ว (ออกจากแอปเกิน 5 นาที)")}
+  else if(dataOpen&&Date.now()-openedAt>OPEN_MAX_MS){closeSheet();toast("ปิดหน้าข้อมูลแล้ว (เปิดค้างครบ 10 นาที)")}
+  if(pend){var p=pend;pend=null;show(p[0],[el("pre",null,p[1]),closeBtn("เสร็จ")])}
+  if(dataOpen&&cfg){verify(true);return}   // ยังเบลอ+เข้าไม่ได้จนตรวจผ่าน
+  setCover(false);
+  if(cfg&&!$("sheet").classList.contains("on"))load();
+});
+
+cfg=cfgLoad();
+if(cfg){mainScreen();load()}else pairScreen("");
+})();
+</script>
+</body>
+</html>
