@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<!-- OASIS VIP สมัคร — แอปพนักงานสำหรับเครื่องปั้ม (ลูน่า 5 ธ.ค. 69 · สคริปต์ v28)
+<!-- VIP OASIS PARK (เดิมชื่อ OASIS VIP สมัคร · เปลี่ยนชื่อ 5 ธ.ค. 69 สปูนสั่ง) — แอปพนักงานสำหรับเครื่องปั้ม (ลูน่า 5 ธ.ค. 69 · สคริปต์ v28)
      ใช้ได้เฉพาะเครื่องที่จับคู่แล้ว (กุญแจเครื่องเก็บในเครื่อง ไม่ต้องล็อกอิน Google) · สูงสุด 3 เครื่อง · ล็อกได้จากแอป OASIS VIP ของเจ้าของ
      หน้านี้ไม่มีข้อมูลลูกค้าในตัว ข้อมูลมาจาก Apps Script เมื่อเครื่องยืนยันกุญแจผ่านเท่านั้น
      Android: ไฟล์นี้ถูกฝังในแอป .apk (tools/vip-desk-app) · iPhone: เปิดจากเว็บแล้ว "เพิ่มไปยังหน้าจอโฮม" -->
@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="VIP สมัคร">
+<meta name="apple-mobile-web-app-title" content="VIP OASIS PARK">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>OASIS VIP สมัคร</title>
+<title>VIP OASIS PARK</title>
 <style>
 :root{--bg:#03170F;--card:#082A1C;--line:#134A31;--lime:#B7F000;--txt:#EAF7EF;--mute:#8FB5A0;--warn:#FFB547;--bad:#FF6B6B;--f:Prompt,-apple-system,"Segoe UI",Tahoma,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -131,7 +131,7 @@ function note(t,m){if(document.hidden){pend=[t,m];return}show(t,[el("pre",null,m
 /* ---- หน้าจับคู่ ---- */
 function pairScreen(msg){
   var A=$("app");A.textContent="";Q=null;
-  var lg=el("div",{class:"logo"});lg.appendChild(el("i",null,"VIP"));var h=el("div");var h1=el("h1");h1.appendChild(document.createTextNode("OASIS "));h1.appendChild(el("b",null,"VIP"));h.appendChild(h1);h.appendChild(el("div",{class:"sub",style:"margin:0"},"แอปสมัครสมาชิก · สำหรับเครื่องปั้ม"));lg.appendChild(h);A.appendChild(lg);
+  var lg=el("div",{class:"logo"});lg.appendChild(el("i",null,"VIP"));var h=el("div");var h1=el("h1");h1.appendChild(el("b",null,"VIP"));h1.appendChild(document.createTextNode(" OASIS PARK"));h.appendChild(h1);h.appendChild(el("div",{class:"sub",style:"margin:0"},"แอปสมัครสมาชิก · สำหรับเครื่องปั้ม"));lg.appendChild(h);A.appendChild(lg);
   if(msg)A.appendChild(el("p",{class:"bad"},msg));
   A.appendChild(el("p",{class:"hint"},"จับคู่เครื่องครั้งแรก: ขอรหัสจับคู่ 8 ตัวจากสปูน (แอป OASIS VIP → เครื่องที่ใช้แอปสมัคร VIP → เพิ่มเครื่อง) แล้วพิมพ์ด้านล่าง · รหัสใช้ได้ครั้งเดียว ภายใน 10 นาที"));
   var i=el("input",{id:"code",placeholder:"XXXX-XXXX",maxlength:"9",autocomplete:"off",autocapitalize:"characters",spellcheck:"false",inputmode:"text"});
@@ -151,7 +151,7 @@ function pairScreen(msg){
 /* ---- หน้าคิว ---- */
 function mainScreen(){
   var A=$("app");A.textContent="";
-  var h1=el("h1");h1.appendChild(document.createTextNode("OASIS "));h1.appendChild(el("b",null,"VIP"));h1.appendChild(document.createTextNode(" สมัคร"));A.appendChild(h1);
+  var h1=el("h1");h1.appendChild(el("b",null,"VIP"));h1.appendChild(document.createTextNode(" OASIS PARK"));A.appendChild(h1);
   A.appendChild(el("div",{class:"sub",id:"sub"},"กำลังโหลด…"));
   var bar=el("div",{class:"bar"}),q=el("input",{id:"q",type:"tel",inputmode:"numeric",maxlength:"4",placeholder:"🔍 เบอร์ 4 ตัวท้าย",autocomplete:"off"});q.oninput=draw;bar.appendChild(q);bar.appendChild(btn("ghost","↻ รีเฟรช",load));A.appendChild(bar);
   A.appendChild(el("div",{id:"list"}));
