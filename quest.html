@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FUEL QUEST · OASIS PARK</title>
-<meta name="description" content="เลื่อนยอดเติมน้ำมัน ดูว่าได้ของแถมอะไรบ้างที่ปั๊ม OASIS PARK บางจาก เขาย้อย และเสื้อคอลเลกชันแรกสำหรับสมาชิก VIP">
+<meta name="description" content="เลื่อนยอดเติมน้ำมัน ดูว่าได้ของแถมอะไรบ้างที่ปั๊ม OASIS PARK บางจาก เขาย้อย · เสื้อ OASIS PARK หมดชั่วคราว ล็อตใหม่ภายในเดือนธันวาคม 2569">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Oasis Park">
 <meta property="og:title" content="FUEL QUEST · เติมเท่านี้ ได้อะไร? | Oasis Park">
-<meta property="og:description" content="กรอกยอดเติม ดูของแถมที่ได้ โปร 1–15 ธ.ค. 2569 และสิทธิ์รับเสื้อ OASIS PARK สำหรับสมาชิก VIP">
+<meta property="og:description" content="กรอกยอดเติม ดูของแถมที่ได้ โปร 1–15 ธ.ค. 2569 · เสื้อ OASIS PARK หมดชั่วคราว">
 <meta property="og:url" content="https://lilspoonxx.github.io/oasis-park-site/quest.html">
 <meta property="og:image" content="https://lilspoonxx.github.io/oasis-park-site/assets/img/web/quest/hero-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -218,6 +218,15 @@ main { max-width: 960px; margin: 0 auto; padding: 16px 16px 120px; overflow-x: c
 .toast { position: fixed; left: 50%; bottom: 96px; z-index: 60; transform: translate(-50%, 24px); opacity: 0; pointer-events: none; padding: 8px 16px; border-radius: 999px; background: var(--lime); color: #142400; font: italic 800 15px Prompt, sans-serif; box-shadow: 0 10px 30px rgba(183, 240, 0, .4); transition: opacity .3s var(--ease), transform .4s var(--ease); width: max-content; max-width: calc(100% - 32px); text-align: center; line-height: 1.4; border-radius: 16px; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .fine { margin: 16px 0 0; font-size: 13px; color: var(--mute); }
+
+/* 7 ธ.ค. (สปูน): ประกาศเสื้อหมดชั่วคราว */
+.ctrl .chip[hidden] { display: none; }
+.so-bar { margin: 10px 0 0; padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(183, 240, 0, .55); background: rgba(0, 0, 0, .35); font-size: 15px; line-height: 1.55; }
+.so-bar b { color: var(--lime); }
+.so-note { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 16px; border: 1px solid rgba(183, 240, 0, .55); background: rgba(0, 0, 0, .3); }
+.so-note .so-h { font: italic 800 20px Prompt, sans-serif; color: #fff; }
+.so-note p { margin: 0; font-size: 15px; line-height: 1.6; }
+.so-note p b { color: var(--lime); }
 
 /* ---------- จอไอเทมเสื้อ ---------- */
 .item-scr .grid2 { display: grid; gap: 16px; }
@@ -708,16 +717,17 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     <i class="spark" style="left:12%;bottom:30%;animation-delay:0s" aria-hidden="true"></i><i class="spark" style="left:26%;bottom:52%;animation-delay:1.4s" aria-hidden="true"></i><i class="spark" style="left:78%;bottom:40%;animation-delay:0.7s" aria-hidden="true"></i><i class="spark" style="left:88%;bottom:62%;animation-delay:2.6s" aria-hidden="true"></i><i class="spark" style="left:64%;bottom:24%;animation-delay:3.3s" aria-hidden="true"></i><i class="spark" style="left:40%;bottom:70%;animation-delay:4.1s" aria-hidden="true"></i><i class="spark" style="left:8%;bottom:66%;animation-delay:5s" aria-hidden="true"></i>
     <span class="badge">OASIS PARK · บางจาก เขาย้อย</span>
     <h1 class="logo-q" id="h-title">FUEL<b>QUEST</b></h1>
-    <p class="lead">โปร 1–15 ธ.ค. 2569 · กรอกยอดเติม ดูของแถมที่ได้ และเก็บไอเทมหายาก เสื้อ OASIS PARK</p>
+    <p class="lead">โปร 1–15 ธ.ค. 2569 · กรอกยอดเติม ดูของแถมที่ได้</p>
+    <p class="so-bar" role="status"><b>เสื้อ OASIS PARK หมดชั่วคราว</b> ล็อตใหม่เข้าภายในเดือนธันวาคม 2569 ร้านจะแจ้งวันเริ่มแจกอีกครั้งทาง LINE OA</p>
     <div class="hero-shirt">
       <img src="assets/img/web/quest/hero.webp" alt="เสื้อแขนยาว OASIS PARK ลอยเหนือแท่นเรืองแสงกลางลานปั๊มยามค่ำ" width="900" height="900">
       <span class="rar">LEGENDARY</span>
     </div>
     <ul class="menu" id="menu" role="menu" aria-label="เมนูเกม">
       <li role="none"><button role="menuitem" class="primary" data-go="s-calc"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span>เริ่มภารกิจ<small>เลื่อนยอดเติม ดูของแถมที่ได้</small></span><span class="arr" aria-hidden="true">▶</span></button></li>
-      <li role="none"><button role="menuitem" data-go="s-item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3c0 2-1.8 3-4 3S8 5 8 3z"/></svg></span><span>ไอเทม: เสื้อ OASIS PARK<small>ดูแบบเสื้อ ด้านหน้า ด้านหลัง เนื้อผ้า</small></span><span class="arr" aria-hidden="true">▶</span></button></li>
+      <li role="none"><button role="menuitem" data-go="s-item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3c0 2-1.8 3-4 3S8 5 8 3z"/></svg></span><span>ไอเทม: เสื้อ OASIS PARK<small>หมดชั่วคราว · ดูแบบเสื้อและประกาศ</small></span><span class="arr" aria-hidden="true">▶</span></button></li>
       <li role="none"><button role="menuitem" data-go="s-rule"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span>กติกา &amp; เงื่อนไข<small>เงื่อนไขและตัวอย่างการคำนวณ</small></span><span class="arr" aria-hidden="true">▶</span></button></li>
-      <li role="none"><a role="menuitem" href="register.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 7h7l-5.6 4.3L18.5 21 12 16.7 5.5 21l2.1-7.7L2 9h7z"/></svg></span><span>สมัคร VIP ฟรี<small>ปลดล็อกสิทธิ์รับเสื้อ และแต้มสะสม</small></span><span class="arr" aria-hidden="true">▶</span></a></li>
+      <li role="none"><a role="menuitem" href="register.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 7h7l-5.6 4.3L18.5 21 12 16.7 5.5 21l2.1-7.7L2 9h7z"/></svg></span><span>สมัคร VIP ฟรี<small>รับแต้มสะสมทุกลิตร</small></span><span class="arr" aria-hidden="true">▶</span></a></li>
     </ul>
     <p class="press no-js-hide" aria-hidden="true">▲▼ เลือก · ENTER ตกลง</p>
   </section>
@@ -730,6 +740,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
         <span class="period">โปรโมชั่น 1–15 ธ.ค. 2569</span>
         <h2 class="ttl" id="h-calc">เติมเท่านี้ <em>ได้อะไร?</em></h2>
         <p class="sub">เลือกน้ำมัน วิธีจ่าย แล้วใส่ยอดเติม ของแถมที่ได้จะสว่างขึ้น</p>
+        <p class="so-bar" role="status"><b>เสื้อ OASIS PARK หมดชั่วคราว</b> ร้านจะแจ้งวันแจกล็อตใหม่ทาง LINE OA</p>
       </div>
       <div class="q-art" aria-hidden="true"></div>
     </div>
@@ -751,7 +762,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
           <input type="checkbox" id="vip">
           <span class="sw" aria-hidden="true"></span>
           <svg class="crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>
-          <span><b>ฉันเป็นสมาชิก VIP</b><small>เติม 1 ลิตร ได้ 1 แต้ม · มีสิทธิ์รับเสื้อ</small></span>
+          <span><b>ฉันเป็นสมาชิก VIP</b><small>เติม 1 ลิตร ได้ 1 แต้ม</small></span>
         </label>
 
         <div class="gauge-wrap">
@@ -778,7 +789,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
             <button class="chip" data-v="1000">1,000<small>น้ำ 1 ขวด</small></button>
             <button class="chip" data-v="1200">1,200<small>แถมเพิ่ม</small></button>
             <button class="chip" data-l="100">100 ลิตร<small>คูปองอาหาร</small></button>
-            <button class="chip" data-v="6000">6,000<small>เสื้อ VIP</small></button>
+            <button class="chip" data-v="6000" hidden>6,000<small>เสื้อ VIP</small></button>
             <button class="pm" data-d="100" aria-label="เพิ่ม 100 บาท"><span class="tx">เพิ่ม 100 บาท </span>＋</button>
           </div>
           <div class="opt" id="opt" aria-live="polite"></div>
@@ -811,12 +822,14 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
         <div class="card-h"><span class="tagr">LEGENDARY</span><span class="tagv">เฉพาะสมาชิก VIP</span></div>
         <h2 class="ttl" id="h-item">เสื้อคอลเลกชันแรก <em>OASIS PARK</em></h2>
         <p class="sub" style="margin-bottom:0">เติมน้ำมันให้รถ เติมความเท่ให้คุณ</p>
+        <div class="so-note" role="status"><b class="so-h">เสื้อหมดชั่วคราว</b><p>ขอบคุณลูกค้าทุกท่านที่ให้การตอบรับเป็นอย่างดี เสื้อชุดแรกแจกครบตามจำนวนแล้ว ต้องขออภัยลูกค้าที่ตั้งใจมารับเสื้อในช่วงนี้</p><p><b>เสื้อล็อตใหม่จะเข้าภายในเดือนธันวาคม 2569</b> ร้านจะแจ้งวันเริ่มแจกอีกครั้งทาง LINE OA และหน้าเว็บนี้ · ระหว่างนี้เติมน้ำมันยังรับของแถมตามยอดได้ครบ</p></div>
         <dl class="stats">
           <div><dt>ทรง</dt><dd>แขนยาว คอกลม ขอบคอและปลายแขนสีไลม์</dd></div>
           <div><dt>สี / ลาย</dt><dd>ดำ ลายพาดไลม์นีออน ทั้งหน้าและหลัง</dd></div>
           <div><dt>โลโก้</dt><dd>หน้าอก: บางจาก และ OASIS PARK · กลางหลัง: OASIS PARK</dd></div>
           <div><dt>เนื้อผ้า</dt><dd>น้ำหนักเบา ระบายอากาศดี ซับเหงื่อ แห้งเร็ว</dd></div>
         </dl>
+        <p class="fine" style="margin:14px 0 0">เงื่อนไขด้านล่างใช้กับช่วงที่มีเสื้อแจก · ล็อตใหม่ร้านจะแจ้งวันเริ่มแจกและเงื่อนไขอีกครั้ง</p>
         <ul class="shirt-rule">
           <li><b>เติม 6,000 บาทขึ้นไป</b> ไฮดีเซล S หรือดีเซล B20</li>
           <li><b>สมาชิก VIP เท่านั้น</b> จ่ายได้ทั้งเงินสด บัตรเครดิต QR Code และ Fleet Card</li>
@@ -824,14 +837,14 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
           <li><b>เลือกรับเสื้อ 1 ตัว หรือของแถมปกติ</b> ยอดที่เหลือหลังหัก 6,000 บาท ยังได้น้ำดื่มและ M-150 ตามยอด</li>
         </ul>
         <div class="date-box">
-          <div class="d">5 ธ.ค. 2569<small>เริ่มแจกเสื้อ</small></div>
-          <div class="left" id="days">—<small>วัน</small></div>
+          <div class="d">ภายใน ธ.ค. 2569<small>เสื้อล็อตใหม่ · แจ้งวันอีกครั้ง</small></div>
+          <div class="left done" id="days">หมด<small>ชั่วคราว</small></div>
         </div>
         <div class="btns">
           <button class="btn btn-p" data-go="s-calc" style="border:0;cursor:pointer">ลองคำนวณของแถม ▶</button>
-          <a class="btn btn-o" href="register.html">สมัคร VIP ฟรี</a>
+          <a class="btn btn-o" href="https://line.me/R/ti/p/@087rhavv" target="_blank" rel="noopener">ติดตามทาง LINE OA</a>
         </div>
-        <p class="fine">วันแจกอาจเลื่อนตามการจัดส่งสินค้า · สีจริงอาจต่างจากหน้าจอเล็กน้อย</p>
+        <p class="fine">วันแจกล็อตใหม่ขึ้นกับการจัดส่งสินค้า ร้านจะยืนยันอีกครั้ง · สีจริงอาจต่างจากหน้าจอเล็กน้อย</p>
       </div>
     </div>
   </section>
@@ -852,7 +865,8 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
       <li><span class="n">6</span><span><b>เติมไม่ถึง 10,000 บาท: น้ำดื่ม 2 ขวด แลก M-150 ได้ 1 ขวด</b><span>สมาชิก VIP เติม 1 ลิตร ได้ 1 แต้ม</span></span></li>
     </ol>
 
-    <h3 class="rule-h">โปรเสื้อ OASIS PARK เริ่ม 5 ธ.ค. 2569</h3>
+    <h3 class="rule-h">โปรเสื้อ OASIS PARK · หมดชั่วคราว</h3>
+    <p class="so-bar" role="status"><b>เสื้อชุดแรกแจกครบแล้ว</b> ล็อตใหม่เข้าภายในเดือนธันวาคม 2569 ร้านจะแจ้งวันเริ่มแจกและเงื่อนไขอีกครั้ง · เงื่อนไขด้านล่างใช้กับช่วงที่มีเสื้อแจก</p>
     <ol class="quests">
       <li class="leg"><span class="n">★</span><span><b>เติมไฮดีเซล S หรือดีเซล B20 ตั้งแต่ 6,000 บาทขึ้นไป</b><span>ไม่รวมไฮพรีเมียมดีเซล · จ่ายด้วยเงินสด บัตรเครดิต QR Code หรือ Fleet Card ได้ทั้งหมด</span></span></li>
       <li class="leg"><span class="n">★</span><span><b>ต้องเป็นสมาชิก VIP เท่านั้น</b><span>ยังไม่เป็นสมาชิก สมัครฟรีได้ที่หน้าสมัคร VIP</span></span></li>
@@ -862,9 +876,9 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     <h3 class="rule-h">ตัวอย่าง</h3>
     <!-- v2.2.2: ตัวอย่างคำนวณจากราคาล่าสุดใน data/prices.js อัตโนมัติ (ข้อความด้านล่างเป็นค่าสำรองตอนไม่มี JS) -->
     <div class="ex" id="ex">
-      <div data-ex="dieselS:6000"><b>ไฮดีเซล S 6,000 บาท</b><span>ทางเลือก 1: รับน้ำดื่ม 6 ขวด และ M-150 1 ขวด</span><span>ทางเลือก 2: รับเสื้อ 1 ตัว</span></div>
-      <div data-ex="b20:8500"><b>ดีเซล B20 8,500 บาท</b><span>ทางเลือก 1: รับน้ำดื่ม 8 ขวด และ M-150 1 ขวด</span><span>ทางเลือก 2: รับเสื้อ 1 ตัว (หัก 6,000 บาท) ยอดที่เหลือ 2,500 บาท รับน้ำดื่ม 2 ขวด และ M-150 1 ขวด</span></div>
-      <div data-ex="dieselS:17000"><b>ไฮดีเซล S 17,000 บาท</b><span>ทางเลือก 1: รับน้ำดื่มหรือ M-150 รวม 17 ขวด</span><span>ทางเลือก 2: รับเสื้อ 1 ตัว (หัก 6,000 บาท) ยอดที่เหลือ 11,000 บาท รับน้ำดื่มหรือ M-150 รวม 11 ขวด</span></div>
+      <div data-ex="dieselS:6000"><b>ไฮดีเซล S 6,000 บาท</b><span>ทางเลือก 1: รับน้ำดื่ม 6 ขวด และ M-150 1 ขวด</span><span>ทางเลือก 2 (รับเสื้อ): เสื้อหมดชั่วคราว</span></div>
+      <div data-ex="b20:8500"><b>ดีเซล B20 8,500 บาท</b><span>ทางเลือก 1: รับน้ำดื่ม 8 ขวด และ M-150 1 ขวด</span><span>ทางเลือก 2 (รับเสื้อ): เสื้อหมดชั่วคราว</span></div>
+      <div data-ex="dieselS:17000"><b>ไฮดีเซล S 17,000 บาท</b><span>ทางเลือก 1: รับน้ำดื่มหรือ M-150 รวม 17 ขวด</span><span>ทางเลือก 2 (รับเสื้อ): เสื้อหมดชั่วคราว</span></div>
       <p class="fine" style="margin:0" id="ex-note">ตัวอย่างคิดจากราคาหน้าปั๊มล่าสุด จ่ายเงินสด · ทุกตัวอย่างเติมเกิน 100 ลิตร รับคูปองอาหารด้วย</p>
     </div>
     <div class="btns">
@@ -900,7 +914,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
        เลือกเสื้อ → หัก 6,000 บาท ยอดที่เหลือคิดเหมือนบิลปกติ: น้ำทุก 1,000 · ครบ 1,200 ได้ M-150/เบอร์รี่ (สปูน 2 ธ.ค. แทน "ไม่มีของ 1,200" เดิม) · ครบ 10,000 เลือกน้ำ/M-150 */
   var R = {
     waterPer: 1000, bonusMin: 1200, choiceMin: 10000, couponLiters: 100, maxLiters: 1000,
-    shirt: { baht: 6000, fuels: ['dieselS', 'b20'], date: '2026-12-05' },
+    shirt: { baht: 6000, fuels: ['dieselS', 'b20'], date: '2026-12-05', soldOut: true },   // soldOut (สปูน 7 ธ.ค.): เสื้อหมด → ปิดทางเลือก 2 ทุกกรณี · ล็อตใหม่มาให้เปลี่ยนเป็น false
     end: '2026-12-15'   // วันสุดท้ายของโปร · เลยวันนี้แอปหยุดคิดของแถมทั้งหมด + ขึ้นเตือน (สปูน 3 ธ.ค.) จนกว่าจะอัปเดตกติกาใหม่
   };
   var DEBUG = /[?&]debug=1/.test(location.search);
@@ -963,8 +977,10 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
   /* ---------- นับวันถึงวันแจกเสื้อ ---------- */
   var shirtStart = new Date(R.shirt.date + 'T00:00:00+07:00').getTime();
   var left = Math.ceil((shirtStart - Date.now()) / 864e5);
-  if (left > 0) $('days').innerHTML = left + '<small>วัน</small>';
+  if (R.shirt.soldOut) { $('days').classList.add('done'); $('days').innerHTML = 'หมด<small>ชั่วคราว</small>'; }
+  else if (left > 0) $('days').innerHTML = left + '<small>วัน</small>';
   else { $('days').classList.add('done'); $('days').innerHTML = '✓<small>เริ่มแจกแล้ว</small>'; }
+  if (!R.shirt.soldOut) { var c6 = document.querySelector('.chip[data-v="6000"]'); if (c6) c6.hidden = false; }   // 7 ธ.ค.: ปุ่มลัด 6,000 (เสื้อ VIP) ซ่อนใน HTML · โชว์เฉพาะตอนมีเสื้อ
   var shirtSoon = function () { return now() < shirtStart; };   // ก่อน 5 ธ.ค. ยังรับเสื้อไม่ได้ (3 ธ.ค.: แอปไม่ให้ทางเลือกเสื้อเลย กันแจกก่อนวัน)
 
   /* ---------- แกลเลอรีเสื้อ ---------- */
@@ -993,7 +1009,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
     b.type = 'button'; b.className = 'fuel'; b.setAttribute('role', 'radio'); b.dataset.id = f.id;
     b.style.setProperty('--c', COLORS[f.id] || '#B7F000');
     b.innerHTML = '<i></i><span>' + (SHORT[f.id] || f.name) + '<small>' + f.price.toFixed(2) + ' บาท/ลิตร</small></span>' +
-      (R.shirt.fuels.indexOf(f.id) >= 0 ? '<em class="sh" title="ร่วมโปรเสื้อ">เสื้อ</em>' : '');
+      (R.shirt.fuels.indexOf(f.id) >= 0 && !R.shirt.soldOut ? '<em class="sh" title="ร่วมโปรเสื้อ">เสื้อ</em>' : '');   // 7 ธ.ค.: เสื้อหมด ไม่ติดป้าย
     b.addEventListener('click', function () { state.fuel = f.id; render(); });
     box.appendChild(b);
   });
@@ -1153,6 +1169,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
       lock: 'ปลดล็อกที่ 100 ลิตร' + (fuel ? ' (ประมาณ ' + fmt(Math.ceil(R.couponLiters * fuel.price)) + ' บาท)' : ''), at: fuel ? R.couponLiters * fuel.price : null };
   }
   function shirtStatus(fuel, amt) {   // เกณฑ์เป็นยอดบาท (สปูน 2 ธ.ค.: 6,000 บาท แทน 150 ลิตร)
+    if (R.shirt.soldOut) return { ok: false, why: 'เสื้อหมดชั่วคราว' };   // 7 ธ.ค.: ไม่มีทางเลือกเสื้อ ไม่ชวนเติมเพื่อเสื้อ
     var okFuel = fuel && R.shirt.fuels.indexOf(fuel.id) >= 0;
     var need = R.shirt.baht;
     if (!okFuel) return { ok: false, why: 'เฉพาะไฮดีเซล S และดีเซล B20' };
@@ -1382,7 +1399,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
       $('loot-title').textContent = 'เลือกของรางวัล';
       $('cnt').textContent = '2 ทางเลือก';
     } else {
-      var lockShirt = { key: 'shirt', on: false, legend: true, name: 'เสื้อ OASIS PARK', desc: 'โปรเสื้อเริ่ม 5 ธ.ค. 2569 · เฉพาะสมาชิก VIP · 1 ตัวต่อคนต่อวัน',
+      var lockShirt = { key: 'shirt', on: false, legend: true, name: 'เสื้อ OASIS PARK', desc: R.shirt.soldOut ? 'หมดชั่วคราว · ล็อตใหม่เข้าภายใน ธ.ค. 2569 ร้านจะแจ้งวันอีกครั้ง' : 'โปรเสื้อเริ่ม 5 ธ.ค. 2569 · เฉพาะสมาชิก VIP · 1 ตัวต่อคนต่อวัน',
         pic: '<img src="assets/img/web/quest/shirt.webp" alt="" loading="lazy">', lock: sh.why };
       html = '<ul class="loot">' + cards(normal) + card(lockShirt) + '</ul>';
       onList = normal;
@@ -1416,11 +1433,11 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
         (ptRows.length ? '<ul class="pt-list">' + ptRows.map(function (r) {
           return '<li><i style="--c:' + r.c + '"></i><span class="pn">' + r.n + '</span><span class="pl">' + fmt(Math.round(r.lit * 100) / 100) + ' ลิตร</span><span class="pp">' + fmt(r.p) + ' แต้ม</span></li>';
         }).join('') + '</ul>' : '')
-      : '<span>ยังไม่เป็น VIP? <a href="register.html">สมัครฟรี</a> รับแต้มทุกลิตร และสิทธิ์รับเสื้อ</span>';
+      : '<span>ยังไม่เป็น VIP? <a href="register.html">สมัครฟรี</a> รับแต้มทุกลิตร</span>';
 
     // ขีดบอกจุดปลดล็อกบนแถบ
     var stops = [1000, 1200, 10000];
-    if (fuel) { stops.push(R.couponLiters * fuel.price); if (R.shirt.fuels.indexOf(fuel.id) >= 0) stops.push(R.shirt.baht); }
+    if (fuel) { stops.push(R.couponLiters * fuel.price); if (R.shirt.fuels.indexOf(fuel.id) >= 0 && !R.shirt.soldOut) stops.push(R.shirt.baht); }
     $('marks').innerHTML = stops.filter(function (v) { return v <= +range.max; }).map(function (v) {
       return '<i class="' + (state.amt >= v ? 'hit' : '') + '" style="left:' + (v / +range.max * 100) + '%"></i>';
     }).join('');
@@ -1465,7 +1482,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
         warns.push('⚠ ' + who + 'ใกล้ 100 ลิตร · คูปองอาหาร ให้ดูลิตรจริงที่หน้าตู้จ่าย (ถึง 100.00 ลิตรถึงได้)');
       if (l.byLit) {
         var lo = l.amt * 0.97, hi = l.amt * 1.03, gates = [R.bonusMin, R.choiceMin];
-        if (R.shirt.fuels.indexOf(l.f.id) >= 0 && state.vip) gates.push(R.shirt.baht, R.shirt.baht + R.bonusMin, R.shirt.baht + R.choiceMin);
+        if (R.shirt.fuels.indexOf(l.f.id) >= 0 && state.vip && !R.shirt.soldOut) gates.push(R.shirt.baht, R.shirt.baht + R.bonusMin, R.shirt.baht + R.choiceMin);
         if (Math.ceil(lo / R.waterPer - 1e-9) * R.waterPer <= hi + 1e-9 || gates.some(function (g) { return lo <= g + 1e-9 && hi + 1e-9 >= g; }))
           warns.push('⚠ ' + who + 'ยอดบาทใกล้เกณฑ์ · ดูยอดเงินจริงที่หน้าตู้ ' + (l.cur ? 'แล้วกรอกช่องบาทแทนลิตร' : 'แล้วกด ✕ ลบรายการนี้ในบิล กรอกใหม่เป็นยอดบาท'));
       }
@@ -1509,7 +1526,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
           rem = Math.round((amt - cut) * 100) / 100, n = exLoot(fuel, amt, true), r = exLoot(fuel, rem, true);
       el.innerHTML = '<b>' + (SHORT[fuel.id] || fuel.name) + ' ' + baht(amt) + ' บาท · ประมาณ ' + fmt(L) + ' ลิตร</b>' +
         '<span>ทางเลือก 1: ' + (n ? 'รับ' + n : 'ไม่มีของแถม') + '</span>' +
-        '<span>ทางเลือก 2: รับเสื้อ 1 ตัว' + (rem > 0 ? ' (หัก ' + baht(cut) + ' บาท) ยอดที่เหลือ ' + baht(rem) + ' บาท' + (r ? ' รับ' + r : ' ยังไม่ครบ 1,000 บาท') : '') + '</span>';
+        (R.shirt.soldOut ? '<span>ทางเลือก 2 (รับเสื้อ): เสื้อหมดชั่วคราว</span>' : '<span>ทางเลือก 2: รับเสื้อ 1 ตัว' + (rem > 0 ? ' (หัก ' + baht(cut) + ' บาท) ยอดที่เหลือ ' + baht(rem) + ' บาท' + (r ? ' รับ' + r : ' ยังไม่ครบ 1,000 บาท') : '') + '</span>');
     });
     if (used.length) $('ex-note').textContent = 'ตัวอย่างคิดจากราคา' + used.map(function (f) { return (SHORT[f.id] || f.name) + ' ' + f.price.toFixed(2) + ' บาท'; }).join(' และ ') +
       ' ต่อลิตร จ่ายเงินสด · ทุกตัวอย่างเติมเกิน 100 ลิตร รับคูปองอาหารด้วย';
