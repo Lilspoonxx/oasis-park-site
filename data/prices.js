@@ -1,8 +1,8 @@
 /* สร้างโดย scripts/update_prices.py - อย่าแก้มือ (สำเนาของ prices.json ให้เปิดไฟล์ตรงได้โดยไม่ต้อง fetch) */
 window.FUEL_PRICES_BUNDLE = {
-  "updated": "2026-12-11T22:24+07:00",
+  "updated": "2026-12-12T05:04+07:00",
   "effective": {
-    "date": "2026-12-03",
+    "date": "2026-12-12",
     "time": "05:00"
   },
   "announced": {
@@ -141,11 +141,11 @@ window.FUEL_PRICES_BUNDLE = {
       "id": "b20",
       "name": "Diesel B20",
       "category": "diesel",
-      "price": 33.03,
-      "previousPrice": 33.63,
+      "price": 32.33,
+      "previousPrice": 33.03,
       "tomorrowPrice": 32.33,
-      "effectiveDate": "2026-11-25",
-      "previousEffectiveDate": "2026-11-11",
+      "effectiveDate": "2026-12-12",
+      "previousEffectiveDate": "2026-11-25",
       "history": [
         {
           "date": "2026-11-11",
@@ -154,6 +154,10 @@ window.FUEL_PRICES_BUNDLE = {
         {
           "date": "2026-11-25",
           "price": 33.03
+        },
+        {
+          "date": "2026-12-12",
+          "price": 32.33
         }
       ],
       "offset": 0.13
@@ -162,11 +166,11 @@ window.FUEL_PRICES_BUNDLE = {
       "id": "dieselS",
       "name": "Hi Diesel S",
       "category": "diesel",
-      "price": 39.47,
-      "previousPrice": 40.07,
+      "price": 38.77,
+      "previousPrice": 39.47,
       "tomorrowPrice": 38.77,
-      "effectiveDate": "2026-11-25",
-      "previousEffectiveDate": "2026-11-20",
+      "effectiveDate": "2026-12-12",
+      "previousEffectiveDate": "2026-11-25",
       "history": [
         {
           "date": "2026-11-06",
@@ -187,6 +191,10 @@ window.FUEL_PRICES_BUNDLE = {
         {
           "date": "2026-11-25",
           "price": 39.47
+        },
+        {
+          "date": "2026-12-12",
+          "price": 38.77
         }
       ],
       "offset": 0.13
@@ -209,9 +217,5 @@ window.FUEL_PRICES_BUNDLE = {
       "offset": 0.13
     }
   ],
-  "upcoming": {
-    "date": "2026-12-12",
-    "time": "05:00"
-  },
-  "checked": "2026-12-12T03:44+07:00"
+  "checked": "2026-12-12T05:04+07:00"
 };
