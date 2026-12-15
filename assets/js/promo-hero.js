@@ -25,18 +25,18 @@
   /* ---------- 1) ของแถม: เลื่อนยอดเติม → เห็นของที่ได้ ---------- */
   OP.items.hxGift = {
     custom: true, title: 'ของแถมตามยอดเติม',
-    html: head(0, 'โปร 1–31 ธ.ค. 2569', 'เติมเท่าไหร่ ได้อะไร?', 'ลองเลื่อนยอดเติม ดูของแถมที่ได้') +
+    html: head(0, 'โปรโมชั่น 1–31 ธ.ค. 2569', 'เติมเท่าไหร่ ได้อะไร?', 'เติมทุก 1,000 บาท รับน้ำดื่ม 1 ขวด') +
       '<div class="hxc">' +
       '<div class="hxc-fuel" role="radiogroup" aria-label="ชนิดน้ำมัน"><button type="button" role="radio" aria-checked="true" data-f="d">ดีเซล</button><button type="button" role="radio" aria-checked="false" data-f="g">แก๊สโซฮอล์</button></div>' +
       '<label class="hxc-amt"><span>ยอดเติม</span><output>1,200</output><span>บาท</span></label>' +
       '<input class="hxc-range" type="range" min="500" max="15000" step="100" value="1200" aria-label="ยอดเติม (บาท)">' +
       '<div class="hxc-quick">' + [1000, 1200, 3000, 10000].map(function (v) { return '<button type="button" data-v="' + v + '">' + n(v) + '</button>'; }).join('') + '</div>' +
       '<div class="hxc-out" aria-live="polite"></div>' +
-      '<p class="hxc-tip">ตัวอย่างบิลเดียว น้ำมันชนิดเดียว · จ่าย Fleet Card ไม่ได้ของครบ 1,200 บาท</p>' +
+      '<p class="hxc-tip">ตัวอย่างบิลเดียว น้ำมันชนิดเดียว · จ่าย Fleet Card ไม่ได้ของแถมที่ยอด 1,200 บาท</p>' +
       '</div>' +
-      '<div class="hxm-plus"><img src="' + IMG + 'promo/freebie-rice-coupon.webp" alt="" loading="lazy"><div><b>เติม 100 ลิตรขึ้นไป</b><span>รับคูปองอาหารฟรี 1 ใบต่อคน · ศูนย์อาหารเปิด 07.00–15.00 น.</span></div></div>' +
-      '<div class="hx-acts"><a class="btn btn-primary" href="quest.html">คำนวณยอดจริง FUEL QUEST</a><button type="button" class="btn btn-outline" data-hx-go="terms">เงื่อนไขทั้งหมด</button></div>' +
-      foot('โปรโมชั่นอาจเปลี่ยนแปลงได้โดยไม่ต้องแจ้งล่วงหน้า'),
+      '<div class="hxm-plus"><img src="' + IMG + 'promo/freebie-rice-coupon.webp" alt="" loading="lazy"><div><b>เติม 100 ลิตรขึ้นไป</b><span>รับคูปองอาหารคนละ 1 ใบ ใช้ที่ศูนย์อาหาร 07.00–15.00 น.</span></div></div>' +
+      '<div class="hx-acts"><a class="btn btn-primary" href="quest.html">คำนวณของแถมหลายบิลใน FUEL QUEST</a><button type="button" class="btn btn-outline" data-hx-go="terms">อ่านเงื่อนไขโปรโมชั่น</button></div>' +
+      foot('สงสัยเรื่องของแถม'),
     onOpen: function (d) {
       var fuel = 'd', range = d.querySelector('.hxc-range'), out = d.querySelector('.hxc-out'), amt = d.querySelector('.hxc-amt output');
       function item(img, label, qty, unit) {
@@ -47,14 +47,14 @@
         amt.textContent = n(a);
         range.style.setProperty('--p', ((a - 500) / 145) + '%');
         if (a >= 10000) {
-          h = item('freebie-water-x2.webp', 'น้ำดื่ม หรือ M-150 แบ่งได้ตามใจ', k, 'ขวด');
+          h = item('freebie-water-x2.webp', 'น้ำดื่มหรือ M-150 แบ่งได้ตามใจ', k, 'ขวด');
         } else {
           if (k > 0) h += item('freebie-water.webp', 'น้ำดื่ม 1.5 ลิตร', k, 'ขวด');
           if (a >= 1200) h += item('freebie-drinks.webp', fuel === 'd' ? 'M-150' : 'เบอร์รี่', 1, fuel === 'd' ? 'ขวด' : 'กล่อง');
         }
         out.innerHTML = h ? '<span class="hxc-get">ได้รับ</span><div class="hxc-items">' + h + '</div>' +
             (a < 10000 && k >= 2 ? '<p class="hxc-swap">น้ำดื่ม 2 ขวด แลกเป็น M-150 ได้ 1 ขวด</p>' : '') +
-            (a < 10000 ? '<p class="hxc-next">เติมถึง 10,000 บาท เลือกรับน้ำหรือ M-150 ได้ทุก 1,000 บาท</p>' : '')
+            (a < 10000 ? '<p class="hxc-next">ตั้งแต่ 10,000 บาท ทุก 1,000 บาทเลือกน้ำดื่มหรือ M-150 ได้</p>' : '')
           : '<p class="hxc-next">เติมครบ 1,000 บาท เริ่มรับน้ำดื่ม 1 ขวด</p>';
       }
       range.addEventListener('input', render);
@@ -74,12 +74,12 @@
   OP.items.hxShirt = {
     custom: true, title: 'เสื้อ OASIS PARK',
     html: head(1, 'เฉพาะสมาชิก VIP', 'เสื้อ OASIS PARK', 'คอลเลกชันแรก แขนยาว สีดำ ลายไลม์นีออน') +
-      '<div class="hxm-status"><b>หมดชั่วคราว</b><span>ล็อตใหม่เข้าภายในเดือนธันวาคม 2569 · ร้านจะแจ้งวันแจกทาง LINE OA</span></div>' +
+      '<div class="hxm-status"><b>หมดชั่วคราว</b><span>ล็อตใหม่ภายใน ธ.ค. 2569 ยังไม่กำหนดวัน</span></div>' +
       '<div class="hxm-pics"><img src="' + IMG + 'shirt/shirt-front.jpg" alt="เสื้อด้านหน้า" loading="lazy"><img src="' + IMG + 'shirt/shirt-back.jpg" alt="เสื้อด้านหลัง" loading="lazy"></div>' +
-      '<h4 class="hxm-h">รับเสื้อยังไง (ช่วงที่มีเสื้อแจก)</h4>' +
-      steps(['เป็น<b>สมาชิก VIP</b> (สมัครฟรี)', 'เติม<b>ไฮดีเซล S หรือดีเซล B20 ตั้งแต่ 6,000 บาท</b>', 'เลือกรับ<b>เสื้อ 1 ตัว</b> แทนของแถมของ 6,000 บาทแรก ยอดที่เหลือรับของแถมตามปกติ']) +
+      '<h4 class="hxm-h">วิธีรับเมื่อมีเสื้อ</h4>' +
+      steps(['เป็น<b>สมาชิก VIP</b> (สมัครฟรี)', 'เติม<b>ไฮดีเซล S หรือดีเซล B20 ตั้งแต่ 6,000 บาท</b>', 'ใช้ยอด 6,000 บาทแรกเลือกรับ<b>เสื้อ 1 ตัว</b> แทนน้ำดื่มหรือ M-150 ยอดที่เหลือคิดเป็นบิลปกติ']) +
       '<div class="hx-acts"><a class="btn btn-primary" href="register.html">สมัคร VIP ไว้ก่อน</a><a class="btn btn-outline" href="#jersey" data-hx-jump>ดูเสื้อทุกมุม</a></div>' +
-      foot('วันแจกล็อตใหม่ขึ้นกับการจัดส่งสินค้า ร้านจะยืนยันอีกครั้ง')
+      foot('สอบถามเรื่องเสื้อ')
   };
 
   /* ---------- 3) สมาชิก VIP: สมัครฟรี ได้อะไร ---------- */
@@ -88,27 +88,27 @@
     html: head(2, 'สมาชิก VIP', 'สมาชิก VIP OASIS PARK', 'สมัครฟรี ไม่ต้องพกบัตร สิทธิ์อยู่ใน LINE OA') +
       '<h4 class="hxm-h">เป็นสมาชิกแล้วได้อะไร</h4>' +
       '<div class="hxm-tiles">' +
-      '<button type="button" data-hx-go="hxPoints"><b>1 ลิตร = 1 แต้ม</b><span>สะสมแลกของรางวัล</span><i aria-hidden="true">›</i></button>' +
-      '<div><b>ชวนเพื่อน +100</b><span>ได้แต้มทั้งคู่ คนละ 100 แต้ม</span></div>' +
-      '<button type="button" data-hx-go="hxShirt"><b>สิทธิ์รับเสื้อ</b><span>เสื้อ OASIS PARK เฉพาะ VIP</span><i aria-hidden="true">›</i></button>' +
+      '<button type="button" data-hx-go="hxPoints"><b>1 ลิตร ได้ 1 แต้ม</b><span>สะสมแลกของรางวัล</span><i aria-hidden="true">›</i></button>' +
+      '<div><b>ชวนเพื่อนรับแต้ม</b><span>ได้คนละ 100 แต้ม</span></div>' +
+      '<button type="button" data-hx-go="hxShirt"><b>สิทธิ์รับเสื้อ</b><span>ดูสถานะและวิธีรับเสื้อ</span><i aria-hidden="true">›</i></button>' +
       '</div>' +
       '<h4 class="hxm-h">สมัครได้ 2 ทาง</h4>' +
-      '<div class="hxm-ways"><div><b>ที่ปั๊ม</b><span>แจ้งพนักงานตอนมาเติมน้ำมัน</span></div><div><b>ออนไลน์</b><span>กรอกฟอร์มสั้นๆ ในมือถือ</span></div></div>' +
+      '<div class="hxm-ways"><div><b>ที่ปั๊ม</b><span>แจ้งพนักงานตอนมาเติมน้ำมัน</span></div><div><b>ออนไลน์</b><span>กรอกใบสมัครบนมือถือ</span></div></div>' +
       '<div class="hx-acts"><a class="btn btn-primary" href="register.html">สมัคร VIP ออนไลน์</a><a class="btn btn-outline" href="vip.html">ดูสิทธิ์ทั้งหมด</a></div>' +
-      foot('ไม่มีค่าสมัคร ไม่มีค่าธรรมเนียมรายปี')
+      foot('ไม่มีค่าธรรมเนียมรายปี')
   };
 
   /* ---------- 4) แต้มสะสม: เติมกี่ลิตร ได้กี่แต้ม + ใช้แต้มยังไง ---------- */
   OP.items.hxPoints = {
     custom: true, title: 'แต้มสะสม VIP',
-    html: head(3, 'สมาชิก VIP', 'สะสมแต้มทุกลิตร', 'เติม 1 ลิตร ได้ 1 แต้ม ไม่มีวันหมดอายุ') +
+    html: head(3, 'สมาชิก VIP', 'สะสมแต้มทุกลิตร', 'เติม 1 ลิตร ได้ 1 แต้ม และแต้มไม่มีวันหมดอายุ') +
       '<div class="hxc hxp"><label class="hxc-amt"><span>เติม</span><output>40</output><span>ลิตร</span></label>' +
       '<input class="hxc-range" type="range" min="10" max="200" step="5" value="40" aria-label="จำนวนลิตรที่เติม">' +
       '<p class="hxp-out" aria-live="polite">ได้ <b>40</b> แต้ม</p></div>' +
       '<h4 class="hxm-h">ใช้แต้มยังไง</h4>' +
-      steps(['เติมน้ำมันที่ Oasis Park ทุกลิตรเป็นแต้ม', 'เช็กแต้มที่เมนู <b>«ข้อมูลบัตร»</b> ใน LINE OA', 'แลกรางวัลที่เมนู <b>«ของรางวัล»</b> ใน LINE OA']) +
-      '<div class="hx-acts"><a class="btn btn-primary" href="' + LINE + '" target="_blank" rel="noopener">เปิด LINE OA ดูรางวัล</a><a class="btn btn-outline" href="register.html">ยังไม่เป็นสมาชิก? สมัครฟรี</a></div>' +
-      foot('รายการรางวัลและแต้มที่ใช้ ยึดตามข้อมูลใน LINE OA'),
+      steps(['เปิด LINE ของ Oasis Park', 'ดูแต้มของคุณที่เมนู <b>«ข้อมูลบัตร»</b>', 'เลือกของที่จะแลกที่เมนู <b>«ของรางวัล»</b>']) +
+      '<div class="hx-acts"><a class="btn btn-primary" href="' + LINE + '" target="_blank" rel="noopener">เปิด LINE ดูของรางวัล</a><a class="btn btn-outline" href="register.html">ยังไม่เป็นสมาชิก? สมัครฟรี</a></div>' +
+      foot('สอบถามเรื่องแต้ม'),
     onOpen: function (d) {
       var r = d.querySelector('.hxc-range'), o = d.querySelector('.hxc-amt output'), p = d.querySelector('.hxp-out b');
       function render() { o.textContent = r.value; p.textContent = r.value; r.style.setProperty('--p', ((r.value - 10) / 1.9) + '%'); }
