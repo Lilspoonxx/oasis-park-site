@@ -118,7 +118,7 @@
     strip.addEventListener('click', function (e) {
       var col = e.target.closest('.hx-col');
       // v2.10.1 (เวก้าตรวจ): ดูชนิดของคลิกนี้เอง · คีย์บอร์ด/โปรแกรมอ่านจอ (pointerType ว่าง) เปิดทันที ไม่ต้องกด 2 ครั้ง
-      var touch = e.pointerType !== undefined ? e.pointerType === 'touch' : (lastType === 'touch' && Date.now() - lastT < 800);
+      var touch = e.pointerType !== undefined ? e.pointerType === 'touch' : (e.detail !== 0 && lastType === 'touch' && Date.now() - lastT < 800);   // detail 0 = คีย์บอร์ด (เบราว์เซอร์เก่าไม่มี pointerType)
       if (!col || !touch || col.classList.contains('on')) return;
       e.preventDefault(); e.stopPropagation();          // กันตัวเปิดหน้าต่างกลางใน main.js
       strip.querySelectorAll('.hx-col.on').forEach(function (c) { c.classList.remove('on'); });
