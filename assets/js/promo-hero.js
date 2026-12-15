@@ -102,18 +102,11 @@
   OP.items.hxPoints = {
     custom: true, title: 'เติมกี่ลิตร ได้กี่แต้ม?',
     html: head(3, 'สมาชิก VIP', 'เติมกี่ลิตร ได้กี่แต้ม?', 'เติม 1 ลิตร ได้ 1 แต้ม เก็บไว้แลกของรางวัลได้ แต้มไม่มีวันหมดอายุ') +
-      '<div class="hxc hxp"><label class="hxc-amt"><span>ลองเติม</span><output>40</output><span>ลิตร</span></label>' +
-      '<input class="hxc-range" type="range" min="10" max="200" step="5" value="40" aria-label="จำนวนลิตรที่เติม">' +
-      '<p class="hxp-out" aria-live="polite">รอบนี้สะสมได้ <b>40</b> แต้ม</p></div>' +
+      '<div class="hxr"></div>' +   /* ของรางวัลแลกแต้ม: promo-rewards.js เติมเนื้อหา */
       '<h4 class="hxm-h">เช็กแต้มและแลกของรางวัลใน LINE</h4>' +
       steps(['เปิด LINE OA ของ Oasis Park', 'ดูแต้มของคุณที่เมนู <b>«ข้อมูลบัตร»</b>', 'เข้าเมนู <b>«ของรางวัล»</b> แล้วเลือกของที่อยากแลก']) +
       '<div class="hx-acts"><a class="btn btn-primary" href="' + LINE + '" target="_blank" rel="noopener">เปิด LINE ของ Oasis Park</a><a class="btn btn-outline" href="register.html">ยังไม่เป็นสมาชิก? สมัครฟรี</a></div>' +
-      foot('สอบถามเรื่องแต้ม'),
-    onOpen: function (d) {
-      var r = d.querySelector('.hxc-range'), o = d.querySelector('.hxc-amt output'), p = d.querySelector('.hxp-out b');
-      function render() { o.textContent = r.value; p.textContent = r.value; r.style.setProperty('--p', ((r.value - 10) / 1.9) + '%'); }
-      r.addEventListener('input', render); render();
-    }
+      foot('สอบถามเรื่องแต้ม')
   };
 
   // จิ้มนิ้วครั้งแรก = ขยายช่องนั้นก่อน (เหมือนเอาเมาส์ชี้) · จิ้มซ้ำช่องเดิม = เปิดรายละเอียด
