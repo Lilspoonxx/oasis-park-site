@@ -18,16 +18,17 @@
   ].map(function (r, i) { return { name: r[0], pts: r[1], img: 'r' + (i < 9 ? '0' : '') + (i + 1) + '.webp' }; })
    .reverse();                            // แสดงจากแต้มน้อย → มาก (ของที่ถึงง่ายมาก่อน)
 
-  var TXT = {                             // ← คำพูดเวก้า
-    head: 'แต้มแลกอะไรได้บ้าง?',
-    sub: 'แตะของที่อยากได้ ดูว่าต้องเติมอีกกี่ลิตร',
+  var TXT = {                             // ← คำพูดเวก้า (vega-rewards d01)
+    head: 'เล็งของรางวัลชิ้นไหนดี?',
+    sub: 'ปัดดูของรางวัล แล้วแตะชิ้นที่อยากแลก',
     tabs: ['ทั้งหมด', 'ไม่ถึง 10,000', '10,000–50,000', '50,000 ขึ้นไป'],
     have: 'ตอนนี้มีแต้ม',
     need: 'เติมอีกประมาณ',
+    same: 'เทียบกับการเติมประมาณ',   // ยังไม่ได้ใส่แต้มที่มี (คำเวก้า)
     unit: 'ลิตร',
-    ready: 'แต้มพอแลกแล้ว',
-    friend: 'ชวนเพื่อนสมัคร ได้คนละ 100 แต้ม',
-    note: 'รายการและแต้มตามเมนู «ของรางวัล» ใน LINE OA'
+    ready: 'แต้มถึงสำหรับชิ้นนี้แล้ว',
+    friend: 'ชวนเพื่อนได้คนละ 100 แต้ม',
+    note: 'รายการและแต้มที่ใช้แลกให้ยึดตามเมนู «ของรางวัล» ใน LINE OA'
   };
   var RANGES = [[0, Infinity], [0, 9999], [10000, 50000], [50001, Infinity]];
 
@@ -77,7 +78,8 @@
       bar.style.width = pct + '%';
       if (left === 0) { res.className = 'hxr-res done'; res.textContent = TXT.ready; cancelAnimationFrame(raf); shown = 0; }
       else {
-        if (!res.querySelector('b')) { res.className = 'hxr-res'; res.innerHTML = TXT.need + ' <b>0</b> ' + TXT.unit; }
+        var lead = have > 0 ? TXT.need : TXT.same;
+        if (!res.querySelector('b') || res.getAttribute('data-l') !== lead) { res.className = 'hxr-res'; res.setAttribute('data-l', lead); res.innerHTML = lead + ' <b>' + n(shown) + '</b> ' + TXT.unit; }
         count(left);
       }
       if (pop && !reduce) { var p = box.querySelector('.hxr-pick'); p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); }
