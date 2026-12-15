@@ -1,0 +1,192 @@
+/* รูปหัวหน้าโปรโมชั่น (ลูน่า d04 · 16 ธ.ค. 2569 · สปูนสั่ง "ทุกอย่างเท่ากัน จนกว่าจะชี้/จิ้มแล้วขยาย")
+   ภาพเดียว 1600×900 ของ 4 ชิ้นอยู่คอลัมน์ละ 1/4 → ตัดเป็น 4 ปุ่มด้วย background-position
+   ตอนปกติชิดกันเห็นเป็นภาพเดียว · ชี้/โฟกัส/จิ้ม → ช่องนั้นขยายลอยขึ้น ช่องอื่นหรี่ลง */
+.hx-head { gap: 6px; }
+.hx-head h1 { margin: 0; }
+.hx-sub { margin: 0; font-size: 17px; color: rgba(255, 255, 255, .88); }
+.hx-stage { width: min(1000px, 100%); }
+.hx-strip {
+  --img: url('../img/web/pages/promo-hero-equal.webp');
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-radius: 26px; border: 2px solid rgba(223, 255, 69, .85); background: #04261A;
+  box-shadow: 0 0 44px -6px rgba(183, 240, 0, .6), 0 34px 70px -24px rgba(0, 0, 0, .8);
+}
+.hx-col {
+  position: relative; aspect-ratio: 400 / 522; padding: 0; border: 0; margin: 0; cursor: pointer; color: #fff; font: inherit;
+  background: #04261A; -webkit-tap-highlight-color: transparent;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1.15), filter .3s, box-shadow .3s, border-radius .3s;
+  transform-origin: 50% 60%;
+}
+.hx-col:first-child { border-radius: 24px 0 0 24px; }
+.hx-col:last-child { border-radius: 0 24px 24px 0; }
+.hx-img {
+  position: absolute; inset: 0; border-radius: inherit; overflow: hidden;
+  /* ภาพกว้าง 4 เท่าของช่อง · แนวตั้งเห็นช่วง 28%–86% ของภาพ (522 จาก 900 · ของอยู่ 34–79%) */
+  background: var(--img) no-repeat; background-size: 400% auto;
+  background-position: calc(var(--c) * 33.3333%) 66.7%;
+}
+.hx-tag {
+  position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; white-space: nowrap;
+  padding: 6px 14px; border-radius: 999px;
+  background: rgba(4, 38, 26, .88); border: 1px solid rgba(223, 255, 69, .7); box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .7);
+  font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 15px; line-height: 1.15;
+  transition: background .25s, color .25s;
+}
+.hx-tag small { font-weight: 500; font-size: 11.5px; color: #DFFF45; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .3s, opacity .3s; }
+.hx-go {
+  position: absolute; left: 50%; top: 6%; transform: translate(-50%, -6px); white-space: nowrap;
+  padding: 4px 12px; border-radius: 999px; background: #B7F000; color: #04261A;
+  font: 700 13px/1.2 'Prompt', sans-serif; opacity: 0; transition: opacity .25s, transform .25s;
+}
+/* ขยายช่องที่ชี้/โฟกัส/จิ้ม (.on ใส่จาก JS ตอนจิ้มนิ้วครั้งแรก) */
+.hx-col:hover, .hx-col:focus-visible, .hx-col.on {
+  z-index: 3; transform: scale(1.16) translateY(-4%); border-radius: 20px; outline: none;
+  box-shadow: 0 0 0 2px #DFFF45, 0 0 46px rgba(183, 240, 0, .75), 0 30px 50px -20px rgba(0, 0, 0, .9);
+}
+.hx-col:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 46px rgba(183, 240, 0, .75); }
+.hx-strip:hover .hx-col:not(:hover), .hx-strip.has-on .hx-col:not(.on) { filter: brightness(.55) saturate(.7); }
+.hx-col:hover .hx-tag, .hx-col:focus-visible .hx-tag, .hx-col.on .hx-tag { background: #B7F000; color: #04261A; }
+.hx-col:hover .hx-tag small, .hx-col:focus-visible .hx-tag small, .hx-col.on .hx-tag small { max-height: 2em; opacity: 1; color: #04261A; }
+.hx-col:hover .hx-go, .hx-col:focus-visible .hx-go, .hx-col.on .hx-go { opacity: 1; transform: translate(-50%, 0); }
+.hx-img::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 45% at 50% 48%, rgba(183, 240, 0, .28), transparent 70%); mix-blend-mode: screen; opacity: 0; transition: opacity .3s; }
+.hx-col:hover .hx-img::after, .hx-col:focus-visible .hx-img::after, .hx-col.on .hx-img::after { opacity: 1; }
+.hx-note { margin: 10px 4px 0; text-align: right; font-size: 13px; color: rgba(255, 255, 255, .75); }
+
+/* แถบเลือกโปรใต้รูป (ทางลัดสำหรับคนที่ไม่กดบนรูป) */
+.hx-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; }
+.hx-bar > span { font-size: 14px; color: rgba(255, 255, 255, .85); width: 100%; text-shadow: 0 1px 6px #04261A, 0 0 12px #04261A; position: relative; z-index: 1; }
+.hx-chip {
+  min-height: 44px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(223, 255, 69, .6); background: rgba(4, 38, 26, .6); color: #fff;
+  font: 600 15px/1.2 'Prompt', sans-serif; text-decoration: none; display: inline-flex; align-items: center;
+}
+.hx-chip:hover, .hx-chip:focus-visible { background: #B7F000; color: #04261A; outline: none; }
+.hx-chip.hot { background: #B7F000; color: #04261A; }
+
+/* หน้าต่างบันไดของแถม */
+.op-modal .hx-ladder li { display: block; padding: 0; }
+.op-modal .hx-ladder li::before { content: none; display: none; }
+.hx-ladder { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; text-align: left; }
+.hx-ladder button {
+  width: 100%; display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 10px;
+  min-height: 52px; padding: 8px 12px; border-radius: 14px; cursor: pointer;
+  border: 1px solid rgba(223, 255, 69, .35); background: rgba(255, 255, 255, .05); color: #fff; font: inherit; text-align: left;
+}
+.hx-ladder button:hover, .hx-ladder button:focus-visible { border-color: #DFFF45; background: rgba(183, 240, 0, .12); outline: none; }
+.hx-ladder img { width: 56px; height: 56px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(183, 240, 0, .45)); }
+.hx-ladder span { font-size: 15px; line-height: 1.35; }
+.hx-ladder b { display: block; font-family: 'Prompt', sans-serif; font-size: 18px; color: #DFFF45; }
+.hx-ladder i { font-style: normal; color: #DFFF45; font-size: 20px; }
+.hx-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.hx-acts .btn { flex: 1 1 160px; justify-content: center; text-align: center; }
+.hx-soldout { display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 8px; background: rgba(255, 170, 60, .16); border: 1px solid rgba(255, 190, 90, .6); color: #FFD08A; font-weight: 700; font-size: 14px; }
+
+
+/* ===== หน้าต่างรายละเอียดแบบใหม่ (d05) ===== */
+.op-modal.custom .mbody { text-align: left; }
+.hxm-head { display: grid; grid-template-columns: 104px 1fr; gap: 16px; align-items: center; padding-right: 40px; }
+.hxm-vis {
+  display: block; width: 104px; aspect-ratio: 400 / 522; border-radius: 18px;
+  background: #04261A url('../img/web/pages/promo-hero-equal.webp') no-repeat; background-size: 400% auto;
+  background-position: calc(var(--c) * 33.3333%) 66.7%;
+  box-shadow: 0 0 0 2px #DFFF45, 0 0 30px rgba(183, 240, 0, .5);
+}
+.hxm-title { margin: 8px 0 0; font-family: 'Prompt', sans-serif; font-weight: 800; font-style: italic; font-size: clamp(22px, 3.6vw, 30px); line-height: 1.15; }
+.hxm-big { margin: 6px 0 0; font-size: 16px; font-weight: 600; color: #DFFF45; }
+.hxm-h { margin: 22px 0 10px; font-family: 'Prompt', sans-serif; font-size: 17px; font-weight: 700; }
+.hxm-note { margin: 16px 0 0; font-size: 13px; color: rgba(255, 255, 255, .7); }
+.hxm-note a { color: #DFFF45; }
+
+/* ตัวลองยอดเติม / ลิตร */
+.hxc { margin-top: 18px; padding: 16px; border-radius: 20px; background: rgba(0, 0, 0, .25); border: 1px solid rgba(223, 255, 69, .3); }
+.hxc-fuel { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .07); margin-bottom: 12px; }
+.hxc-fuel button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: #fff; font: 600 15px 'Prompt', sans-serif; cursor: pointer; }
+.hxc-fuel button[aria-checked="true"] { background: #B7F000; color: #04261A; }
+.hxc-amt { display: flex; align-items: baseline; gap: 8px; font-size: 15px; color: rgba(255, 255, 255, .8); }
+.hxc-amt output { font-family: 'Prompt', sans-serif; font-weight: 800; font-style: italic; font-size: 40px; line-height: 1; color: #fff; }
+.hxc-range { --p: 50%; width: 100%; height: 44px; margin: 4px 0; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; }
+.hxc-range::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; background: linear-gradient(90deg, #B7F000 var(--p), rgba(255, 255, 255, .15) var(--p)); }
+.hxc-range::-moz-range-track { height: 8px; border-radius: 99px; background: linear-gradient(90deg, #B7F000 var(--p), rgba(255, 255, 255, .15) var(--p)); }
+.hxc-range::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; background: #DFFF45; border: 3px solid #04261A; box-shadow: 0 0 14px rgba(183, 240, 0, .9); }
+.hxc-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #DFFF45; border: 3px solid #04261A; box-shadow: 0 0 14px rgba(183, 240, 0, .9); }
+.hxc-range:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 8px; }
+.hxc-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.hxc-quick button { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(223, 255, 69, .5); background: none; color: #fff; font: 600 14px 'Prompt', sans-serif; cursor: pointer; }
+.hxc-quick button:hover, .hxc-quick button:focus-visible { background: rgba(183, 240, 0, .18); outline: none; }
+.hxc-out { margin-top: 14px; min-height: 120px; }
+.hxc-get { font-size: 14px; color: rgba(255, 255, 255, .75); }
+.hxc-items { display: flex; gap: 10px; margin-top: 6px; }
+.hxc-item { flex: 1 1 0; display: grid; grid-template-columns: 52px auto 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: end;
+  padding: 10px 12px; border-radius: 16px; background: linear-gradient(160deg, rgba(183, 240, 0, .18), rgba(183, 240, 0, .04)); border: 1px solid rgba(223, 255, 69, .45); }
+.hxc-item img { grid-row: span 2; width: 52px; height: 52px; object-fit: contain; align-self: center; }
+.hxc-item b { font-family: 'Prompt', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #DFFF45; }
+.hxc-item span { font-size: 14px; }
+.hxc-item small { grid-column: 2 / 4; font-size: 13px; color: rgba(255, 255, 255, .85); }
+.hxc-swap, .hxc-next { margin: 8px 0 0; font-size: 13px; color: rgba(255, 255, 255, .75); }
+.hxc-swap::before { content: "⇄ "; color: #DFFF45; }
+.hxc-next::before { content: "↑ "; color: #DFFF45; }
+.hxc-tip { margin: 10px 0 0; font-size: 12px; color: rgba(255, 255, 255, .6); }
+.hxp-out { margin: 4px 0 0; font-size: 18px; }
+.hxp-out b { font-family: 'Prompt', sans-serif; font-weight: 800; font-size: 30px; color: #DFFF45; }
+
+/* แถบโปรเสริม · สถานะ · รูป · ขั้นตอน · ไทล์ */
+.hxm-plus { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 10px 14px; border-radius: 16px; border: 1px dashed rgba(223, 255, 69, .45); }
+.hxm-plus img { width: 64px; height: 54px; object-fit: contain; }
+.hxm-plus b { display: block; font-family: 'Prompt', sans-serif; }
+.hxm-plus span { font-size: 14px; color: rgba(255, 255, 255, .85); }
+.hxm-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 18px; padding: 10px 14px; border-radius: 14px; background: rgba(255, 170, 60, .14); border: 1px solid rgba(255, 190, 90, .6); }
+.hxm-status b { padding: 2px 10px; border-radius: 999px; background: #FFB347; color: #2B1600; font-size: 14px; }
+.hxm-status span { font-size: 14px; color: #FFE2B5; }
+.hxm-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.op-modal .hxm-pics img { width: 100%; aspect-ratio: 10 / 9; object-fit: cover; border-radius: 14px; border: 1px solid rgba(223, 255, 69, .35); }
+.op-modal ol.hxm-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.op-modal .hxm-steps li { display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: center; font-size: 15px; }
+.op-modal .hxm-steps li::before { content: none; }
+.hxm-steps li > b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #B7F000; color: #04261A; font-family: 'Prompt', sans-serif; }
+.hxm-steps li span b { color: #DFFF45; font-weight: 700; }
+.hxm-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hxm-tiles > * { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 16px; text-align: left; color: #fff; font: inherit;
+  background: linear-gradient(160deg, rgba(183, 240, 0, .16), rgba(183, 240, 0, .03)); border: 1px solid rgba(223, 255, 69, .4); }
+.hxm-tiles button { cursor: pointer; }
+.hxm-tiles button:hover, .hxm-tiles button:focus-visible { border-color: #DFFF45; outline: none; }
+.hxm-tiles b { font-family: 'Prompt', sans-serif; font-size: 17px; color: #DFFF45; }
+.hxm-tiles span { font-size: 13px; color: rgba(255, 255, 255, .85); }
+.hxm-tiles i { position: absolute; right: 10px; top: 8px; font-style: normal; color: #DFFF45; }
+.hxm-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hxm-ways > div { padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .06); }
+.hxm-ways b { display: block; font-family: 'Prompt', sans-serif; }
+.hxm-ways span { font-size: 13px; color: rgba(255, 255, 255, .8); }
+@media (max-width: 600px) {
+  .hxm-head { grid-template-columns: 76px 1fr; gap: 12px; }
+  .hxm-vis { width: 76px; border-radius: 14px; }
+  .hxc-amt output { font-size: 34px; }
+  .hxc-items { flex-direction: column; }
+  .hxm-tiles { grid-template-columns: 1fr; }
+}
+
+/* ไฮไลต์ส่วนเสื้อเมื่อกดมาจากรูป */
+.jersey.hx-flash { animation: hxFlash 1.6s ease-out; }
+@keyframes hxFlash { 0%, 40% { box-shadow: inset 0 0 0 3px rgba(223, 255, 69, .9); } 100% { box-shadow: inset 0 0 0 3px rgba(223, 255, 69, 0); } }
+
+@media (max-width: 600px) {
+  .hx-sub { font-size: 15px; }
+  .hx-strip { border-radius: 18px; }
+  .hx-col:first-child { border-radius: 16px 0 0 16px; }
+  .hx-col:last-child { border-radius: 0 16px 16px 0; }
+  .hx-col:hover, .hx-col:focus-visible, .hx-col.on { transform: scale(1.3) translateY(-6%); border-radius: 14px; }
+  .hx-col:first-child:hover, .hx-col:first-child.on { transform-origin: 20% 60%; }
+  .hx-col:last-child:hover, .hx-col:last-child.on { transform-origin: 80% 60%; }
+  .hx-tag { font-size: 11px; padding: 3px 7px; bottom: 5%; }
+  .hx-tag small { display: none; }
+  .hx-go { font-size: 10px; padding: 2px 7px; top: 3%; }
+  .hx-chip { font-size: 14px; padding: 8px 12px; }
+  .hx-ladder button { grid-template-columns: 48px 1fr auto; }
+  .hx-ladder img { width: 48px; height: 48px; }
+  .hx-ladder b { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-col, .hx-tag, .hx-tag small, .hx-go { transition: none; }
+  .jersey.hx-flash { animation: none; }
+}

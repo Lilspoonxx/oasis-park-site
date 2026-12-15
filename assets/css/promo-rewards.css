@@ -1,0 +1,55 @@
+/* ของรางวัลแลกแต้ม VIP (ลูน่า d09 · 16 ธ.ค. 2569) — คู่กับ assets/js/promo-rewards.js */
+.hxr-sub { margin: -4px 0 10px; font-size: 14px; color: rgba(255, 255, 255, .75); }
+.hxr-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 10px; }
+.hxr-tabs::-webkit-scrollbar { display: none; }
+.hxr-tabs button { flex: 0 0 auto; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(223, 255, 69, .45); background: none; color: #fff; font: 600 13px 'Prompt', sans-serif; cursor: pointer; transition: background .2s, color .2s; }
+.hxr-tabs button[aria-pressed="true"] { background: #B7F000; color: #04261A; border-color: #B7F000; }
+
+/* แถวการ์ด ปัดซ้ายขวา */
+.hxr-row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 12px; margin: 0 -2px; scrollbar-width: thin; scrollbar-color: rgba(223, 255, 69, .5) transparent;
+  -webkit-mask: linear-gradient(90deg, #000 85%, transparent); mask: linear-gradient(90deg, #000 85%, transparent); }
+.hxr-card { position: relative; flex: 0 0 118px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 8px 10px; border-radius: 18px; cursor: pointer; text-align: center; color: #fff; font: inherit;
+  background: linear-gradient(170deg, rgba(183, 240, 0, .14), rgba(0, 0, 0, .2)); border: 1px solid rgba(223, 255, 69, .3);
+  transition: transform .25s cubic-bezier(.2, .9, .3, 1.3), border-color .2s, box-shadow .2s; }
+.hxr-card[hidden] { display: none; }
+.hxr-card img, .hxr-card .hxr-ph { width: 100px; height: 100px; border-radius: 14px; object-fit: cover; }
+.hxr-name { font-size: 13px; line-height: 1.25; min-height: 2.5em; display: flex; align-items: center; }
+.hxr-pts { font: 700 13px 'Prompt', sans-serif; color: #DFFF45; }
+.hxr-card:hover, .hxr-card:focus-visible { border-color: #DFFF45; outline: none; transform: translateY(-3px); }
+.hxr-card[aria-selected="true"] { border-color: #DFFF45; box-shadow: 0 0 0 2px #DFFF45, 0 0 26px rgba(183, 240, 0, .55); transform: translateY(-3px); }
+.hxr-card.ok::after { content: "✓"; position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: #B7F000; color: #04261A; font: 800 13px/1 'Prompt', sans-serif; }
+
+/* ไอคอนแทนรูป (ก่อนรูปเวก้ามา) */
+.hxr-ph { display: block; background: radial-gradient(circle at 50% 70%, rgba(183, 240, 0, .45), transparent 60%), #04261A; position: relative; }
+.hxr-ph::before { content: ""; position: absolute; inset: 28%; border-radius: 8px; background: linear-gradient(#DFFF45, #8CC800); box-shadow: 0 0 18px rgba(183, 240, 0, .6);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% 30% no-repeat, linear-gradient(#000 0 0) bottom / 86% 62% no-repeat; mask: linear-gradient(#000 0 0) top / 100% 30% no-repeat, linear-gradient(#000 0 0) bottom / 86% 62% no-repeat; }
+
+/* ช่องผลของที่เลือก */
+.hxr-pick { margin-top: 4px; padding: 14px; border-radius: 20px; background: rgba(0, 0, 0, .28); border: 1px solid rgba(223, 255, 69, .35); }
+.hxr-pick.pop { animation: hxrPop .4s cubic-bezier(.2, .9, .3, 1.4); }
+@keyframes hxrPop { 0% { transform: scale(.97); } 60% { transform: scale(1.01); } 100% { transform: none; } }
+.hxr-top { display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: center; }
+.hxr-vis img, .hxr-vis .hxr-ph { width: 72px; height: 72px; border-radius: 14px; object-fit: cover; box-shadow: 0 0 0 2px #DFFF45, 0 0 20px rgba(183, 240, 0, .45); }
+.hxr-pname { display: block; font: 800 italic 20px/1.2 'Prompt', sans-serif; }
+.hxr-ppts { font-size: 14px; color: #DFFF45; font-weight: 600; }
+.hxr-have { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; color: rgba(255, 255, 255, .8); }
+.hxr-have input { width: 120px; min-height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(223, 255, 69, .5); background: rgba(255, 255, 255, .06); color: #fff; font: 700 17px 'Prompt', sans-serif; }
+.hxr-have input:focus { outline: 2px solid #DFFF45; outline-offset: 1px; }
+.hxr-bar { height: 8px; margin-top: 12px; border-radius: 99px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.hxr-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #8CC800, #DFFF45); box-shadow: 0 0 12px rgba(183, 240, 0, .8); transition: width .5s cubic-bezier(.2, .9, .3, 1); }
+.hxr-res { margin: 10px 0 0; font-size: 16px; }
+.hxr-res b { font: 800 italic 30px 'Prompt', sans-serif; color: #DFFF45; }
+.hxr-res.done { font: 800 18px 'Prompt', sans-serif; color: #DFFF45; }
+.hxr-res.done::before { content: "✓ "; }
+.hxr-friend { margin: 6px 0 0; font-size: 13px; color: rgba(255, 255, 255, .75); }
+.hxr-friend::before { content: "♥ "; color: #DFFF45; }
+.hxr-note { margin: 8px 0 0; font-size: 12px; color: rgba(255, 255, 255, .6); }
+
+@media (max-width: 600px) {
+  .hxr-card { flex-basis: 104px; }
+  .hxr-card img, .hxr-card .hxr-ph { width: 88px; height: 88px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hxr-card, .hxr-bar i { transition: none; }
+  .hxr-pick.pop { animation: none; }
+}
