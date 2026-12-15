@@ -21,7 +21,7 @@
   var TXT = {                             // ← คำพูดเวก้า (vega-rewards d01)
     head: 'เล็งของรางวัลชิ้นไหนดี?',
     sub: 'ปัดดูของรางวัล แล้วแตะชิ้นที่อยากแลก',
-    tabs: ['ทั้งหมด', 'ไม่ถึง 10,000', '10,000–50,000', '50,000 ขึ้นไป'],
+    tabs: ['ทั้งหมด', 'ไม่ถึง 10,000', '10,000–50,000', 'มากกว่า 50,000'],
     have: 'ตอนนี้มีแต้ม',
     need: 'เติมอีกประมาณ',
     same: 'เทียบกับการเติมประมาณ',   // ยังไม่ได้ใส่แต้มที่มี (คำเวก้า)
@@ -43,23 +43,23 @@
     box.innerHTML =
       '<h4 class="hxm-h">' + TXT.head + '</h4><p class="hxr-sub">' + TXT.sub + '</p>' +
       '<div class="hxr-tabs" role="group" aria-label="ช่วงแต้ม">' + TXT.tabs.map(function (t, i) { return '<button type="button" data-f="' + i + '" aria-pressed="' + (i === 0) + '">' + t + '</button>'; }).join('') + '</div>' +
-      '<div class="hxr-row" role="listbox" aria-label="ของรางวัล">' + REWARDS.map(function (r, i) {
-        return '<button type="button" class="hxr-card" role="option" data-i="' + i + '" aria-selected="false">' + pic(r) +
+      '<div class="hxr-row" role="group" aria-label="ของรางวัล">' + REWARDS.map(function (r, i) {
+        return '<button type="button" class="hxr-card" data-i="' + i + '" aria-pressed="false">' + pic(r) +
           '<span class="hxr-name">' + r.name + '</span><span class="hxr-pts">' + n(r.pts) + ' แต้ม</span></button>';
       }).join('') + '</div>' +
-      '<div class="hxr-pick" aria-live="polite">' +
+      '<div class="hxr-pick">' +
         '<div class="hxr-top"><div class="hxr-vis"></div><div><b class="hxr-pname"></b><span class="hxr-ppts"></span></div></div>' +
         '<label class="hxr-have"><span>' + TXT.have + '</span><input type="number" inputmode="numeric" min="0" step="1" placeholder="0" aria-label="' + TXT.have + '"><span>แต้ม</span></label>' +
         '<div class="hxr-bar" aria-hidden="true"><i></i></div>' +
         '<p class="hxr-res"></p>' +
         '<p class="hxr-friend">' + TXT.friend + '</p>' +
       '</div>' +
-      '<p class="hxr-note">' + TXT.note + '</p>';
+      '<p class="hxr-note">' + TXT.note + '</p><p class="sr-only" aria-live="polite"></p>';
 
     var row = box.querySelector('.hxr-row'), cards = [].slice.call(row.children);
     var vis = box.querySelector('.hxr-vis'), pname = box.querySelector('.hxr-pname'), ppts = box.querySelector('.hxr-ppts');
     var bar = box.querySelector('.hxr-bar i'), res = box.querySelector('.hxr-res'), inp = box.querySelector('.hxr-have input');
-    var shown = 0, raf = 0;
+    var shown = 0, raf = 0, live = box.querySelector('.sr-only[aria-live]');
 
     function count(to) {                  // ตัวเลขลิตรวิ่งไปค่าใหม่
       cancelAnimationFrame(raf);
@@ -73,9 +73,10 @@
     }
     function render(pop) {
       var r = REWARDS[sel], left = Math.max(0, r.pts - have), pct = Math.min(100, have / r.pts * 100);
-      cards.forEach(function (c, i) { c.setAttribute('aria-selected', i === sel ? 'true' : 'false'); c.classList.toggle('ok', have >= REWARDS[i].pts); });
+      cards.forEach(function (c, i) { c.setAttribute('aria-pressed', i === sel ? 'true' : 'false'); c.classList.toggle('ok', have >= REWARDS[i].pts); });
       vis.innerHTML = pic(r); pname.textContent = r.name; ppts.textContent = 'ใช้ ' + n(r.pts) + ' แต้ม';
       bar.style.width = pct + '%';
+      live.textContent = r.name + ' ใช้ ' + n(r.pts) + ' แต้ม · ' + (left === 0 ? TXT.ready : (have > 0 ? TXT.need : TXT.same) + ' ' + n(left) + ' ' + TXT.unit);   // ประกาศค่าสุดท้ายครั้งเดียว
       if (left === 0) { res.className = 'hxr-res done'; res.textContent = TXT.ready; cancelAnimationFrame(raf); shown = 0; }
       else {
         var lead = have > 0 ? TXT.need : TXT.same;

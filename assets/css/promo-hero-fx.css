@@ -132,7 +132,7 @@ dialog.op-modal.hxm-on .mbody { isolation: isolate; }
   .hxm-on .mbody { padding-top: 26px; }
   .hxm-on .hx-acts { flex-direction: column; gap: 8px; }
   .hxm-on .hx-acts .btn { flex: 0 0 auto; width: 100%; min-height: 50px; white-space: normal; line-height: 1.25; }
-  .hxm-grab { position: absolute; left: 0; right: 0; top: 0; height: 26px; z-index: 4; display: grid; place-items: center; touch-action: none; }
+  .hxm-grab { position: absolute; left: 30%; right: 30%; top: 0; height: 26px;   /* ไม่ทับปุ่มปิดมุมขวา */ z-index: 4; display: grid; place-items: center; touch-action: none; }
   .hxm-grab::before { content: ""; width: 44px; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, .45); }
 }
 @keyframes hxSheetIn { from { transform: translateY(100%); } to { transform: none; } }
@@ -147,3 +147,7 @@ dialog.op-modal.hxm-on .mbody { isolation: isolate; }
   dialog.op-modal.hxm-on[open], dialog.op-modal.hxm-on.closing[open] { animation: none !important; }
   .hxm-title { color: #fff; background: none; }
 }
+
+/* v2.10.1: ปุ่มชนิดน้ำมัน + วิธีจ่าย วางคู่กัน */
+.hxc-tg { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.hxc-tg .hxc-fuel { margin-bottom: 0; }

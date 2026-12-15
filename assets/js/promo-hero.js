@@ -25,20 +25,21 @@
   /* ---------- 1) ของแถม: เลื่อนยอดเติม → เห็นของที่ได้ ---------- */
   OP.items.hxGift = {
     custom: true, title: 'เติมเท่าไหร่ ได้อะไร?',
-    html: head(0, 'โปรโมชั่น 1–31 ธ.ค. 2569', 'เติมเท่าไหร่ ได้อะไร?', 'ทุก 1,000 บาท รับน้ำดื่ม 1.5 ลิตร 1 ขวด ครบ 1,200 บาทมีของแถมเพิ่ม') +
+    html: head(0, 'โปรโมชั่น 1–31 ธ.ค. 2569', 'เติมเท่าไหร่ ได้อะไร?', 'ทุก 1,000 บาท รับน้ำดื่ม 1.5 ลิตร 1 ขวด ครบ 1,200 บาทมีของแถมเพิ่ม (ยกเว้นจ่าย Fleet Card)') +
       '<div class="hxc">' +
-      '<div class="hxc-fuel" role="radiogroup" aria-label="ชนิดน้ำมัน"><button type="button" role="radio" aria-checked="true" data-f="d">ดีเซล</button><button type="button" role="radio" aria-checked="false" data-f="g">แก๊สโซฮอล์</button></div>' +
+      '<div class="hxc-tg"><div class="hxc-fuel" role="group" aria-label="ชนิดน้ำมัน"><button type="button" aria-pressed="true" data-f="d">ดีเซล</button><button type="button" aria-pressed="false" data-f="g">แก๊สโซฮอล์</button></div>' +
+      '<div class="hxc-fuel hxc-pay" role="group" aria-label="วิธีจ่าย"><button type="button" aria-pressed="true" data-p="n">จ่ายทั่วไป</button><button type="button" aria-pressed="false" data-p="f">Fleet Card</button></div></div>' +
       '<label class="hxc-amt"><span>ลองยอดเติม</span><output>1,200</output><span>บาท</span></label>' +
       '<input class="hxc-range" type="range" min="500" max="15000" step="100" value="1200" aria-label="ยอดเติม (บาท)">' +
       '<div class="hxc-quick">' + [1000, 1200, 3000, 10000].map(function (v) { return '<button type="button" data-v="' + v + '">' + n(v) + '</button>'; }).join('') + '</div>' +
       '<div class="hxc-out" aria-live="polite"></div>' +
-      '<p class="hxc-tip">ตัวอย่างบิลเดียว น้ำมันชนิดเดียว · จ่าย Fleet Card ไม่ได้ของแถมที่ยอด 1,200 บาท</p>' +
+      '<p class="hxc-tip">ตัวอย่างบิลเดียว น้ำมันชนิดเดียว</p>' +
       '</div>' +
       '<div class="hxm-plus"><img src="' + IMG + 'promo/freebie-rice-coupon.webp" alt="" loading="lazy"><div><b>เติม 100 ลิตรขึ้นไป</b><span>รับคูปองอาหารคนละ 1 ใบ ใช้ที่ศูนย์อาหาร 07.00–15.00 น.</span></div></div>' +
       '<div class="hx-acts"><a class="btn btn-primary" href="quest.html">คำนวณของแถมหลายบิลใน FUEL QUEST</a><button type="button" class="btn btn-outline" data-hx-go="terms">อ่านเงื่อนไขโปรโมชั่น</button></div>' +
       foot('สงสัยเรื่องของแถม'),
     onOpen: function (d) {
-      var fuel = 'd', range = d.querySelector('.hxc-range'), out = d.querySelector('.hxc-out'), amt = d.querySelector('.hxc-amt output');
+      var fuel = 'd', pay = 'n', range = d.querySelector('.hxc-range'), out = d.querySelector('.hxc-out'), amt = d.querySelector('.hxc-amt output');
       function item(img, label, qty, unit) {
         return '<div class="hxc-item"><img src="' + IMG + 'promo/' + img + '" alt=""><b>' + qty + '</b><span>' + unit + '</span><small>' + label + '</small></div>';
       }
@@ -50,9 +51,10 @@
           h = item('freebie-water-x2.webp', 'เลือกน้ำดื่มหรือ M-150 คละกันได้ ไม่มีของแถม 1,200 บาทแยก', k, 'ขวด');
         } else {
           if (k > 0) h += item('freebie-water.webp', 'น้ำดื่ม 1.5 ลิตร', k, 'ขวด');
-          if (a >= 1200) h += item('freebie-drinks.webp', fuel === 'd' ? 'M-150' : 'เบอร์รี่', 1, fuel === 'd' ? 'ขวด' : 'กล่อง');
+          if (a >= 1200 && pay !== 'f') h += item('freebie-drinks.webp', fuel === 'd' ? 'M-150' : 'เบอร์รี่', 1, fuel === 'd' ? 'ขวด' : 'กล่อง');
         }
         out.innerHTML = h ? '<span class="hxc-get">ของแถมตามยอดนี้</span><div class="hxc-items">' + h + '</div>' +
+            (a >= 1200 && a < 10000 && pay === 'f' ? '<p class="hxc-next">จ่าย Fleet Card ไม่ได้ ' + (fuel === 'd' ? 'M-150' : 'เบอร์รี่') + ' ที่ยอด 1,200 บาท</p>' : '') +
             (a < 10000 && k >= 2 ? '<p class="hxc-swap">น้ำดื่ม 2 ขวด แลกเป็น M-150 ได้ 1 ขวด</p>' : '') +
             (a < 10000 ? '<p class="hxc-next">ตั้งแต่ 10,000 บาท ทุก 1,000 บาทเลือกน้ำดื่มหรือ M-150 ได้</p>' : '')
           : '<p class="hxc-next">ยอดนี้ยังไม่ถึงเกณฑ์ของแถม เติมครบ 1,000 บาท รับน้ำดื่ม 1.5 ลิตร 1 ขวด</p>';
@@ -61,8 +63,8 @@
       d.querySelectorAll('.hxc-quick button').forEach(function (b) { b.addEventListener('click', function () { range.value = b.getAttribute('data-v'); render(); }); });
       d.querySelectorAll('.hxc-fuel button').forEach(function (b) {
         b.addEventListener('click', function () {
-          fuel = b.getAttribute('data-f');
-          d.querySelectorAll('.hxc-fuel button').forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+          if (b.hasAttribute('data-f')) fuel = b.getAttribute('data-f'); else pay = b.getAttribute('data-p');
+          b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
           render();
         });
       });
@@ -77,7 +79,7 @@
       '<div class="hxm-status"><b>หมดชั่วคราว</b><span>ล็อตใหม่ภายใน ธ.ค. 2569 ยังไม่กำหนดวัน</span></div>' +
       '<div class="hxm-pics"><img src="' + IMG + 'shirt/shirt-front.jpg" alt="เสื้อด้านหน้า" loading="lazy"><img src="' + IMG + 'shirt/shirt-back.jpg" alt="เสื้อด้านหลัง" loading="lazy"></div>' +
       '<h4 class="hxm-h">เมื่อเสื้อมา รับยังไง?</h4>' +
-      steps(['สมัคร<b>สมาชิก VIP</b> ฟรี หากยังไม่ได้เป็นสมาชิก', 'เติม<b>ไฮดีเซล S หรือดีเซล B20 ตั้งแต่ 6,000 บาท</b>', 'เลือกรับ<b>เสื้อ 1 ตัว</b> แทนน้ำดื่มหรือ M-150 สำหรับยอด 6,000 บาทแรก ส่วนที่เกิน 6,000 บาทยังคิดของแถมตามบิลปกติ']) +
+      steps(['สมัคร<b>สมาชิก VIP</b> ฟรี หากยังไม่ได้เป็นสมาชิก', 'เติม<b>ไฮดีเซล S หรือดีเซล B20 ตั้งแต่ 6,000 บาท</b>', 'เลือกรับ<b>เสื้อ 1 ตัว</b> (1 ตัวต่อคนต่อวัน) แทนน้ำดื่มหรือ M-150 สำหรับยอด 6,000 บาทแรก ส่วนที่เกิน 6,000 บาทยังคิดของแถมตามบิลปกติ']) +
       '<div class="hx-acts"><a class="btn btn-primary" href="register.html">สมัคร VIP ไว้ก่อน</a><a class="btn btn-outline" href="#jersey" data-hx-jump>ดูเสื้อทุกมุม</a></div>' +
       foot('สอบถามเรื่องเสื้อ')
   };
@@ -110,12 +112,14 @@
   };
 
   // จิ้มนิ้วครั้งแรก = ขยายช่องนั้นก่อน (เหมือนเอาเมาส์ชี้) · จิ้มซ้ำช่องเดิม = เปิดรายละเอียด
-  var strip = document.querySelector('.hx-strip'), lastType = '';
+  var strip = document.querySelector('.hx-strip'), lastType = '', lastT = 0;
   if (strip) {
-    strip.addEventListener('pointerdown', function (e) { lastType = e.pointerType; });
+    strip.addEventListener('pointerdown', function (e) { lastType = e.pointerType; lastT = Date.now(); });
     strip.addEventListener('click', function (e) {
       var col = e.target.closest('.hx-col');
-      if (!col || lastType !== 'touch' || col.classList.contains('on')) return;
+      // v2.10.1 (เวก้าตรวจ): ดูชนิดของคลิกนี้เอง · คีย์บอร์ด/โปรแกรมอ่านจอ (pointerType ว่าง) เปิดทันที ไม่ต้องกด 2 ครั้ง
+      var touch = e.pointerType !== undefined ? e.pointerType === 'touch' : (lastType === 'touch' && Date.now() - lastT < 800);
+      if (!col || !touch || col.classList.contains('on')) return;
       e.preventDefault(); e.stopPropagation();          // กันตัวเปิดหน้าต่างกลางใน main.js
       strip.querySelectorAll('.hx-col.on').forEach(function (c) { c.classList.remove('on'); });
       col.classList.add('on'); strip.classList.add('has-on');
@@ -127,7 +131,13 @@
 
   document.addEventListener('click', function (e) {
     var go = e.target.closest('[data-hx-go]');
-    if (go) { OP.open(go.getAttribute('data-hx-go')); return; }   // เปลี่ยนเนื้อหาในหน้าต่างเดิม
+    if (go) {                                                     // เปลี่ยนเนื้อหาในหน้าต่างเดิม
+      OP.open(go.getAttribute('data-hx-go'));
+      var dl = document.querySelector('dialog.op-modal'), cl = dl && dl.querySelector('.mclose');
+      if (cl) cl.focus({ preventScroll: true });                    // ปุ่มเดิมถูกแทนที่ → ย้ายโฟกัสไว้ในหน้าต่าง
+      if (dl) dl.scrollTop = 0;
+      return;
+    }
     var jump = e.target.closest('[data-hx-jump]');
     if (jump) {
       e.preventDefault();
@@ -137,6 +147,8 @@
       setTimeout(function () {
         j.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
         j.classList.remove('hx-flash'); void j.offsetWidth; j.classList.add('hx-flash');
+        var t = document.getElementById('jr-title') || j;          // โฟกัสตามไปที่ส่วนเสื้อ
+        t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
       }, reduce ? 0 : 260);
     }
   });

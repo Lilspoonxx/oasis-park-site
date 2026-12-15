@@ -16,7 +16,7 @@
 .hxr-name { font-size: 13px; line-height: 1.25; min-height: 2.5em; display: flex; align-items: center; }
 .hxr-pts { font: 700 13px 'Prompt', sans-serif; color: #DFFF45; }
 .hxr-card:hover, .hxr-card:focus-visible { border-color: #DFFF45; outline: none; transform: translateY(-3px); }
-.hxr-card[aria-selected="true"] { border-color: #DFFF45; box-shadow: 0 0 0 2px #DFFF45, 0 0 26px rgba(183, 240, 0, .55); transform: translateY(-3px); }
+.hxr-card[aria-pressed="true"] { border-color: #DFFF45; box-shadow: 0 0 0 2px #DFFF45, 0 0 26px rgba(183, 240, 0, .55); transform: translateY(-3px); }
 .hxr-card.ok::after { content: "✓"; position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: #B7F000; color: #04261A; font: 800 13px/1 'Prompt', sans-serif; }
 
 /* ไอคอนแทนรูป (ก่อนรูปเวก้ามา) */

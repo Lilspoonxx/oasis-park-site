@@ -110,7 +110,10 @@
       else { d.classList.add('snap'); d.style.transform = ''; }
     }
     grab.addEventListener('pointerup', end);
-    grab.addEventListener('pointercancel', end);
+    grab.addEventListener('pointercancel', function () {     // ระบบยกเลิกท่าปัด = เด้งกลับ ไม่ปิด (เวก้าตรวจ v2.10)
+      if (y0 === null) return;
+      y0 = null; d.classList.remove('dragging'); d.classList.add('snap'); d.style.transform = '';
+    });
     d.addEventListener('close', function () { d.style.transform = ''; d.classList.remove('snap', 'dragging'); });
   }
 
