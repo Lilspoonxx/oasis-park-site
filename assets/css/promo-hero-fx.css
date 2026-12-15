@@ -1,0 +1,146 @@
+/* เอฟเฟกต์หัวหน้าโปรโมชั่น + หน้าต่างรายละเอียด (ลูน่า d07 · 16 ธ.ค. 2569)
+   สปูนสั่ง: "เอฟเฟกต์/ลูกเล่นลูน่าทำ ให้ดูสวยและทันสมัยกว่านี้" · คำพูดเป็นของเวก้า (อยู่ใน promo-hero.js)
+   แยกไฟล์ไว้ ไม่ทับบรรทัดคำพูด · ตอนนิ่งทุกช่องยังเท่ากัน (ไม่ขยับขนาดจนกว่าจะชี้/จิ้ม)
+   ลดการเคลื่อนไหว (reduced motion) → ปิดอนิเมชันทั้งหมด เหลือหน้าตาสุดท้าย */
+@property --hxa { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+/* ---------- หัวหน้า: เข้าฉากไล่ทีละช่อง ---------- */
+.hx-strip.fx-wait .hx-col { opacity: 0; }
+.hx-strip.fx-in .hx-col { animation: hxRise .7s cubic-bezier(.2, .9, .25, 1.15) backwards; /* backwards: จบแล้วไม่ล็อก transform ให้ซูมทำงานได้ */ animation-delay: calc(var(--c) * 90ms + 80ms); }
+@keyframes hxRise { from { opacity: 0; transform: translateY(26px) scale(.94); filter: blur(6px) brightness(1.6); } to { opacity: 1; transform: none; filter: none; } }
+
+/* แสงวาบผ่านทั้งแถบ 1 ครั้งหลังเข้าฉาก */
+.hx-shine { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.hx-shine::before { content: ""; position: absolute; top: -20%; bottom: -20%; width: 34%; left: -40%;
+  background: linear-gradient(100deg, transparent, rgba(223, 255, 69, .0) 20%, rgba(255, 255, 255, .38) 50%, rgba(223, 255, 69, 0) 80%, transparent);
+  transform: skewX(-14deg); opacity: 0; }
+.hx-strip.fx-in .hx-shine::before { animation: hxSweep 1.25s .75s cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes hxSweep { 0% { left: -40%; opacity: 1; } 100% { left: 115%; opacity: 1; } }
+.hx-strip { position: relative; }
+
+/* ไฟวิ่งเรียกให้แตะ: ป้ายชื่อติดไฟทีละช่อง (ไม่เปลี่ยนขนาด) จนกว่าจะมีคนแตะ/ชี้ */
+.hx-col.cue .hx-tag { background: #B7F000; color: #04261A; box-shadow: 0 0 0 3px rgba(223, 255, 69, .25), 0 0 24px rgba(183, 240, 0, .8); }
+.hx-col.cue .hx-img::after { opacity: .7; }
+.hx-tag { transition: background .35s, color .35s, box-shadow .35s; }
+
+/* ช่องที่เลือก: กรอบไฟหมุน (conic) */
+.hx-col::before {
+  content: ""; position: absolute; inset: -2px; z-index: 1; border-radius: inherit; padding: 2px; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: conic-gradient(from var(--hxa), transparent 0 55%, #DFFF45 70%, #fff 75%, #B7F000 80%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.hx-col:hover::before, .hx-col:focus-visible::before, .hx-col.on::before { opacity: 1; animation: hxSpin 2.4s linear infinite; }
+@keyframes hxSpin { to { --hxa: 360deg; } }
+.hx-tag, .hx-go { z-index: 2; }
+
+/* ของในช่องที่เลือกลอยขึ้นลงเบาๆ */
+.hx-col:hover .hx-img, .hx-col:focus-visible .hx-img, .hx-col.on .hx-img { animation: hxBob 2.6s ease-in-out infinite; }
+@keyframes hxBob { 0%, 100% { background-position-y: 66.7%; } 50% { background-position-y: 64.2%; } }
+.hx-col.on .hx-go, .hx-col:hover .hx-go { animation: hxNudge 1.4s ease-in-out infinite; }
+@keyframes hxNudge { 0%, 100% { box-shadow: 0 0 0 0 rgba(223, 255, 69, .7); } 60% { box-shadow: 0 0 0 7px rgba(223, 255, 69, 0); } }
+
+/* คอม (เมาส์): เอียงตามเมาส์ 3D + แสงสะท้อนตามจุดชี้ */
+@media (hover: hover) and (pointer: fine) {
+  .hx-strip { perspective: 900px; }
+  .hx-col:hover { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.16) translateY(-4%); transition: transform .12s ease-out, filter .3s, box-shadow .3s, border-radius .3s; }
+  .hx-col .hx-img::before { content: ""; position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 40%), rgba(255, 255, 255, .28), transparent 45%); mix-blend-mode: soft-light; }
+  .hx-col:hover .hx-img::before { opacity: 1; }
+}
+
+/* ---------- หน้าต่างรายละเอียด ---------- */
+/* หัว: ฉากหลังเบลอจากรูปชิ้นเดียวกัน + กรอบไฟหมุนรอบรูป + ชื่อไล่สี */
+dialog.op-modal.hxm-on .mbody { isolation: isolate; }
+.hxm-on .mbody::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 220px; z-index: -1; pointer-events: none;
+  background: url('../img/web/pages/promo-hero-equal.webp') no-repeat; background-size: 400% auto; background-position: calc(var(--c, 0) * 33.3333%) 60%;
+  filter: blur(28px) saturate(1.4); opacity: .45; -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent);
+}
+.hxm-vis { position: relative; animation: hxFloat 3.2s ease-in-out infinite; }
+.hxm-vis::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 21px; padding: 2px;
+  background: conic-gradient(from var(--hxa), transparent 0 50%, #DFFF45 68%, #fff 74%, transparent 90%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: hxSpin 3s linear infinite;
+}
+@keyframes hxFloat { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
+.hxm-title {
+  background: linear-gradient(100deg, #fff 0%, #fff 40%, #DFFF45 50%, #fff 60%, #fff 100%); background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: hxTitle 2.2s .35s ease-out both;
+}
+@keyframes hxTitle { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.hxm-big { animation: fadeUp .5s .15s both; }
+
+/* ตัวลอง: ขีดเกณฑ์บนแถบยอดเติม (ติดไฟเมื่อถึง) */
+.hxc-ticks { position: relative; height: 22px; margin: -6px 14px 8px; }
+.hxc-ticks span { position: absolute; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; font: 600 11px/1 'Prompt', sans-serif; color: rgba(255, 255, 255, .45); transition: color .25s; white-space: nowrap; }
+.hxc-ticks span::before { content: ""; width: 2px; height: 7px; margin-bottom: 3px; border-radius: 2px; background: currentColor; }
+.hxc-ticks span.hit { color: #DFFF45; text-shadow: 0 0 10px rgba(183, 240, 0, .8); }
+.hxc-range::-webkit-slider-thumb { transition: transform .15s, box-shadow .15s; }
+.hxc-range:active::-webkit-slider-thumb { transform: scale(1.25); box-shadow: 0 0 0 8px rgba(223, 255, 69, .18), 0 0 22px rgba(183, 240, 0, 1); }
+.hxc-range::-webkit-slider-runnable-track { box-shadow: 0 0 14px -2px rgba(183, 240, 0, .55); }
+
+/* การ์ดของที่ได้: เข้าใหม่เด้งขึ้น · จำนวนเปลี่ยนเด้งตัวเลข */
+.hxc-item { position: relative; overflow: hidden; }
+.hxc-item::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .22) 50%, transparent 65%); transform: translateX(-110%); pointer-events: none; }
+.hxc-item.enter { animation: hxCardIn .5s cubic-bezier(.2, .9, .3, 1.3) both; }
+.hxc-item.enter::after { animation: hxCardShine .8s .15s ease-out both; }
+.hxc-item.enter img { animation: hxImgPop .55s cubic-bezier(.2, .9, .3, 1.4) both; }
+@keyframes hxCardIn { from { opacity: 0; transform: translateY(14px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes hxCardShine { to { transform: translateX(110%); } }
+@keyframes hxImgPop { from { transform: scale(.4) rotate(-12deg); } to { transform: none; } }
+.hxc-item b.bump, .hxp-out b.bump { animation: hxBump .32s cubic-bezier(.2, .9, .3, 1.6); }
+@keyframes hxBump { 0% { transform: scale(1); } 40% { transform: scale(1.35); text-shadow: 0 0 18px rgba(223, 255, 69, .9); } 100% { transform: scale(1); } }
+.hxc-item b, .hxp-out b { display: inline-block; }
+
+/* ขั้นตอน: เส้นต่อวงกลม + ไล่โผล่ทีละขั้น */
+.op-modal .hxm-steps li { position: relative; animation: fadeUp .5s both; }
+.op-modal .hxm-steps li:nth-child(2) { animation-delay: .12s; } .op-modal .hxm-steps li:nth-child(3) { animation-delay: .24s; } .op-modal .hxm-steps li:nth-child(4) { animation-delay: .36s; }
+.op-modal .hxm-steps li:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 36px; bottom: -6px; width: 2px; border-radius: 2px;
+  background: linear-gradient(#B7F000, rgba(183, 240, 0, .15)); transform-origin: top; animation: hxLine .5s .3s both; }
+@keyframes hxLine { from { transform: scaleY(0); } }
+.hxm-steps li > b { box-shadow: 0 0 0 4px rgba(183, 240, 0, .18), 0 0 16px rgba(183, 240, 0, .6); }
+
+/* ไทล์/ช่องสมัคร: ยกขึ้นเมื่อชี้ · ลูกศรเลื่อน */
+.hxm-tiles > *, .hxm-ways > div { transition: transform .25s cubic-bezier(.2, .9, .3, 1.3), border-color .25s, box-shadow .25s; }
+.hxm-tiles button:hover, .hxm-tiles button:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 24px -10px rgba(183, 240, 0, .6); }
+.hxm-tiles button i { transition: transform .25s; }
+.hxm-tiles button:hover i { transform: translateX(4px); }
+.hxm-tiles button:active { transform: scale(.97); }
+
+/* สถานะหมดชั่วคราว: จุดกระพริบ */
+.hxm-status b { display: inline-flex; align-items: center; gap: 6px; }
+.hxm-status b::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2B1600; animation: hxBlink 1.4s ease-in-out infinite; }
+@keyframes hxBlink { 50% { opacity: .25; } }
+.op-modal .hxm-pics img { transition: transform .35s; }
+.op-modal .hxm-pics img:hover { transform: scale(1.04) rotate(-1deg); }
+
+/* ---------- มือถือ: หน้าต่างเป็นแผ่นเลื่อนขึ้นจากล่าง + ปัดลงเพื่อปิด ---------- */
+@media (max-width: 600px) {
+  dialog.op-modal.hxm-on {
+    width: 100vw; max-width: 100vw; margin: auto 0 0; max-height: 90vh; max-height: 90dvh;
+    border-radius: 26px 26px 0 0; border-width: 1.5px 0 0;
+  }
+  dialog.op-modal.hxm-on[open] { animation: hxSheetIn .5s cubic-bezier(.2, .9, .25, 1.05) backwards; }
+  dialog.op-modal.hxm-on.closing[open] { animation: hxSheetOut .22s ease-in both; }
+  dialog.op-modal.hxm-on.dragging { transition: none; }
+  .op-modal .mbody > .hxm-grab { animation: none; }
+  dialog.op-modal.hxm-on.snap { transition: transform .25s cubic-bezier(.2, .9, .3, 1.2); }
+  .hxm-on .mbody { padding-top: 26px; }
+  .hxm-grab { position: absolute; left: 0; right: 0; top: 0; height: 26px; z-index: 4; display: grid; place-items: center; touch-action: none; }
+  .hxm-grab::before { content: ""; width: 44px; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, .45); }
+}
+@keyframes hxSheetIn { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes hxSheetOut { to { transform: translateY(100%); } }
+.hxm-grab { display: none; }
+@media (max-width: 600px) { .hxm-grab { display: grid; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-strip.fx-wait .hx-col { opacity: 1; }
+  .hx-strip .hx-col, .hx-shine::before, .hx-col::before, .hx-col .hx-img, .hx-go, .hxm-vis, .hxm-vis::after, .hxm-title, .hxm-big,
+  .hxc-item, .hxc-item::after, .hxc-item img, .hxc-item b, .hxp-out b, .op-modal .hxm-steps li, .op-modal .hxm-steps li::after, .hxm-status b::before,
+  dialog.op-modal.hxm-on[open], dialog.op-modal.hxm-on.closing[open] { animation: none !important; }
+  .hxm-title { color: #fff; background: none; }
+}
