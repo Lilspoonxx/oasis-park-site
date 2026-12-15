@@ -7,7 +7,7 @@
   if (!window.OP || !OP.items.hxPoints) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var IMG = 'assets/img/web/rewards/';
-  var IMG_READY = false;                 // รูปเวก้ายังไม่มา → ใช้ไอคอนแทน
+  var IMG_READY = true;                  // รูปเวก้า vega-rewards d02 (ImageGen) ตัดด้วย tools/crop_reward_sheets.py
   // [ชื่อ, แต้ม] เรียงตามเมนู LINE OA (มาก→น้อย) · ไฟล์รูป r01..r25 ตามลำดับนี้
   var REWARDS = [
     ['ทองคำ 1 บาท', 300000], ['ทองคำ 2 สลึง', 150000], ['จักรยานไฟฟ้า', 85000], ['สมาร์ทวอทช์', 75000], ['ทองคำ 1 สลึง', 75000],
