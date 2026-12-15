@@ -24,11 +24,11 @@
 
   /* ---------- 1) ของแถม: เลื่อนยอดเติม → เห็นของที่ได้ ---------- */
   OP.items.hxGift = {
-    custom: true, title: 'ของแถมตามยอดเติม',
-    html: head(0, 'โปรโมชั่น 1–31 ธ.ค. 2569', 'เติมเท่าไหร่ ได้อะไร?', 'เติมทุก 1,000 บาท รับน้ำดื่ม 1 ขวด') +
+    custom: true, title: 'เติมเท่าไหร่ ได้อะไร?',
+    html: head(0, 'โปรโมชั่น 1–31 ธ.ค. 2569', 'เติมเท่าไหร่ ได้อะไร?', 'ทุก 1,000 บาท รับน้ำดื่ม 1.5 ลิตร 1 ขวด ครบ 1,200 บาทมีของแถมเพิ่ม') +
       '<div class="hxc">' +
       '<div class="hxc-fuel" role="radiogroup" aria-label="ชนิดน้ำมัน"><button type="button" role="radio" aria-checked="true" data-f="d">ดีเซล</button><button type="button" role="radio" aria-checked="false" data-f="g">แก๊สโซฮอล์</button></div>' +
-      '<label class="hxc-amt"><span>ยอดเติม</span><output>1,200</output><span>บาท</span></label>' +
+      '<label class="hxc-amt"><span>ลองยอดเติม</span><output>1,200</output><span>บาท</span></label>' +
       '<input class="hxc-range" type="range" min="500" max="15000" step="100" value="1200" aria-label="ยอดเติม (บาท)">' +
       '<div class="hxc-quick">' + [1000, 1200, 3000, 10000].map(function (v) { return '<button type="button" data-v="' + v + '">' + n(v) + '</button>'; }).join('') + '</div>' +
       '<div class="hxc-out" aria-live="polite"></div>' +
@@ -47,15 +47,15 @@
         amt.textContent = n(a);
         range.style.setProperty('--p', ((a - 500) / 145) + '%');
         if (a >= 10000) {
-          h = item('freebie-water-x2.webp', 'น้ำดื่มหรือ M-150 แบ่งได้ตามใจ', k, 'ขวด');
+          h = item('freebie-water-x2.webp', 'เลือกน้ำดื่มหรือ M-150 คละกันได้ ไม่มีของแถม 1,200 บาทแยก', k, 'ขวด');
         } else {
           if (k > 0) h += item('freebie-water.webp', 'น้ำดื่ม 1.5 ลิตร', k, 'ขวด');
           if (a >= 1200) h += item('freebie-drinks.webp', fuel === 'd' ? 'M-150' : 'เบอร์รี่', 1, fuel === 'd' ? 'ขวด' : 'กล่อง');
         }
-        out.innerHTML = h ? '<span class="hxc-get">ได้รับ</span><div class="hxc-items">' + h + '</div>' +
+        out.innerHTML = h ? '<span class="hxc-get">ของแถมตามยอดนี้</span><div class="hxc-items">' + h + '</div>' +
             (a < 10000 && k >= 2 ? '<p class="hxc-swap">น้ำดื่ม 2 ขวด แลกเป็น M-150 ได้ 1 ขวด</p>' : '') +
             (a < 10000 ? '<p class="hxc-next">ตั้งแต่ 10,000 บาท ทุก 1,000 บาทเลือกน้ำดื่มหรือ M-150 ได้</p>' : '')
-          : '<p class="hxc-next">เติมครบ 1,000 บาท เริ่มรับน้ำดื่ม 1 ขวด</p>';
+          : '<p class="hxc-next">ยอดนี้ยังไม่ถึงเกณฑ์ของแถม เติมครบ 1,000 บาท รับน้ำดื่ม 1.5 ลิตร 1 ขวด</p>';
       }
       range.addEventListener('input', render);
       d.querySelectorAll('.hxc-quick button').forEach(function (b) { b.addEventListener('click', function () { range.value = b.getAttribute('data-v'); render(); }); });
@@ -76,8 +76,8 @@
     html: head(1, 'เฉพาะสมาชิก VIP', 'เสื้อ OASIS PARK', 'คอลเลกชันแรก แขนยาว สีดำ ลายไลม์นีออน') +
       '<div class="hxm-status"><b>หมดชั่วคราว</b><span>ล็อตใหม่ภายใน ธ.ค. 2569 ยังไม่กำหนดวัน</span></div>' +
       '<div class="hxm-pics"><img src="' + IMG + 'shirt/shirt-front.jpg" alt="เสื้อด้านหน้า" loading="lazy"><img src="' + IMG + 'shirt/shirt-back.jpg" alt="เสื้อด้านหลัง" loading="lazy"></div>' +
-      '<h4 class="hxm-h">วิธีรับเมื่อมีเสื้อ</h4>' +
-      steps(['เป็น<b>สมาชิก VIP</b> (สมัครฟรี)', 'เติม<b>ไฮดีเซล S หรือดีเซล B20 ตั้งแต่ 6,000 บาท</b>', 'ใช้ยอด 6,000 บาทแรกเลือกรับ<b>เสื้อ 1 ตัว</b> แทนน้ำดื่มหรือ M-150 ยอดที่เหลือคิดเป็นบิลปกติ']) +
+      '<h4 class="hxm-h">เมื่อเสื้อมา รับยังไง?</h4>' +
+      steps(['สมัคร<b>สมาชิก VIP</b> ฟรี หากยังไม่ได้เป็นสมาชิก', 'เติม<b>ไฮดีเซล S หรือดีเซล B20 ตั้งแต่ 6,000 บาท</b>', 'เลือกรับ<b>เสื้อ 1 ตัว</b> แทนน้ำดื่มหรือ M-150 สำหรับยอด 6,000 บาทแรก ส่วนที่เกิน 6,000 บาทยังคิดของแถมตามบิลปกติ']) +
       '<div class="hx-acts"><a class="btn btn-primary" href="register.html">สมัคร VIP ไว้ก่อน</a><a class="btn btn-outline" href="#jersey" data-hx-jump>ดูเสื้อทุกมุม</a></div>' +
       foot('สอบถามเรื่องเสื้อ')
   };
@@ -85,29 +85,29 @@
   /* ---------- 3) สมาชิก VIP: สมัครฟรี ได้อะไร ---------- */
   OP.items.hxVip = {
     custom: true, title: 'สมาชิก VIP OASIS PARK',
-    html: head(2, 'สมาชิก VIP', 'สมาชิก VIP OASIS PARK', 'สมัครฟรี ไม่ต้องพกบัตร สิทธิ์อยู่ใน LINE OA') +
+    html: head(2, 'สมาชิก VIP', 'สมาชิก VIP OASIS PARK', 'สมัครฟรี ไม่มีค่าธรรมเนียมรายปี ใช้สิทธิ์ใน LINE OA ไม่ต้องพกบัตร') +
       '<h4 class="hxm-h">เป็นสมาชิกแล้วได้อะไร</h4>' +
       '<div class="hxm-tiles">' +
       '<button type="button" data-hx-go="hxPoints"><b>1 ลิตร ได้ 1 แต้ม</b><span>สะสมแลกของรางวัล</span><i aria-hidden="true">›</i></button>' +
-      '<div><b>ชวนเพื่อนรับแต้ม</b><span>ได้คนละ 100 แต้ม</span></div>' +
+      '<div><b>ชวนเพื่อนรับแต้ม</b><span>คุณกับเพื่อนได้คนละ 100 แต้ม</span></div>' +
       '<button type="button" data-hx-go="hxShirt"><b>สิทธิ์รับเสื้อ</b><span>ดูสถานะและวิธีรับเสื้อ</span><i aria-hidden="true">›</i></button>' +
       '</div>' +
       '<h4 class="hxm-h">สมัครได้ 2 ทาง</h4>' +
-      '<div class="hxm-ways"><div><b>ที่ปั๊ม</b><span>แจ้งพนักงานตอนมาเติมน้ำมัน</span></div><div><b>ออนไลน์</b><span>กรอกใบสมัครบนมือถือ</span></div></div>' +
+      '<div class="hxm-ways"><div><b>ที่ปั๊ม</b><span>บอกพนักงานว่าต้องการสมัคร VIP ตอนมาเติมน้ำมัน</span></div><div><b>ออนไลน์</b><span>กดสมัคร VIP ออนไลน์ด้านล่างเพื่อเปิดใบสมัคร</span></div></div>' +
       '<div class="hx-acts"><a class="btn btn-primary" href="register.html">สมัคร VIP ออนไลน์</a><a class="btn btn-outline" href="vip.html">ดูสิทธิ์ทั้งหมด</a></div>' +
-      foot('ไม่มีค่าธรรมเนียมรายปี')
+      foot('สอบถามเรื่องสมัครสมาชิก')
   };
 
   /* ---------- 4) แต้มสะสม: เติมกี่ลิตร ได้กี่แต้ม + ใช้แต้มยังไง ---------- */
   OP.items.hxPoints = {
-    custom: true, title: 'แต้มสะสม VIP',
-    html: head(3, 'สมาชิก VIP', 'สะสมแต้มทุกลิตร', 'เติม 1 ลิตร ได้ 1 แต้ม และแต้มไม่มีวันหมดอายุ') +
-      '<div class="hxc hxp"><label class="hxc-amt"><span>เติม</span><output>40</output><span>ลิตร</span></label>' +
+    custom: true, title: 'เติมกี่ลิตร ได้กี่แต้ม?',
+    html: head(3, 'สมาชิก VIP', 'เติมกี่ลิตร ได้กี่แต้ม?', 'เติม 1 ลิตร ได้ 1 แต้ม เก็บไว้แลกของรางวัลได้ แต้มไม่มีวันหมดอายุ') +
+      '<div class="hxc hxp"><label class="hxc-amt"><span>ลองเติม</span><output>40</output><span>ลิตร</span></label>' +
       '<input class="hxc-range" type="range" min="10" max="200" step="5" value="40" aria-label="จำนวนลิตรที่เติม">' +
-      '<p class="hxp-out" aria-live="polite">ได้ <b>40</b> แต้ม</p></div>' +
-      '<h4 class="hxm-h">ใช้แต้มยังไง</h4>' +
-      steps(['เปิด LINE ของ Oasis Park', 'ดูแต้มของคุณที่เมนู <b>«ข้อมูลบัตร»</b>', 'เลือกของที่จะแลกที่เมนู <b>«ของรางวัล»</b>']) +
-      '<div class="hx-acts"><a class="btn btn-primary" href="' + LINE + '" target="_blank" rel="noopener">เปิด LINE ดูของรางวัล</a><a class="btn btn-outline" href="register.html">ยังไม่เป็นสมาชิก? สมัครฟรี</a></div>' +
+      '<p class="hxp-out" aria-live="polite">รอบนี้สะสมได้ <b>40</b> แต้ม</p></div>' +
+      '<h4 class="hxm-h">เช็กแต้มและแลกของรางวัลใน LINE</h4>' +
+      steps(['เปิด LINE OA ของ Oasis Park', 'ดูแต้มของคุณที่เมนู <b>«ข้อมูลบัตร»</b>', 'เข้าเมนู <b>«ของรางวัล»</b> แล้วเลือกของที่อยากแลก']) +
+      '<div class="hx-acts"><a class="btn btn-primary" href="' + LINE + '" target="_blank" rel="noopener">เปิด LINE ของ Oasis Park</a><a class="btn btn-outline" href="register.html">ยังไม่เป็นสมาชิก? สมัครฟรี</a></div>' +
       foot('สอบถามเรื่องแต้ม'),
     onOpen: function (d) {
       var r = d.querySelector('.hxc-range'), o = d.querySelector('.hxc-amt output'), p = d.querySelector('.hxp-out b');
