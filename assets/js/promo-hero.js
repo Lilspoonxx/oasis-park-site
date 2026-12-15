@@ -55,6 +55,22 @@
     note: note
   };
 
+  // จิ้มนิ้วครั้งแรก = ขยายช่องนั้นก่อน (เหมือนเอาเมาส์ชี้) · จิ้มซ้ำช่องเดิม = เปิดรายละเอียด
+  var strip = document.querySelector('.hx-strip'), lastType = '';
+  if (strip) {
+    strip.addEventListener('pointerdown', function (e) { lastType = e.pointerType; });
+    strip.addEventListener('click', function (e) {
+      var col = e.target.closest('.hx-col');
+      if (!col || lastType !== 'touch' || col.classList.contains('on')) return;
+      e.preventDefault(); e.stopPropagation();          // กันตัวเปิดหน้าต่างกลางใน main.js
+      strip.querySelectorAll('.hx-col.on').forEach(function (c) { c.classList.remove('on'); });
+      col.classList.add('on'); strip.classList.add('has-on');
+    }, true);
+    document.addEventListener('pointerdown', function (e) {    // จิ้มนอกภาพ = หุบกลับ
+      if (!e.target.closest('.hx-strip')) { strip.querySelectorAll('.hx-col.on').forEach(function (c) { c.classList.remove('on'); }); strip.classList.remove('has-on'); }
+    });
+  }
+
   document.addEventListener('click', function (e) {
     var go = e.target.closest('[data-hx-go]');
     if (go) { OP.open(go.getAttribute('data-hx-go')); return; }   // เปลี่ยนเนื้อหาในหน้าต่างเดิม

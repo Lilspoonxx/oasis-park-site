@@ -1,42 +1,57 @@
-/* รูปหัวหน้าโปรโมชั่นกดเล่นได้ (ลูน่า d03 · 16 ธ.ค. 2569 · ภาพใหม่จากเวก้า vega-d02)
-   ของแต่ละชิ้นในภาพ = ปุ่มหนึ่งปุ่ม (--x --y กึ่งกลาง · --w --h ขนาดกรอบ เป็นสัดส่วนของภาพเต็ม 16:9) */
+/* รูปหัวหน้าโปรโมชั่น (ลูน่า d04 · 16 ธ.ค. 2569 · สปูนสั่ง "ทุกอย่างเท่ากัน จนกว่าจะชี้/จิ้มแล้วขยาย")
+   ภาพเดียว 1600×900 ของ 4 ชิ้นอยู่คอลัมน์ละ 1/4 → ตัดเป็น 4 ปุ่มด้วย background-position
+   ตอนปกติชิดกันเห็นเป็นภาพเดียว · ชี้/โฟกัส/จิ้ม → ช่องนั้นขยายลอยขึ้น ช่องอื่นหรี่ลง */
 .hx-head { gap: 6px; }
 .hx-head h1 { margin: 0; }
 .hx-sub { margin: 0; font-size: 17px; color: rgba(255, 255, 255, .88); }
-.hx-shot { --cy: 0; --ch: 1; }            /* มือถือครอปเป็น 2:1 → ปรับพิกัดแนวตั้งด้วย 2 ค่านี้ */
-.shot .hx { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
-.hx-obj {
-  position: absolute; pointer-events: auto; cursor: pointer;
-  left: calc((var(--x) - var(--w) / 2) * 100%); width: calc(var(--w) * 100%);
-  top: calc((var(--y) - var(--h) / 2 - var(--cy)) / var(--ch) * 100%); height: calc(var(--h) / var(--ch) * 100%);
-  min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 18px; background: none; color: #fff; font: inherit;
-  -webkit-tap-highlight-color: transparent; transition: background .25s, box-shadow .25s;
+.hx-stage { width: min(1000px, 100%); }
+.hx-strip {
+  --img: url('../img/web/pages/promo-hero-equal.webp');
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-radius: 26px; border: 2px solid rgba(223, 255, 69, .85); background: #04261A;
+  box-shadow: 0 0 44px -6px rgba(183, 240, 0, .6), 0 34px 70px -24px rgba(0, 0, 0, .8);
 }
-.hx-obj:hover, .hx-obj:focus-visible { background: radial-gradient(closest-side, rgba(183, 240, 0, .22), transparent); box-shadow: inset 0 0 0 2px rgba(223, 255, 69, .55); outline: none; }
-.hx-obj:focus-visible { box-shadow: inset 0 0 0 3px #fff; }
-.hx-dot {
-  position: absolute; right: 4%; top: 4%; width: 22px; height: 22px; border-radius: 50%;
-  background: radial-gradient(circle, #DFFF45 0 34%, rgba(183, 240, 0, .35) 36% 100%);
-  border: 2px solid #DFFF45; box-shadow: 0 0 16px rgba(183, 240, 0, .9);
-  opacity: 0; animation: hxPop .4s ease-out forwards; animation-delay: calc(1s + var(--i) * .15s);
+.hx-col {
+  position: relative; aspect-ratio: 400 / 522; padding: 0; border: 0; margin: 0; cursor: pointer; color: #fff; font: inherit;
+  background: #04261A; -webkit-tap-highlight-color: transparent;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1.15), filter .3s, box-shadow .3s, border-radius .3s;
+  transform-origin: 50% 60%;
 }
-.hx-dot::after {
-  content: ""; position: absolute; inset: -6px; border-radius: 50%;
-  border: 2px solid rgba(223, 255, 69, .8); animation: hxPulse 2.2s ease-out infinite; animation-delay: calc(var(--i) * .5s);
+.hx-col:first-child { border-radius: 24px 0 0 24px; }
+.hx-col:last-child { border-radius: 0 24px 24px 0; }
+.hx-img {
+  position: absolute; inset: 0; border-radius: inherit; overflow: hidden;
+  /* ภาพกว้าง 4 เท่าของช่อง · แนวตั้งเห็นช่วง 28%–86% ของภาพ (522 จาก 900 · ของอยู่ 34–79%) */
+  background: var(--img) no-repeat; background-size: 400% auto;
+  background-position: calc(var(--c) * 33.3333%) 66.7%;
 }
 .hx-tag {
-  position: absolute; left: 50%; top: 100%; transform: translate(-50%, -30%);
+  position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%);
   display: flex; flex-direction: column; align-items: center; white-space: nowrap;
   padding: 6px 14px; border-radius: 999px;
   background: rgba(4, 38, 26, .88); border: 1px solid rgba(223, 255, 69, .7); box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .7);
   font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 15px; line-height: 1.15;
-  transition: background .2s, color .2s;
+  transition: background .25s, color .25s;
 }
-.hx-tag small { font-weight: 500; font-size: 11.5px; color: #DFFF45; }
-.hx-obj.hot .hx-tag { background: #B7F000; color: #04261A; border-color: #DFFF45; box-shadow: 0 0 22px rgba(183, 240, 0, .6); }
-.hx-obj.hot .hx-tag small { color: #04261A; }
-.hx-obj:hover .hx-tag, .hx-obj:focus-visible .hx-tag { background: #DFFF45; color: #04261A; }
-.hx-obj:hover .hx-tag small, .hx-obj:focus-visible .hx-tag small { color: #04261A; }
+.hx-tag small { font-weight: 500; font-size: 11.5px; color: #DFFF45; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .3s, opacity .3s; }
+.hx-go {
+  position: absolute; left: 50%; top: 6%; transform: translate(-50%, -6px); white-space: nowrap;
+  padding: 4px 12px; border-radius: 999px; background: #B7F000; color: #04261A;
+  font: 700 13px/1.2 'Prompt', sans-serif; opacity: 0; transition: opacity .25s, transform .25s;
+}
+/* ขยายช่องที่ชี้/โฟกัส/จิ้ม (.on ใส่จาก JS ตอนจิ้มนิ้วครั้งแรก) */
+.hx-col:hover, .hx-col:focus-visible, .hx-col.on {
+  z-index: 3; transform: scale(1.16) translateY(-4%); border-radius: 20px; outline: none;
+  box-shadow: 0 0 0 2px #DFFF45, 0 0 46px rgba(183, 240, 0, .75), 0 30px 50px -20px rgba(0, 0, 0, .9);
+}
+.hx-col:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 46px rgba(183, 240, 0, .75); }
+.hx-strip:hover .hx-col:not(:hover), .hx-strip.has-on .hx-col:not(.on) { filter: brightness(.55) saturate(.7); }
+.hx-col:hover .hx-tag, .hx-col:focus-visible .hx-tag, .hx-col.on .hx-tag { background: #B7F000; color: #04261A; }
+.hx-col:hover .hx-tag small, .hx-col:focus-visible .hx-tag small, .hx-col.on .hx-tag small { max-height: 2em; opacity: 1; color: #04261A; }
+.hx-col:hover .hx-go, .hx-col:focus-visible .hx-go, .hx-col.on .hx-go { opacity: 1; transform: translate(-50%, 0); }
+.hx-img::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 45% at 50% 48%, rgba(183, 240, 0, .28), transparent 70%); mix-blend-mode: screen; opacity: 0; transition: opacity .3s; }
+.hx-col:hover .hx-img::after, .hx-col:focus-visible .hx-img::after, .hx-col.on .hx-img::after { opacity: 1; }
+.hx-note { margin: 10px 4px 0; text-align: right; font-size: 13px; color: rgba(255, 255, 255, .75); }
 
 /* แถบเลือกโปรใต้รูป (ทางลัดสำหรับคนที่ไม่กดบนรูป) */
 .hx-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; }
@@ -69,20 +84,19 @@
 
 /* ไฮไลต์ส่วนเสื้อเมื่อกดมาจากรูป */
 .jersey.hx-flash { animation: hxFlash 1.6s ease-out; }
-
-@keyframes hxPop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
-@keyframes hxPulse { 0% { transform: scale(.7); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
 @keyframes hxFlash { 0%, 40% { box-shadow: inset 0 0 0 3px rgba(223, 255, 69, .9); } 100% { box-shadow: inset 0 0 0 3px rgba(223, 255, 69, 0); } }
 
-/* มือถือ: ครอป 2:1 ตรงกลาง (เห็นแนวตั้ง 5.6%–94.4% ของภาพ) แทนครอป 2.3:1 เดิมของ style.css */
 @media (max-width: 600px) {
-  .hx-shot { --cy: .0556; --ch: .8889; }
-  .shot.hx-shot img { aspect-ratio: 2 / 1; object-position: 50% 50%; }
   .hx-sub { font-size: 15px; }
-  .hx-dot { width: 16px; height: 16px; right: 0; top: 0; }
-  .hx-tag { font-size: 11.5px; padding: 3px 8px; }
+  .hx-strip { border-radius: 18px; }
+  .hx-col:first-child { border-radius: 16px 0 0 16px; }
+  .hx-col:last-child { border-radius: 0 16px 16px 0; }
+  .hx-col:hover, .hx-col:focus-visible, .hx-col.on { transform: scale(1.3) translateY(-6%); border-radius: 14px; }
+  .hx-col:first-child:hover, .hx-col:first-child.on { transform-origin: 20% 60%; }
+  .hx-col:last-child:hover, .hx-col:last-child.on { transform-origin: 80% 60%; }
+  .hx-tag { font-size: 11px; padding: 3px 7px; bottom: 5%; }
   .hx-tag small { display: none; }
-  .hx-obj { border-radius: 10px; }
+  .hx-go { font-size: 10px; padding: 2px 7px; top: 3%; }
   .hx-chip { font-size: 14px; padding: 8px 12px; }
   .hx-ladder button { grid-template-columns: 48px 1fr auto; }
   .hx-ladder img { width: 48px; height: 48px; }
@@ -90,8 +104,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hx-dot { animation: none; opacity: 1; }
-  .hx-dot::after { animation: none; opacity: .6; transform: scale(1.3); }
+  .hx-col, .hx-tag, .hx-tag small, .hx-go { transition: none; }
   .jersey.hx-flash { animation: none; }
-  .hx-obj, .hx-tag { transition: none; }
 }
