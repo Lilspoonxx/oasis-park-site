@@ -76,11 +76,11 @@
   OP.items.hxShirt = {
     custom: true, title: 'เสื้อ OASIS PARK',
     html: head(1, 'เฉพาะสมาชิก VIP', 'เสื้อ OASIS PARK', 'คอลเลกชันแรก แขนยาว สีดำ ลายไลม์นีออน') +
-      '<div class="hxm-status"><b>หมดชั่วคราว</b><span>ล็อตใหม่ภายใน ธ.ค. 2569 ยังไม่กำหนดวัน</span></div>' +
+      '<div class="hxm-status ok"><b>มาแล้ว</b><span>ล็อตใหม่ รับได้ตั้งแต่ 17 ธ.ค. ถึง 31 ธ.ค. 2569 หรือจนกว่าเสื้อจะหมด</span></div>' +
       '<div class="hxm-pics"><img src="' + IMG + 'shirt/shirt-front.jpg" alt="เสื้อด้านหน้า" loading="lazy"><img src="' + IMG + 'shirt/shirt-back.jpg" alt="เสื้อด้านหลัง" loading="lazy"></div>' +
-      '<h4 class="hxm-h">เมื่อเสื้อมา รับยังไง?</h4>' +
+      '<h4 class="hxm-h">รับเสื้อยังไง?</h4>' +
       steps(['สมัคร<b>สมาชิก VIP</b> ฟรี หากยังไม่ได้เป็นสมาชิก', 'เติม<b>ไฮดีเซล S หรือดีเซล B20 ตั้งแต่ 6,000 บาท</b>', 'เลือกรับ<b>เสื้อ 1 ตัว</b> (1 ตัวต่อคนต่อวัน) แทนน้ำดื่มหรือ M-150 สำหรับยอด 6,000 บาทแรก ส่วนที่เกิน 6,000 บาทยังคิดของแถมตามบิลปกติ']) +
-      '<div class="hx-acts"><a class="btn btn-primary" href="register.html">สมัคร VIP ไว้ก่อน</a><a class="btn btn-outline" href="#jersey" data-hx-jump>ดูเสื้อทุกมุม</a></div>' +
+      '<div class="hx-acts"><a class="btn btn-primary" href="register.html">สมัคร VIP ฟรี</a><a class="btn btn-outline" href="#jersey" data-hx-jump>ดูเสื้อทุกมุม</a></div>' +
       foot('สอบถามเรื่องเสื้อ')
   };
 

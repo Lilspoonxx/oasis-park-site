@@ -144,7 +144,7 @@
 
 
 /* v2.9 (7 ธ.ค. สปูนสั่ง): ประกาศเสื้อหมดชั่วคราว (แทนตัวนับถอยหลัง) */
-.jr-out { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; background: #fff; color: var(--on-lime, #052E16); font: 700 14px 'Prompt', sans-serif; }
+.jr-out { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; background: var(--lime, #B7F000); color: var(--on-lime, #052E16); font: 700 14px 'Prompt', sans-serif; }
 .so-note { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 22px; border: 1px solid rgba(183,240,0,.6); background: radial-gradient(ellipse at 15% 0%, rgba(183,240,0,.16), transparent 60%), rgba(0,0,0,.35); }
 .so-note .so-top { display: flex; align-items: center; gap: 12px; }
 .so-note .so-top > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -156,5 +156,4 @@
 .so-note .so-keep { padding-top: 8px; border-top: 1px solid rgba(255,255,255,.12); font-size: 15px; color: rgba(255,255,255,.78); }
 .so-note .btn { align-self: flex-start; }
 .so-cond { margin: 0 0 4px; padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,.08); font-size: 14px; color: rgba(255,255,255,.85); }
-.jr-gallery .jr-main img { filter: saturate(.8); }
 @media (max-width: 400px) { .so-note { padding: 14px; } .so-note .jr-date-shirt { width: 50px; } .so-note .btn { align-self: stretch; text-align: center; } }
