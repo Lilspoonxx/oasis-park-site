@@ -15,7 +15,9 @@
 .hxr-card img, .hxr-card .hxr-ph { width: 100px; height: 100px; border-radius: 14px; object-fit: cover; }
 .hxr-name { font-size: 13px; line-height: 1.25; min-height: 2.5em; display: flex; align-items: center; }
 .hxr-pts { font: 700 13px 'Prompt', sans-serif; color: #DFFF45; }
-.hxr-card:hover, .hxr-card:focus-visible { border-color: #DFFF45; outline: none; transform: translateY(-3px); }
+.hxr-card:hover, .hxr-card:focus-visible { border-color: #DFFF45; transform: translateY(-3px); }
+.hxr-card:focus { outline: 3px dashed #fff; outline-offset: -6px; }          /* เบราว์เซอร์เก่าที่ไม่รู้จัก :focus-visible ยังเห็นวงโฟกัส */
+.hxr-card:focus:not(:focus-visible) { outline: none; }   /* วงโฟกัสคีย์บอร์ด แยกจากสถานะเลือก (เวก้า 18 ธ.ค.) */
 .hxr-card[aria-pressed="true"] { border-color: #DFFF45; box-shadow: 0 0 0 2px #DFFF45, 0 0 26px rgba(183, 240, 0, .55); transform: translateY(-3px); }
 .hxr-card.ok::after { content: "✓"; position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: #B7F000; color: #04261A; font: 800 13px/1 'Prompt', sans-serif; }
 
@@ -53,3 +55,89 @@
   .hxr-card, .hxr-bar i { transition: none; }
   .hxr-pick.pop { animation: none; }
 }
+
+/* หน้า vip.html — กล่องวางในหน้า (ไม่ใช่ป๊อปอัป) · 18 ธ.ค. 2569 */
+.hxr-page { max-width: 900px; }
+#rewards { scroll-margin-top: 84px; }
+.hxr-page .hxr-sub { display: none; }               /* section-head บอกแล้ว */
+.hxr-page .hxr-pick { padding: 18px; }
+.vip-rw-how { max-width: 900px; margin: 14px 0 0; font-size: 15px; }
+.vip-rw-how a { white-space: nowrap; color: #DFFF45; text-underline-offset: 3px; }
+#redeem { scroll-margin-top: 84px; }
+.vip-jump { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; min-height: 44px; font: 600 15px 'Prompt', sans-serif; color: #DFFF45; text-decoration: underline; text-underline-offset: 4px; }
+.vip-jump span { transition: transform .2s; }
+.vip-jump:hover span { transform: translateY(3px); }
+@media (min-width: 900px) { .hxr-page .hxr-card { flex-basis: 132px; } .hxr-page .hxr-card img { width: 112px; height: 112px; } }
+
+/* ===== แบบแบ่งกลุ่ม (Tier) หน้า vip.html · d2 18 ธ.ค. — การ์ดเท่ากันทุกกลุ่ม · ดูทีละกลุ่ม · ประหยัดที่บนมือถือ ===== */
+.hxr-page[data-rewards="tiers"] { max-width: 880px; }
+.hxt-meter { position: relative; padding: 16px; border-radius: 24px; overflow: hidden;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(183, 240, 0, .16), transparent 55%), linear-gradient(160deg, #0c2a1b, #061710);
+  border: 1px solid rgba(223, 255, 69, .35); box-shadow: 0 18px 40px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .06); }
+/* ช่องแต้ม: จอตัวเลขใหญ่ */
+.hxt-field { display: grid; grid-template-columns: 44px 1fr auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 10px 14px 10px 10px; border-radius: 18px;
+  background: rgba(0, 0, 0, .38); border: 1.5px solid rgba(223, 255, 69, .45); cursor: text; transition: border-color .2s, box-shadow .2s; }
+.hxt-field:focus-within { border-color: #DFFF45; box-shadow: 0 0 0 3px rgba(223, 255, 69, .18), 0 0 24px rgba(183, 240, 0, .25); }
+.hxt-coin { grid-row: 1 / 3; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 800 italic 20px 'Prompt', sans-serif; color: #3A2600;
+  background: radial-gradient(circle at 35% 30%, #FFF4C2, #F4B925 55%, #B57A08); box-shadow: 0 0 16px rgba(255, 200, 60, .45), inset 0 -3px 0 rgba(0, 0, 0, .2); }
+.hxt-lab { grid-column: 2 / 4; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: rgba(255, 255, 255, .65); }
+.hxt-field input { grid-column: 2; width: 100%; min-width: 0; padding: 0; border: 0; background: none; outline: none; color: #DFFF45;
+  font: 800 italic 34px/1.15 'Prompt', sans-serif; text-shadow: 0 0 18px rgba(183, 240, 0, .35); -moz-appearance: textfield; }
+.hxt-field input::placeholder { color: rgba(223, 255, 69, .35); }
+.hxt-field input::-webkit-outer-spin-button, .hxt-field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.hxt-unit { grid-column: 3; font: 600 15px 'Prompt', sans-serif; color: rgba(255, 255, 255, .7); }
+.hxt-now { margin: 10px 2px 12px; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .85); min-height: 3em; }
+.hxt-now b { color: #DFFF45; font-family: 'Prompt', sans-serif; }
+/* แถบ + แท็บกลุ่ม (เป็นขั้นบันไดในตัว) */
+.hxt-track { height: 6px; margin: 0 2px 0; border-radius: 99px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.hxt-track i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #9fb8a8, #B7F000 35%, #4FE3D0 70%, #FFD24A); box-shadow: 0 0 10px rgba(183, 240, 0, .7); transition: width .6s cubic-bezier(.2, .9, .3, 1); }
+.hxt-tlab { margin: 12px 2px 6px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: rgba(255, 255, 255, .6); }
+.hxt-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+.hxt-tabs button { --tc: #C9D6CF; --tr: 201, 214, 207; display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 64px; padding: 7px 2px; border-radius: 14px; cursor: pointer;
+  background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .12); color: #fff; font: inherit; transition: background .2s, border-color .2s, transform .2s; }
+.hxt-tabs .lv2 { --tc: #B7F000; --tr: 183, 240, 0; } .hxt-tabs .lv3 { --tc: #4FE3D0; --tr: 79, 227, 208; } .hxt-tabs .lv4 { --tc: #FFD24A; --tr: 255, 210, 74; }
+.hxt-tabs b { font: 800 italic 15px 'Prompt', sans-serif; color: var(--tc); }
+.hxt-rg { white-space: nowrap; font: 600 11.5px 'Prompt', sans-serif; color: rgba(255, 255, 255, .7); }
+.hxt-cnt { font-size: 11px; color: rgba(255, 255, 255, .5); }
+.hxt-tabs button.on .hxt-cnt { color: var(--tc); font-weight: 700; }
+.hxt-tabs button[aria-pressed="true"] { background: rgba(var(--tr), .16); border-color: var(--tc); box-shadow: 0 0 0 1px var(--tc), 0 6px 18px rgba(var(--tr), .25); transform: translateY(-2px); }
+.hxt-tabs button:focus { outline: 3px dashed #fff; outline-offset: 2px; }
+.hxt-tabs button:focus:not(:focus-visible) { outline: none; }
+
+/* แผงกลุ่มที่เลือก */
+/* สีกลุ่ม: --tc สีเต็ม · --tr ค่า RGB ใช้กับ rgba() (ไม่ใช้ color-mix เพราะ LINE in-app รุ่นเก่าไม่รองรับ · เวก้า 18 ธ.ค.) */
+.hxt-panel { --tc: #C9D6CF; --tr: 201, 214, 207; margin-top: 14px; padding: 14px; border-radius: 24px; border: 1px solid rgba(var(--tr), .45);
+  background: linear-gradient(170deg, rgba(var(--tr), .1), rgba(0, 0, 0, .25) 40%); }
+.hxt-panel.lv2 { --tc: #B7F000; --tr: 183, 240, 0; } .hxt-panel.lv3 { --tc: #4FE3D0; --tr: 79, 227, 208; } .hxt-panel.lv4 { --tc: #FFD24A; --tr: 255, 210, 74; }
+.hxt-h { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; margin-bottom: 12px; }
+.hxt-badge { padding: 3px 9px; border-radius: 8px; font: 800 italic 13px 'Prompt', sans-serif; color: #04261A; background: var(--tc); }
+.hxt-h b { font: 800 italic 21px 'Prompt', sans-serif; letter-spacing: .03em; color: var(--tc); }
+.hxt-stars { font-size: 12px; letter-spacing: 1px; color: var(--tc); }
+.hxt-h small { flex-basis: 100%; margin-top: 2px; font-size: 13px; color: rgba(255, 255, 255, .72); }
+/* กริดการ์ดขนาดเดียวกัน 3 คอลัมน์ */
+.hxt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hxt-grid .hxr-card { flex: none; min-width: 0; padding: 6px 6px 9px; gap: 6px; border-radius: 16px; justify-content: flex-start; }
+.hxt-grid .hxr-card img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 12px; }
+.hxt-cap { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; }
+.hxt-grid .hxr-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; font-size: 12.5px; line-height: 1.25; }
+.hxt-grid .hxr-pts { font-size: 12.5px; color: var(--tc); }
+.hxt-panel.lv1 .hxr-pts, .hxt-panel.lv1 .hxr-card.ok::after { color: #DFFF45; }
+.hxt-grid .hxr-card[aria-pressed="true"] { border-color: var(--tc); box-shadow: 0 0 0 2px var(--tc), 0 0 22px rgba(var(--tr), .45); }
+.hxt-grid .hxr-card.ok::after { top: 10px; right: 10px; }
+/* ชิ้นเด่น LV.4 (ทองคำ 1 บาท) เต็มแถว แนวนอน */
+.hxt-grid .hxt-big { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 14px; padding: 10px; text-align: left;
+  border-color: rgba(255, 210, 74, .7); background: linear-gradient(120deg, rgba(255, 210, 74, .22), rgba(0, 0, 0, .25) 70%); }
+.hxt-grid .hxt-big img { width: 38%; max-width: 160px; flex: none; }
+.hxt-big .hxt-cap { align-items: flex-start; }
+.hxt-big .hxr-name { font: 800 italic 19px/1.2 'Prompt', sans-serif; min-height: 0; }
+.hxt-big .hxr-pts { font-size: 16px; }
+.hxt-crown { margin-top: 4px; padding: 2px 8px; border-radius: 99px; font: 700 11px 'Prompt', sans-serif; color: #3A2600; background: linear-gradient(90deg, #FFF2B8, #F4B925); }
+.hxt-panel .hxr-pick { margin-top: 12px; }
+.hxt-panel .hxr-bar i { background: linear-gradient(90deg, rgba(var(--tr), .55), var(--tc)); }
+
+@media (min-width: 700px) {
+  .hxt-meter { padding: 20px; }
+  .hxt-grid { grid-template-columns: repeat(6, 1fr); }
+  .hxt-grid .hxt-big img { max-width: 130px; }
+}
+@media (prefers-reduced-motion: reduce) { .hxt-track i, .hxt-tabs button { transition: none; } }
