@@ -30,12 +30,14 @@
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-.hx-col:hover::before, .hx-col:focus-visible::before, .hx-col.on::before { opacity: 1; animation: hxSpin 2.4s linear infinite; }
+.hx-col:hover::before, .hx-col.on::before { opacity: 1; animation: hxSpin 2.4s linear infinite; }
+.hx-col:focus-visible::before { opacity: 1; animation: hxSpin 2.4s linear infinite; }
 @keyframes hxSpin { to { --hxa: 360deg; } }
 .hx-tag, .hx-go { z-index: 2; }
 
 /* ของในช่องที่เลือกลอยขึ้นลงเบาๆ */
-.hx-col:hover .hx-img, .hx-col:focus-visible .hx-img, .hx-col.on .hx-img { animation: hxBob 2.6s ease-in-out infinite; }
+.hx-col:hover .hx-img, .hx-col.on .hx-img { animation: hxBob 2.6s ease-in-out infinite; }
+.hx-col:focus-visible .hx-img { animation: hxBob 2.6s ease-in-out infinite; }
 @keyframes hxBob { 0%, 100% { background-position-y: 66.7%; } 50% { background-position-y: 64.2%; } }
 .hx-col.on .hx-go, .hx-col:hover .hx-go { animation: hxNudge 1.4s ease-in-out infinite; }
 @keyframes hxNudge { 0%, 100% { box-shadow: 0 0 0 0 rgba(223, 255, 69, .7); } 60% { box-shadow: 0 0 0 7px rgba(223, 255, 69, 0); } }
@@ -151,3 +153,70 @@ dialog.op-modal.hxm-on .mbody { isolation: isolate; }
 /* v2.10.1: ปุ่มชนิดน้ำมัน + วิธีจ่าย วางคู่กัน */
 .hxc-tg { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .hxc-tg .hxc-fuel { margin-bottom: 0; }
+
+/* ===== v2.12.1 (18 ธ.ค.) สปูน: "ภาพทะลุกรอบ กินพื้นที่" → ทุกอย่างอยู่ในกรอบ =====
+   ช่องที่เลือก/ชี้ ไม่ขยาย ไม่เอียงแล้ว (เดิม 1.16× คอม · 1.3× มือถือ ทับวันที่และช่องข้างๆ)
+   ใช้ไฟกรอบด้านใน + ป้ายติดไฟ + ช่องอื่นหรี่แทน · แถบตัดของที่ล้นทิ้ง */
+.hx-strip { overflow: hidden; isolation: isolate; }
+/* ไม่รวม :focus-visible ไว้ในรายการเดียวกัน (เบราว์เซอร์เก่าไม่รู้จัก = ทิ้งทั้งกฎ · เวก้า v2.12.1)
+   ปุ่มริมใช้ :first-of-type / :last-of-type (แถบมี span แสงวาบต่อท้าย → :last-child ไม่ใช่ปุ่มขวาสุด) */
+.hx-col:hover, .hx-col.on { transform: none; z-index: 1; box-shadow: none; outline: none; border-radius: 0; }
+.hx-col:focus-visible { transform: none; z-index: 1; box-shadow: none; outline: none; border-radius: 0; }
+.hx-col:first-of-type:hover, .hx-col:first-of-type.on { border-radius: 24px 0 0 24px; }
+.hx-col:first-of-type:focus-visible { border-radius: 24px 0 0 24px; }
+.hx-col:last-of-type:hover, .hx-col:last-of-type.on { border-radius: 0 24px 24px 0; }
+.hx-col:last-of-type:focus-visible { border-radius: 0 24px 24px 0; }
+/* เส้นกรอบเลือก/โฟกัส/ไฟไล่ = ชั้น ::after เหนือภาพ (เงา inset และ outline โดนภาพทับ) */
+.hx-col::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; box-shadow: none; }
+.hx-col:focus:not(:focus-visible):not(.on):not(:hover)::after { box-shadow: none; }        /* แตะด้วยนิ้ว/เมาส์ ไม่โชว์เส้นโฟกัส */
+.hx-col:hover::after, .hx-col.on::after { box-shadow: inset 0 0 0 2px #DFFF45; }
+.hx-col:focus::after { box-shadow: inset 0 0 0 2px #04261A, inset 0 0 0 5px #fff; }          /* เบราว์เซอร์เก่า: โฟกัสชนะ hover/เลือก */
+.hx-col.on:focus:not(:focus-visible)::after, .hx-col:hover:focus:not(:focus-visible)::after { box-shadow: inset 0 0 0 2px #DFFF45; }
+.hx-col:focus-visible::after { box-shadow: inset 0 0 0 2px #04261A, inset 0 0 0 5px #fff; }
+.hx-col::before { inset: 0; }                       /* กรอบไฟหมุนอยู่ในช่อง ไม่โดนตัด */
+@media (hover: hover) and (pointer: fine) {
+  .hx-strip { perspective: none; }
+  .hx-col:hover { transform: none; }
+}
+@media (max-width: 600px) {
+  .hx-col:hover, .hx-col.on { transform: none; }
+  .hx-col:focus-visible { transform: none; }
+  .hx-col:first-of-type:hover, .hx-col:first-of-type.on { border-radius: 16px 0 0 16px; }
+  .hx-col:first-of-type:focus-visible { border-radius: 16px 0 0 16px; }
+  .hx-col:last-of-type:hover, .hx-col:last-of-type.on { border-radius: 0 16px 16px 0; }
+  .hx-col:last-of-type:focus-visible { border-radius: 0 16px 16px 0; }
+}
+
+/* ไฟไล่ทีละชิ้น (วนตลอด) แบบเรืองแสง แต่เบาเครื่อง: แสงทุกชั้นวาดไว้ล่วงหน้า แค่ค่อยๆ เพิ่ม/ลด opacity
+   (ไม่เปลี่ยนเงาเบลอ ไม่ใช้แสงผสม blend) · สปูนขอ "เรืองแสงที่วนลูป" 18 ธ.ค. */
+.hx-col .hx-tag { transition: none; }
+.hx-tag::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 3px rgba(223, 255, 69, .35), 0 0 22px 4px rgba(183, 240, 0, .85); opacity: 0; transition: opacity .45s ease; }
+.hx-col.cue .hx-tag::before { opacity: 1; }
+.hx-glow { position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .55s ease;
+  background: radial-gradient(ellipse 75% 55% at 50% 58%, rgba(183, 240, 0, .30), rgba(183, 240, 0, .08) 55%, transparent 75%);
+  box-shadow: inset 0 0 26px rgba(183, 240, 0, .55); }
+.hx-col.cue .hx-glow { opacity: 1; }
+.hx-col.on .hx-glow { opacity: 0; }
+@media (hover: hover) and (pointer: fine) { .hx-col:hover .hx-glow { opacity: 0; } }   /* จอสัมผัส hover ค้าง ไม่ซ่อนแสง */
+@media (prefers-reduced-motion: reduce), (forced-colors: active) { .hx-glow, .hx-tag::before { display: none; transition: none; } }
+.hx-col.cue .hx-img::after { opacity: 0; }
+.hx-col.cue::after { box-shadow: inset 0 0 0 1px rgba(223, 255, 69, .6); }
+.hx-col.cue:focus::after { box-shadow: inset 0 0 0 2px #04261A, inset 0 0 0 5px #fff; }                 /* ไฟวนไม่กลบเส้นโฟกัส (เบราว์เซอร์เก่า) */
+.hx-col.cue:focus:not(:focus-visible):not(.on):not(:hover)::after { box-shadow: inset 0 0 0 1px rgba(223, 255, 69, .6); }
+/* แสงวาบทั้งแถบ: เลื่อนด้วย transform (เบากว่า left) · วนซ้ำทุก 2 รอบไฟ */
+.hx-shine::before { left: 0; transform: translateX(-120%) skewX(-14deg); }
+.hx-strip.fx-lite .hx-shine { display: none; }
+@keyframes hxSweep { 0% { transform: translateX(-120%) skewX(-14deg); opacity: 1; } 100% { transform: translateX(320%) skewX(-14deg); opacity: 1; } }
+.hx-strip.fx-intro-done .hx-shine::before { animation: none; }   /* แสงเปิดหน้าจบแล้ว ไม่เล่นซ้ำ */
+/* รอบวนใช้ชื่อแยก hxSweepLoop (ชื่อเดียวกับตอนเปิดหน้า เบราว์เซอร์ไม่เล่นซ้ำ · เวก้า v2.12.1 r2) */
+@keyframes hxSweepLoop { 0% { transform: translateX(-120%) skewX(-14deg); opacity: 1; } 100% { transform: translateX(320%) skewX(-14deg); opacity: 1; } }
+.hx-strip.fx-sweep .hx-shine::before { animation: hxSweepLoop 1.25s cubic-bezier(.4, 0, .2, 1) both; }
+
+/* โหมดสีบังคับ (ความคมชัดสูง): box-shadow ถูกตัด → ใช้ outline สีระบบ (เวก้า รอบ 3) */
+@media (forced-colors: active) {
+  .hx-shine { display: none; }
+  /* !important: ชนะกฎปุ่มริม (specificity สูงกว่า) ที่ตั้ง outline:none · เวก้า รอบ 4 */
+  .hx-col:hover, .hx-col.on { outline: 2px solid Highlight !important; outline-offset: -2px !important; }
+  .hx-col:focus-visible { outline: 3px dashed CanvasText !important; outline-offset: -5px !important; }
+}

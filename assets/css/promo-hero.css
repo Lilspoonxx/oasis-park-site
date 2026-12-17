@@ -17,8 +17,8 @@
   transition: transform .35s cubic-bezier(.2, .8, .2, 1.15), filter .3s, box-shadow .3s, border-radius .3s;
   transform-origin: 50% 60%;
 }
-.hx-col:first-child { border-radius: 24px 0 0 24px; }
-.hx-col:last-child { border-radius: 0 24px 24px 0; }
+.hx-col:first-of-type { border-radius: 24px 0 0 24px; }
+.hx-col:last-of-type { border-radius: 0 24px 24px 0; }
 .hx-img {
   position: absolute; inset: 0; border-radius: inherit; overflow: hidden;
   /* ภาพกว้าง 4 เท่าของช่อง · แนวตั้งเห็นช่วง 28%–86% ของภาพ (522 จาก 900 · ของอยู่ 34–79%) */
@@ -46,11 +46,15 @@
 }
 .hx-col:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 46px rgba(183, 240, 0, .75); }
 .hx-strip:hover .hx-col:not(:hover), .hx-strip.has-on .hx-col:not(.on) { filter: brightness(.55) saturate(.7); }
-.hx-col:hover .hx-tag, .hx-col:focus-visible .hx-tag, .hx-col.on .hx-tag { background: #B7F000; color: #04261A; }
-.hx-col:hover .hx-tag small, .hx-col:focus-visible .hx-tag small, .hx-col.on .hx-tag small { max-height: 2em; opacity: 1; color: #04261A; }
-.hx-col:hover .hx-go, .hx-col:focus-visible .hx-go, .hx-col.on .hx-go { opacity: 1; transform: translate(-50%, 0); }
+.hx-col:hover .hx-tag, .hx-col.on .hx-tag { background: #B7F000; color: #04261A; }
+.hx-col:focus-visible .hx-tag { background: #B7F000; color: #04261A; }   /* แยก: เบราว์เซอร์เก่าไม่รู้จัก :focus-visible */
+.hx-col:hover .hx-tag small, .hx-col.on .hx-tag small { max-height: 2em; opacity: 1; color: #04261A; }
+.hx-col:focus-visible .hx-tag small { max-height: 2em; opacity: 1; color: #04261A; }   /* แยก: เบราว์เซอร์เก่าไม่รู้จัก :focus-visible */
+.hx-col:hover .hx-go, .hx-col.on .hx-go { opacity: 1; transform: translate(-50%, 0); }
+.hx-col:focus-visible .hx-go { opacity: 1; transform: translate(-50%, 0); }   /* แยก: เบราว์เซอร์เก่าไม่รู้จัก :focus-visible */
 .hx-img::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 45% at 50% 48%, rgba(183, 240, 0, .28), transparent 70%); mix-blend-mode: screen; opacity: 0; transition: opacity .3s; }
-.hx-col:hover .hx-img::after, .hx-col:focus-visible .hx-img::after, .hx-col.on .hx-img::after { opacity: 1; }
+.hx-col:hover .hx-img::after, .hx-col.on .hx-img::after { opacity: 1; }
+.hx-col:focus-visible .hx-img::after { opacity: 1; }   /* แยก: เบราว์เซอร์เก่าไม่รู้จัก :focus-visible */
 .hx-note { margin: 10px 4px 0; text-align: right; font-size: 13px; color: rgba(255, 255, 255, .75); }
 
 /* แถบเลือกโปรใต้รูป (ทางลัดสำหรับคนที่ไม่กดบนรูป) */
@@ -176,11 +180,11 @@
 @media (max-width: 600px) {
   .hx-sub { font-size: 15px; }
   .hx-strip { border-radius: 18px; }
-  .hx-col:first-child { border-radius: 16px 0 0 16px; }
-  .hx-col:last-child { border-radius: 0 16px 16px 0; }
+  .hx-col:first-of-type { border-radius: 16px 0 0 16px; }
+  .hx-col:last-of-type { border-radius: 0 16px 16px 0; }
   .hx-col:hover, .hx-col:focus-visible, .hx-col.on { transform: scale(1.3) translateY(-6%); border-radius: 14px; }
-  .hx-col:first-child:hover, .hx-col:first-child.on { transform-origin: 20% 60%; }
-  .hx-col:last-child:hover, .hx-col:last-child.on { transform-origin: 80% 60%; }
+  .hx-col:first-of-type:hover, .hx-col:first-of-type.on { transform-origin: 20% 60%; }
+  .hx-col:last-of-type:hover, .hx-col:last-of-type.on { transform-origin: 80% 60%; }
   .hx-tag { font-size: 11px; padding: 3px 7px; bottom: 5%; }
   .hx-tag small { display: none; }
   .hx-go { font-size: 10px; padding: 2px 7px; top: 3%; }
