@@ -166,7 +166,7 @@
 /* v2.13 (27 ธ.ค. สปูนสั่ง): ประกาศ NEXT COLLECTION 2027 · ลิงก์ตรง promotions.html#next-collection (ใช้คู่กับรูปใน LINE OA) */
 #next-collection { scroll-margin-top: 96px; }
 @media (max-width: 860px) { #jersey { scroll-margin-top: 56px; } }
-.nc { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.nc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
 .nc-art { margin: 0; }
 .nc-art img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 48px rgba(0,0,0,.55)); }
 .nc-eye { margin: 0 0 12px; font: 600 16px/1.5 'Prompt', sans-serif; color: var(--lime); }
@@ -180,6 +180,7 @@
 .nc-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .nc-date { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.7); }
 .nc-gift { margin-top: clamp(32px, 5vw, 56px); }
+.nc .nw { white-space: nowrap; }
 .nc-old { margin-top: 24px; }
 .nc-old summary { padding: 12px 0; font: 600 16px/1.6 'Prompt', sans-serif; color: rgba(255,255,255,.88); cursor: pointer; }
 .nc-old summary:hover { color: var(--lime); }
@@ -189,7 +190,7 @@
   .nc { grid-template-columns: minmax(0, 1fr); }
   .nc-art { width: 100%; max-width: 520px; margin: 0 auto; }
 }
+@media (max-width: 1100px) { .nc-list > div { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) {
-  .nc-list > div { grid-template-columns: minmax(0, 1fr); }
   .nc-acts .btn { flex: 1 1 100%; text-align: center; justify-content: center; }
 }

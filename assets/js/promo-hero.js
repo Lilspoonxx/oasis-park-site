@@ -143,11 +143,12 @@
     if (jump) {
       e.preventDefault();
       OP.close();
-      var j = document.getElementById('jersey');
+      var j = document.getElementById('next-collection') || document.getElementById('jersey');
       if (!j) return;
       setTimeout(function () {
         j.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-        j.classList.remove('hx-flash'); void j.offsetWidth; j.classList.add('hx-flash');
+        var fl = j.closest('.jersey') || j;                            // แสงวาบทั้งส่วนเสื้อ
+        fl.classList.remove('hx-flash'); void fl.offsetWidth; fl.classList.add('hx-flash');
         var t = document.getElementById('jr-title') || j;          // โฟกัสตามไปที่ส่วนเสื้อ
         t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
       }, reduce ? 0 : 260);
