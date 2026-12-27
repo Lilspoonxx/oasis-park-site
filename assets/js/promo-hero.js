@@ -75,13 +75,13 @@
   /* ---------- 2) เสื้อ: สถานะ + รับยังไง ---------- */
   OP.items.hxShirt = {
     custom: true, title: 'เสื้อ OASIS PARK',
-    html: head(1, 'ประกาศจากร้าน', 'เสื้อ OASIS PARK', 'ลายแรกหมดแล้ว ลายใหม่พบกันต้นปี 2570') +
-      '<div class="hxm-status"><b>หมดแล้ว</b><span>งดแจกเสื้อจนกว่าลายใหม่จะมา</span></div>' +
-      '<h4 class="hxm-h">ลายใหม่เป็นแบบไหน?</h4>' +
-      '<p>ยังไม่เปิดเผย ร้านจะแจ้งแบบเสื้อ วันแจก และเงื่อนไขทาง LINE OA</p>' +
-      '<h4 class="hxm-h">ภาพเสื้อลายแรก (หมดแล้ว)</h4>' +
+    html: head(1, 'ประกาศจากร้าน', 'เสื้อ OASIS PARK', 'รุ่นแรกแจกครบแล้ว รุ่นใหม่พบกันต้นปี 2570') +
+      '<div class="hxm-status"><b>หมดแล้ว</b><span>งดแจกเสื้อจนกว่ารุ่นใหม่จะมา</span></div>' +
+      '<h4 class="hxm-h">NEXT COLLECTION 2027</h4>' +
+      '<p>แบบเสื้อ วันแจก และเงื่อนไข จะประกาศอย่างเป็นทางการทาง LINE OA</p>' +
+      '<h4 class="hxm-h">ภาพเสื้อรุ่นแรก (แจกครบแล้ว)</h4>' +
       '<div class="hxm-pics"><img src="' + IMG + 'shirt/shirt-front.jpg" alt="เสื้อลายแรก ด้านหน้า" style="filter:grayscale(.85) brightness(.75)" loading="lazy"><img src="' + IMG + 'shirt/shirt-back.jpg" alt="เสื้อลายแรก ด้านหลัง" style="filter:grayscale(.85) brightness(.75)" loading="lazy"></div>' +
-      '<div class="hx-acts"><button type="button" class="btn btn-primary" data-hx-go="hxGift">ดูของแถมที่ยังมี</button></div>' +
+      '<div class="hx-acts"><a class="btn btn-primary" href="#next-collection" data-hx-jump>ดูประกาศรุ่นใหม่</a><button type="button" class="btn btn-outline" data-hx-go="hxGift">ดูของแถมที่ยังมี</button></div>' +
       foot('สอบถามเรื่องเสื้อ')
   };
 
@@ -93,7 +93,7 @@
       '<div class="hxm-tiles">' +
       '<button type="button" data-hx-go="hxPoints"><b>1 ลิตร ได้ 1 แต้ม</b><span>สะสมแลกของรางวัล</span><i aria-hidden="true">›</i></button>' +
       '<div><b>ชวนเพื่อนรับแต้ม</b><span>คุณกับเพื่อนได้คนละ 100 แต้ม</span></div>' +
-      '<button type="button" data-hx-go="hxShirt"><b>เสื้อ OASIS PARK</b><span>ลายแรกหมดแล้ว รอลายใหม่ต้นปี 2570</span><i aria-hidden="true">›</i></button>' +
+      '<button type="button" data-hx-go="hxShirt"><b>เสื้อ OASIS PARK</b><span>รุ่นแรกหมดแล้ว รุ่นใหม่ต้นปี 2570</span><i aria-hidden="true">›</i></button>' +
       '</div>' +
       '<h4 class="hxm-h">สมัครได้ 2 ทาง</h4>' +
       '<div class="hxm-ways"><div><b>ที่ปั๊ม</b><span>บอกพนักงานว่าต้องการสมัคร VIP ตอนมาเติมน้ำมัน</span></div><div><b>ออนไลน์</b><span>กดสมัคร VIP ออนไลน์ด้านล่างเพื่อเปิดใบสมัคร</span></div></div>' +
