@@ -157,3 +157,8 @@
 .so-note .btn { align-self: flex-start; }
 .so-cond { margin: 0 0 4px; padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,.08); font-size: 14px; color: rgba(255,255,255,.85); }
 @media (max-width: 400px) { .so-note { padding: 14px; } .so-note .jr-date-shirt { width: 50px; } .so-note .btn { align-self: stretch; text-align: center; } }
+
+/* v2.12.2 (27 ธ.ค. สปูนสั่ง): เสื้อลายแรกหมดแล้ว รอลายใหม่ต้นปี 2570 */
+.jr-main img, .jr-thumbs img { filter: grayscale(.85) brightness(.7); }   /* ลายใหม่มา = ลบบรรทัดนี้ */
+.jr-gone { position: absolute; z-index: 2; bottom: 14px; left: 14px; padding: 6px 14px; border-radius: 999px; background: #FFB347; color: #2B1600; font: 800 16px 'Prompt', sans-serif; pointer-events: none; }
+.jr-old { margin: 0; font: 700 18px/1.5 'Prompt', sans-serif; color: #fff; }

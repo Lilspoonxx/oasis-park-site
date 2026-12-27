@@ -1,6 +1,6 @@
 /* รูปหัวหน้าโปรโมชั่น + หน้าต่างรายละเอียด (ลูน่า d05 · 16 ธ.ค. 2569)
    สปูนสั่ง: กดแล้วเข้าใจง่ายว่าได้อะไร ทันสมัย ข้อมูลแต่ละหน้าต่างไม่ซ้ำกัน
-   - ของแถม = ลองเลื่อนยอดเติม เห็นของที่ได้ทันที · เสื้อ = รับยังไง 3 ขั้น + สถานะ
+   - ของแถม = ลองเลื่อนยอดเติม เห็นของที่ได้ทันที · เสื้อ = สถานะ
    - สมาชิก VIP = สมัครฟรี ได้อะไร สมัคร 2 ทาง · แต้มสะสม = เติมกี่ลิตรได้กี่แต้ม + ใช้แต้มยังไง
    ใช้ modal กลาง OP (custom) · ข้อเท็จจริงจาก Luna/knowledge-base/fuel-quest-app.md + vip.html */
 (function () {
@@ -75,12 +75,13 @@
   /* ---------- 2) เสื้อ: สถานะ + รับยังไง ---------- */
   OP.items.hxShirt = {
     custom: true, title: 'เสื้อ OASIS PARK',
-    html: head(1, 'เฉพาะสมาชิก VIP', 'เสื้อ OASIS PARK', 'คอลเลกชันแรก แขนยาว สีดำ ลายไลม์นีออน') +
-      '<div class="hxm-status ok"><b>มาแล้ว</b><span>ล็อตใหม่ รับได้ตั้งแต่ 17 ธ.ค. ถึง 31 ธ.ค. 2569 หรือจนกว่าเสื้อจะหมด</span></div>' +
-      '<div class="hxm-pics"><img src="' + IMG + 'shirt/shirt-front.jpg" alt="เสื้อด้านหน้า" loading="lazy"><img src="' + IMG + 'shirt/shirt-back.jpg" alt="เสื้อด้านหลัง" loading="lazy"></div>' +
-      '<h4 class="hxm-h">รับเสื้อยังไง?</h4>' +
-      steps(['สมัคร<b>สมาชิก VIP</b> ฟรี หากยังไม่ได้เป็นสมาชิก', 'เติม<b>ไฮดีเซล S หรือดีเซล B20 ตั้งแต่ 6,000 บาท</b>', 'เลือกรับ<b>เสื้อ 1 ตัว</b> (1 ตัวต่อคนต่อวัน) แทนน้ำดื่มหรือ M-150 สำหรับยอด 6,000 บาทแรก ส่วนที่เกิน 6,000 บาทยังคิดของแถมตามบิลปกติ']) +
-      '<div class="hx-acts"><a class="btn btn-primary" href="register.html">สมัคร VIP ฟรี</a><a class="btn btn-outline" href="#jersey" data-hx-jump>ดูเสื้อทุกมุม</a></div>' +
+    html: head(1, 'ประกาศจากร้าน', 'เสื้อ OASIS PARK', 'ลายแรกหมดแล้ว ลายใหม่พบกันต้นปี 2570') +
+      '<div class="hxm-status"><b>หมดแล้ว</b><span>งดแจกเสื้อจนกว่าลายใหม่จะมา</span></div>' +
+      '<h4 class="hxm-h">ลายใหม่เป็นแบบไหน?</h4>' +
+      '<p>ยังไม่เปิดเผย ร้านจะแจ้งแบบเสื้อ วันแจก และเงื่อนไขทาง LINE OA</p>' +
+      '<h4 class="hxm-h">ภาพเสื้อลายแรก (หมดแล้ว)</h4>' +
+      '<div class="hxm-pics"><img src="' + IMG + 'shirt/shirt-front.jpg" alt="เสื้อลายแรก ด้านหน้า" style="filter:grayscale(.85) brightness(.75)" loading="lazy"><img src="' + IMG + 'shirt/shirt-back.jpg" alt="เสื้อลายแรก ด้านหลัง" style="filter:grayscale(.85) brightness(.75)" loading="lazy"></div>' +
+      '<div class="hx-acts"><button type="button" class="btn btn-primary" data-hx-go="hxGift">ดูของแถมที่ยังมี</button></div>' +
       foot('สอบถามเรื่องเสื้อ')
   };
 
@@ -92,7 +93,7 @@
       '<div class="hxm-tiles">' +
       '<button type="button" data-hx-go="hxPoints"><b>1 ลิตร ได้ 1 แต้ม</b><span>สะสมแลกของรางวัล</span><i aria-hidden="true">›</i></button>' +
       '<div><b>ชวนเพื่อนรับแต้ม</b><span>คุณกับเพื่อนได้คนละ 100 แต้ม</span></div>' +
-      '<button type="button" data-hx-go="hxShirt"><b>สิทธิ์รับเสื้อ</b><span>ดูสถานะและวิธีรับเสื้อ</span><i aria-hidden="true">›</i></button>' +
+      '<button type="button" data-hx-go="hxShirt"><b>เสื้อ OASIS PARK</b><span>ลายแรกหมดแล้ว รอลายใหม่ต้นปี 2570</span><i aria-hidden="true">›</i></button>' +
       '</div>' +
       '<h4 class="hxm-h">สมัครได้ 2 ทาง</h4>' +
       '<div class="hxm-ways"><div><b>ที่ปั๊ม</b><span>บอกพนักงานว่าต้องการสมัคร VIP ตอนมาเติมน้ำมัน</span></div><div><b>ออนไลน์</b><span>กดสมัคร VIP ออนไลน์ด้านล่างเพื่อเปิดใบสมัคร</span></div></div>' +
