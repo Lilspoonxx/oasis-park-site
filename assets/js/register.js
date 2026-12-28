@@ -1,10 +1,10 @@
 /* หน้าสมัครสมาชิก VIP ออนไลน์ (v3 · 2 ธ.ค. 69)
-   ข้อมูลส่งตรงเข้า Google Sheet บัญชีร้าน ผ่าน Apps Script เว็บแอป (โค้ดฝั่งชีต: briefs/vip-register/apps-script.gs)
+   ข้อมูลส่งตรงเข้าระบบ OASIS JOIN บน Supabase (โค้ดหลังบ้านอยู่ repo ส่วนตัว oasis-park: Luna/oasis-app/supabase/functions/join)
    ENDPOINT ว่าง = โหมดพรีวิว ไม่ส่งข้อมูลจริง · register.html?test=1 = โหมดทดสอบ (GET ไม่บันทึก ไม่ส่งเลขบัตร/วันเกิดใน URL)
    ความเป็นส่วนตัว: ไม่เก็บข้อมูลใน localStorage/sessionStorage · ไม่ log ข้อมูลลง console · ล้างช่องเลขบัตร/วันเกิดหลังส่ง */
 (function () {
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxtqGkn5mE0Y-2YmeJ3-IYqkuwgvg4d7exDd30GhAKBVnDIie6MVsAfPCrgzNsVbxZZvg/exec';   // สคริปต์ v4 ชีตใหม่ (3 ธ.ค. 69)
-  var DOC_VER = 'PN1.0/TC1.0';   // เวอร์ชันประกาศความเป็นส่วนตัว/ข้อกำหนด ที่ผู้สมัครยอมรับ (บันทึกพร้อมเวลาสมัคร) — แก้เอกสารเมื่อไรต้องเพิ่มเลข
+  var ENDPOINT = 'https://xgsunslepachhdlhtovp.supabase.co/functions/v1/join';
+  var DOC_VER = 'PN1.1/TC1.0';   // เวอร์ชันประกาศความเป็นส่วนตัว/ข้อกำหนด ที่ผู้สมัครยอมรับ (บันทึกพร้อมเวลาสมัคร) — แก้เอกสารเมื่อไรต้องเพิ่มเลข
 
   var form = document.getElementById('reg-form');
   if (!form) return;
@@ -179,11 +179,11 @@
       .then(function (t) {
         var j = null;
         try { j = JSON.parse(t); } catch (err) { j = null; }
-        if (!j || !j.test) finish('bad', 'สคริปต์ฝั่งชีตยังเป็นเวอร์ชันเก่า ยังไม่รองรับโหมดทดสอบ (เชื่อมต่อได้ และไม่มีข้อมูลถูกบันทึก)');
-        else if (j.ok) { wipeSensitive(); finish('', '✓ ทดสอบผ่าน (ล้างเลขบัตร/วันเกิดแล้ว): ระบบรับข้อมูลทำงานปกติ (สคริปต์ v' + j.version + ') · ไม่มีข้อมูลถูกบันทึก'); }
-        else finish('bad', '✗ สคริปต์ไม่รับข้อมูลชุดนี้: ' + (j.reason || 'ไม่ทราบสาเหตุ'));
+        if (!j || !j.test) finish('bad', 'ระบบรับสมัครตอบไม่ตรงรูปแบบ (ไม่มีข้อมูลถูกบันทึก)');
+        else if (j.ok) { wipeSensitive(); finish('', '✓ ทดสอบผ่าน (ล้างเลขบัตร/วันเกิดแล้ว): ระบบรับข้อมูลทำงานปกติ (ระบบ v' + j.version + ') · ไม่มีข้อมูลถูกบันทึก'); }
+        else finish('bad', '✗ ระบบไม่รับข้อมูลชุดนี้: ' + (j.reason || 'ไม่ทราบสาเหตุ'));
       })
-      .catch(function () { finish('bad', '✗ เชื่อมต่อสคริปต์ฝั่งชีตไม่ได้'); });
+      .catch(function () { finish('bad', '✗ เชื่อมต่อระบบรับสมัครไม่ได้'); });
   }
 
   form.addEventListener('submit', function (e) {
@@ -217,15 +217,18 @@
     btn.disabled = true;
     btn.textContent = 'กำลังส่งข้อมูล...';
     status.textContent = 'กำลังส่งข้อมูล กรุณารอสักครู่';
-    // อ่านคำตอบจากชีตจริง ({ok:true}) ก่อนขึ้นว่าสำเร็จ (ส่งซ้ำได้ปลอดภัย: ฝั่งสคริปต์กันเบอร์เดิมบันทึกซ้ำใน 10 นาที)
-    fetch(ENDPOINT, { method: 'POST', body: body })
+    // อ่านคำตอบจากระบบจริง ({ok:true}) ก่อนขึ้นว่าสำเร็จ (ส่งซ้ำได้ปลอดภัย: ระบบกันเบอร์/เลขบัตรที่มีคำขอค้างอยู่)
+    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);   // เซิร์ฟเวอร์ไม่ตอบใน 30 วิ = ให้กดส่งใหม่ได้ ไม่ค้าง
+    fetch(ENDPOINT, { method: 'POST', body: body, signal: ctl ? ctl.signal : undefined })
       .then(function (res) { return res.json(); })
       .then(function (r) {
+        clearTimeout(tm);
         if (!r || r.ok !== true) throw new Error('not ok');
         status.textContent = '';
         done(phone);
       })
       .catch(function () {
+        clearTimeout(tm);
         sending = false;
         btn.disabled = false;
         btn.textContent = 'ยืนยันการสมัครสมาชิก';
