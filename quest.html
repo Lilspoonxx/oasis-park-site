@@ -764,7 +764,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
           <input type="checkbox" id="vip">
           <span class="sw" aria-hidden="true"></span>
           <svg class="crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>
-          <span><b>ฉันเป็นสมาชิก VIP</b><small>เติม 1 ลิตร ได้ 1 แต้ม</small></span>
+          <span><b>ฉันเป็นสมาชิก VIP</b><small id="vip-rate">เติม 1 ลิตร ได้ 1 แต้ม</small></span>
         </label>
 
         <div class="gauge-wrap">
@@ -849,7 +849,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
       <li><span class="n">3</span><span><b>กลุ่มแก๊สโซฮอล์ เติมครบ 1,200 บาท รับเบอร์รี่เพิ่ม 1 กล่อง</b><span>ยอดต่ำกว่า 10,000 บาท · ยกเว้นชำระด้วย Fleet Card</span></span></li>
       <li><span class="n">4</span><span><b>เติมครบ 10,000 บาท เลือกรับน้ำดื่มหรือ M-150 ได้</b><span>เช่น เติม 10,000 บาท เลือกรับได้ 10 ขวด จะเป็นน้ำดื่มหรือ M-150 ก็ได้ · ยอดต่ำกว่า 10,000 บาท ของแถมทุก 1,000 บาท รับเป็นน้ำดื่ม</span></span></li>
       <li><span class="n">5</span><span><b>เติมตั้งแต่ 100 ลิตร รับคูปองอาหารฟรี 1 ใบต่อคน</b><span>ใช้ที่ศูนย์อาหาร เปิด 07.00–15.00 น.</span></span></li>
-      <li><span class="n">6</span><span><b>เติมไม่ถึง 10,000 บาท: น้ำดื่ม 2 ขวด แลก M-150 ได้ 1 ขวด</b><span>สมาชิก VIP เติม 1 ลิตร ได้ 1 แต้ม</span></span></li>
+      <li><span class="n">6</span><span><b>เติมไม่ถึง 10,000 บาท: น้ำดื่ม 2 ขวด แลก M-150 ได้ 1 ขวด</b><span>สมาชิก VIP เติม 1 ลิตร ได้ 1 แต้ม<span data-dp-live> · 30 ธ.ค. 2569 ถึง 3 ม.ค. 2570 ได้ 2 แต้ม</span></span></span></li>
     </ol>
 
     <h3 class="rule-h">เสื้อ OASIS PARK · ลายแรกหมดแล้ว</h3>
@@ -882,6 +882,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
 
 <script src="data/prices.js"></script>
 <script src="assets/js/fuel-prices.js"></script>
+<script src="assets/js/double-points.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -1015,7 +1016,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
   }
   /* 3 ธ.ค. (เวก้า): เปิดแอปค้างข้ามเที่ยงคืน 1 ม.ค. 70 / 5 ธ.ค. → เปลี่ยนหน้าเอง ไม่ต้องรอกดอะไร */
   var clockKey = '';
-  function clockNow() { return promoOver() + '|' + shirtSoon(); }
+  function clockNow() { return promoOver() + '|' + shirtSoon() + '|' + (window.DoublePoints ? DoublePoints.mult(now()) : 1); }
   function tick() { if (document.hidden || !fuels.length) return; syncPrices(); if (clockNow() !== clockKey) render(); }
   setInterval(tick, 15000);
   document.addEventListener('visibilitychange', tick);
@@ -1410,9 +1411,12 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
 
     // แต้ม VIP
     /* แต้ม VIP แยกตามชนิดน้ำมัน (สปูน 2 ธ.ค.): แต่ละชนิดปัดลงเป็นแต้มเต็ม แล้วรวมทั้งบิล (คิดแยกชนิดเหมือนของแถม) */
-    var ptRows = all.map(function (l) { return { n: SHORT[l.f.id] || l.f.name, c: COLORS[l.f.id] || '#B7F000', lit: l.lit, p: Math.floor(l.lit + 1e-9) }; });
+    var ptMult = window.DoublePoints ? DoublePoints.mult(now()) : 1;   // โปรแต้ม 2 เท่า 30 ธ.ค. 69 ถึง 3 ม.ค. 70 (assets/js/double-points.js)
+    var ptRate = ptMult === 2 ? 'ช่วงแต้ม 2 เท่า 1 ลิตร ได้ 2 แต้ม' : 'เติม 1 ลิตร ได้ 1 แต้ม';
+    $('vip-rate').textContent = ptRate;
+    var ptRows = all.map(function (l) { return { n: SHORT[l.f.id] || l.f.name, c: COLORS[l.f.id] || '#B7F000', lit: l.lit, p: Math.floor(l.lit + 1e-9) * ptMult }; });
     var ptSum = ptRows.reduce(function (a, r) { return a + r.p; }, 0);
-    $('pts').innerHTML = state.vip ? '<p class="pt-h"><b>' + fmt(ptSum) + '</b> แต้ม VIP' + (ptRows.length > 1 ? ' รวมทั้งบิล' : '') + ' <span>เติม 1 ลิตร ได้ 1 แต้ม</span></p>' +
+    $('pts').innerHTML = state.vip ? '<p class="pt-h"><b>' + fmt(ptSum) + '</b> แต้ม VIP' + (ptRows.length > 1 ? ' รวมทั้งบิล' : '') + ' <span>' + ptRate + '</span></p>' +
         (ptRows.length ? '<ul class="pt-list">' + ptRows.map(function (r) {
           return '<li><i style="--c:' + r.c + '"></i><span class="pn">' + r.n + '</span><span class="pl">' + fmt(Math.round(r.lit * 100) / 100) + ' ลิตร</span><span class="pp">' + fmt(r.p) + ' แต้ม</span></li>';
         }).join('') + '</ul>' : '')

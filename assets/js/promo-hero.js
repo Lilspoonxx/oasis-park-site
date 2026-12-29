@@ -105,6 +105,7 @@
   OP.items.hxPoints = {
     custom: true, title: 'เติมกี่ลิตร ได้กี่แต้ม?',
     html: head(3, 'สมาชิก VIP', 'เติมกี่ลิตร ได้กี่แต้ม?', 'เติม 1 ลิตร ได้ 1 แต้ม เก็บไว้แลกของรางวัลได้ แต้มไม่มีวันหมดอายุ') +
+      (window.DoublePoints && DoublePoints.state() !== 'ended' ? '<a class="dp-ban" data-dp-live href="double-points.html"><span class="n">2 เท่า</span><span class="t"><b>1 ลิตร รับ 2 แต้ม</b><span><span class="nb">30 ธ.ค. 2569</span> <span class="nb">ถึง 3 ม.ค. 2570</span></span></span></a>' : '') +
       '<div class="hxr"></div>' +   /* ของรางวัลแลกแต้ม: promo-rewards.js เติมเนื้อหา */
       '<h4 class="hxm-h">เช็กแต้มและแลกของรางวัลใน LINE</h4>' +
       steps(['เปิด LINE OA ของ Oasis Park', 'ดูแต้มของคุณที่เมนู <b>«ข้อมูลบัตร»</b>', 'เข้าเมนู <b>«ของรางวัล»</b> แล้วเลือกของที่อยากแลก']) +
