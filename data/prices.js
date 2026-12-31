@@ -217,5 +217,5 @@ window.FUEL_PRICES_BUNDLE = {
       "offset": 0.13
     }
   ],
-  "checked": "2026-12-31T04:15+07:00"
+  "checked": "2027-01-01T01:37+07:00"
 };
