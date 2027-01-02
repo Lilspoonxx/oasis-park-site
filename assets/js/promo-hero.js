@@ -25,7 +25,7 @@
   /* ---------- 1) ของแถม: เลื่อนยอดเติม → เห็นของที่ได้ ---------- */
   OP.items.hxGift = {
     custom: true, title: 'เติมเท่าไหร่ ได้อะไร?',
-    html: head(0, 'โปรโมชั่น 1–31 ธ.ค. 2569', 'เติมเท่าไหร่ ได้อะไร?', 'ทุก 1,000 บาท รับน้ำดื่ม 1.5 ลิตร 1 ขวด ครบ 1,200 บาทมีของแถมเพิ่ม (ยกเว้นจ่าย Fleet Card)') +
+    html: head(0, 'โปรโมชั่น 1 ธ.ค. 2569 – 3 ม.ค. 2570', 'เติมเท่าไหร่ ได้อะไร?', 'ทุก 1,000 บาท รับน้ำดื่ม 1.5 ลิตร 1 ขวด ครบ 1,200 บาทมีของแถมเพิ่ม (ยกเว้นจ่าย Fleet Card)') +
       '<div class="hxc">' +
       '<div class="hxc-tg"><div class="hxc-fuel" role="group" aria-label="ชนิดน้ำมัน"><button type="button" aria-pressed="true" data-f="d">ดีเซล</button><button type="button" aria-pressed="false" data-f="g">แก๊สโซฮอล์</button></div>' +
       '<div class="hxc-fuel hxc-pay" role="group" aria-label="วิธีจ่าย"><button type="button" aria-pressed="true" data-p="n">จ่ายทั่วไป</button><button type="button" aria-pressed="false" data-p="f">Fleet Card</button></div></div>' +
